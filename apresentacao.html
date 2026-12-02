@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCC · Barreiras ao exercício domiciliar pós-AVC</title>
+<style>
+  :root {
+    --paper: #f3efe6;
+    --paper-2: #ebe5d8;
+    --ink: #16323c;
+    --muted: #4e656e;
+    --petrol: #0e4d5c;
+    --petrol-deep: #0c333d;
+    --line: rgba(22, 50, 60, .12);
+    --coral: #e06a4f;
+    --coral-deep: #c4513a;
+    --coral-soft: #f6d0c6;
+    --p01: #1e3a8a;
+    --p02: #9f1239;
+    --p03: #3f6212;
+    --fc: #0891b2;
+    --ap: #059669;
+    --fa: #ea580c;
+    --fp: #7c3aed;
+    --ok: #0f7a4a;
+    --shadow: 0 14px 36px rgba(22, 50, 60, .08);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --fit: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #101618; }
+  body { font-family: "Segoe UI", "Segoe UI Variable", Calibri, sans-serif; color: var(--ink); }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; padding: 0; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  ::selection { background: #f3c7bc; }
+
+  #viewport { height: 100%; }
+  #scaler {
+    position: absolute; width: 1600px; height: 900px;
+    left: 50%; top: 50%; margin: -450px 0 0 -800px;
+    transform: scale(var(--fit)); transform-origin: center center;
+    background: var(--paper); overflow: hidden;
+  }
+  .slide {
+    display: none; position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(1100px 520px at 100% 0%, rgba(14, 77, 92, .06), transparent 60%),
+      radial-gradient(900px 480px at 0% 100%, rgba(224, 106, 79, .05), transparent 60%),
+      var(--paper);
+  }
+  .slide.active { display: block; }
+
+  /* ---------- motor de animação ---------- */
+  [data-anim] { opacity: 0; transition: opacity .6s ease, transform .75s var(--ease); transition-delay: var(--d, 0s); }
+  [data-anim="up"] { transform: translateY(28px); }
+  [data-anim="left"] { transform: translateX(-36px); }
+  [data-anim="right"] { transform: translateX(36px); }
+  [data-anim="pop"] { transform: scale(.4); }
+  [data-anim="drop"] { transform: translateY(-46px); }
+  [data-anim="zoom"] { transform: scale(.92); }
+  [data-anim].go { opacity: 1; transform: none; }
+  [data-grow] { transform: scaleX(0); transform-origin: left center; transition: transform 1.1s var(--ease) var(--d, 0s); }
+  [data-grow="y"] { transform: scaleY(0); transform-origin: center bottom; }
+  [data-grow].go { transform: none; }
+  [data-draw] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease var(--d, 0s); }
+  [data-draw].go { stroke-dashoffset: 0; }
+  [data-pulse] { opacity: 0; }
+  [data-pulse].go { opacity: 1; animation: pulso 1.9s ease-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes pulso { 0% { transform: scale(.85); opacity: .95; } 70% { transform: scale(1.35); opacity: 0; } 100% { transform: scale(1.35); opacity: 0; } }
+  svg [data-anim], svg [data-grow], svg [data-pulse] { transform-box: fill-box; transform-origin: center; }
+  svg [data-grow] { transform-origin: left center; }
+  [data-step] { transition: opacity .45s ease; }
+  [data-step]:not(.on) { opacity: 0 !important; pointer-events: none; }
+
+  /* ---------- estrutura ---------- */
+  .pad { height: 100%; padding: 34px 60px 50px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 20px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .kicker { color: var(--coral-deep); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; }
+  h2 { font-size: 46px; line-height: 1.08; letter-spacing: -.028em; font-weight: 750; margin-top: 6px; }
+  .trilha { display: flex; gap: 6px; flex: none; margin-top: 2px; }
+  .trilha span { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; color: rgba(22,50,60,.45); background: rgba(14,77,92,.06); }
+  .trilha span.feito { color: var(--petrol); }
+  .trilha span.atual { background: var(--petrol); color: #fff; }
+  .stage { min-height: 0; position: relative; }
+  .card { background: #fff; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .cita { font-size: 15px; color: var(--muted); }
+  .ico { display: inline-grid; place-items: center; flex: none; }
+  .ico svg { width: 100%; height: 100%; display: block; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+  .leitura { display: flex; gap: 22px; align-items: center; background: var(--petrol); color: #f4f0e8; border-radius: 20px; padding: 18px 26px; }
+  .leitura > span { flex: none; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #f5b7a8; }
+  .leitura p { font-size: 25px; line-height: 1.3; }
+  .leitura b { color: #fff; }
+  .chip-caso { display: inline-block; color: #fff; font-size: 14px; font-weight: 800; border-radius: 99px; padding: 3px 10px; background: var(--c); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btns button { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 9px 18px; font-size: 17px; font-weight: 700; box-shadow: var(--shadow); }
+  .btns button[aria-pressed="true"] { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+
+  /* ---------- 1 capa ---------- */
+  .cover-grid { height: 100%; display: grid; grid-template-columns: 1.3fr .7fr; }
+  .cover-main { padding: 44px 60px 48px 64px; display: flex; flex-direction: column; }
+  .marca { display: flex; align-items: center; gap: 16px; }
+  .marca img { height: 60px; width: auto; display: block; }
+  .marca span { font-size: 16px; line-height: 1.35; color: var(--muted); }
+  .cover-main h1 { font-size: 72px; line-height: 1; letter-spacing: -.035em; font-weight: 800; margin-top: auto; }
+  .cover-main h1 span { display: block; }
+  .cover-main h1 em { font-style: normal; color: var(--coral-deep); }
+  .subtitle { margin-top: 24px; font-size: 28px; line-height: 1.3; color: var(--muted); max-width: 30ch; }
+  .cif-faixa { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin-top: 30px; width: 520px; }
+  .cif-faixa i { flex: 1; }
+  .cover-people { margin-top: auto; display: flex; gap: 48px; padding-top: 28px; }
+  .cover-people b { display: block; font-size: 21px; }
+  .cover-people span { font-size: 16px; color: var(--muted); }
+  .cover-aside { background: radial-gradient(520px 380px at 90% 0%, rgba(255,255,255,.09), transparent 60%), var(--petrol-deep); color: #f4f0e8; padding: 54px 46px 48px; display: flex; flex-direction: column; justify-content: space-between; }
+  .aside-kicker { letter-spacing: .16em; text-transform: uppercase; font-size: 14px; font-weight: 800; color: #f5b7a8; }
+  .aside-num { font-size: 230px; line-height: .8; font-weight: 800; letter-spacing: -.05em; margin: 14px 0 10px; }
+  .aside-lead { font-size: 27px; line-height: 1.25; }
+  .meses { display: flex; gap: 10px; }
+  .meses div { background: rgba(255,255,255,.09); border-radius: 16px; padding: 12px 16px; }
+  .meses b { display: block; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .meses small { font-size: 13px; letter-spacing: .08em; color: #c9dadd; }
+  .meses-leg { margin-top: 12px; font-size: 17px; color: #d5e3e6; }
+  .atalhos { margin-top: 26px; font-size: 14px; color: #a9c1c6; }
+
+  /* ---------- 2 contexto ---------- */
+  .st-contexto { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+  #linha-tempo { width: 100%; height: 300px; display: block; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; min-height: 0; }
+  .icard { padding: 26px 30px; display: flex; flex-direction: column; gap: 14px; }
+  .icard .ico { width: 84px; height: 84px; border-radius: 24px; padding: 18px; background: rgba(14,77,92,.08); color: var(--petrol); }
+  .icard b { display: block; font-size: 30px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .icard p { font-size: 23px; line-height: 1.35; margin-bottom: 0; }
+  .icard .cita { margin-top: auto; }
+
+  /* ---------- 3 problema ---------- */
+  .st-problema { display: grid; grid-template-rows: 1fr auto; gap: 20px; }
+  .fluxo-casa { display: grid; grid-template-columns: 360px 1fr 360px; gap: 22px; min-height: 0; }
+  .polo { padding: 30px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .polo .ico { width: 120px; height: 120px; border-radius: 34px; padding: 26px; background: var(--petrol); color: #fff; }
+  .polo.casa .ico { background: var(--coral); }
+  .polo h3 { font-size: 34px; letter-spacing: -.02em; }
+  .polo p { font-size: 22px; line-height: 1.3; color: var(--muted); }
+  .polo .cita { margin-top: auto; font-size: 16px; line-height: 1.35; }
+  .meio { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding-top: 30px; }
+  .seta-casa { position: relative; height: 92px; }
+  .seta-casa svg { width: 100%; height: 100%; }
+  .seta-casa span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: 18px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--petrol); background: var(--paper); padding: 0 10px; }
+  .barreiras-lit { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 14px; }
+  .blit { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 18px; padding: 14px 20px; border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 24px; font-weight: 700; }
+  .blit .ico { width: 58px; height: 58px; padding: 12px; border-radius: 16px; background: var(--coral-soft); color: var(--coral-deep); }
+  .facil { display: flex; align-items: center; gap: 14px; background: #e5f4ec; color: var(--ok); border-radius: 16px; padding: 14px 18px; font-size: 21px; font-weight: 700; }
+  .facil .ico { width: 44px; height: 44px; padding: 8px; }
+  .facil small { margin-left: auto; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .lacuna { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; padding: 22px 30px; }
+  .pontos34 { display: grid; grid-template-columns: repeat(17, 22px); gap: 9px; }
+  .pontos34 i { width: 22px; height: 22px; border-radius: 50%; background: var(--petrol); }
+  .lacuna b { display: block; font-size: 27px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .lacuna p { font-size: 21px; line-height: 1.35; color: var(--muted); }
+  .lacuna p strong { color: var(--ink); }
+
+  /* ---------- 4 CIF ---------- */
+  .st-cif { display: grid; grid-template-columns: 960px 1fr; gap: 30px; }
+  #cif-svg { width: 100%; height: 100%; display: block; }
+  .cif-box.off { opacity: .22; }
+  .cif-box rect { transition: stroke-width .25s ease, filter .25s ease; }
+  .cif-box.sel rect { stroke-width: 7; }
+  .cif-resumo { padding: 8px 26px; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .cif-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-left: 8px solid var(--c); padding: 10px 16px; font-size: 26px; font-weight: 750; letter-spacing: -.02em; }
+  .cif-linha span { font-size: 18px; font-weight: 650; color: var(--muted); }
+  .cif-foco-lado { grid-template-rows: 1fr; }
+  .comp-painel { height: 100%; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .comp-topo { display: flex; align-items: center; gap: 18px; }
+  .comp-topo b { font-size: 84px; line-height: .85; letter-spacing: -.05em; color: var(--c); font-variant-numeric: tabular-nums; }
+  .comp-topo span { font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .comp-painel .pergunta { font-size: 24px; color: var(--muted); }
+  .comp-painel .itens { font-size: 18px; font-weight: 700; }
+  .comp-lista { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+  .comp-item { flex: 1 1 0; max-height: 108px; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 16px; padding: 10px 16px; box-shadow: var(--shadow); }
+  .comp-item b { font-size: 28px; color: var(--c); font-variant-numeric: tabular-nums; flex: none; }
+  .comp-item span { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .comp-nota { margin-top: auto; }
+  .comp-lista:has(.comp-item:only-child) .comp-item { max-height: none; flex-direction: column; align-items: flex-start; justify-content: center; padding: 36px 40px; gap: 16px; }
+  .comp-lista:has(.comp-item:only-child) .comp-item b { font-size: 84px; line-height: .9; }
+  .comp-lista:has(.comp-item:only-child) .comp-item span { font-size: 40px; letter-spacing: -.02em; }
+  .comp-lista:has(.comp-item:only-child) .chip-caso { margin-left: 0; font-size: 20px; padding: 6px 14px; }
+  .comp-lista:has(.comp-item:nth-child(2):last-child) .comp-item { max-height: 200px; }
+  .comp-item .chip-caso { margin-left: auto; }
+  .comp-nota { font-size: 18px; color: var(--muted); }
+  .cif-lado { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; min-height: 0; }
+  .st-cif { height: 100%; }
+  .cif-lado.cif-foco-lado { height: 100%; grid-template-rows: 1fr; }
+  .cif-intro { font-size: 23px; line-height: 1.35; }
+  .cif-intro .cita { display: block; margin-top: 6px; }
+  .cif-det { padding: 24px 26px; border-top: 8px solid var(--c, var(--fc)); display: flex; flex-direction: column; gap: 10px; }
+  .cif-det h3 { font-size: 30px; color: var(--c); letter-spacing: -.02em; }
+  .cif-det .pergunta { font-size: 23px; color: var(--muted); }
+  .cif-det .itens { font-size: 19px; font-weight: 700; letter-spacing: .02em; }
+  .cif-det ul { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.45; }
+  .cif-det .dica { margin-top: auto; font-size: 15px; color: var(--muted); }
+  .regra { background: var(--petrol); color: #f4f0e8; border-radius: 20px; padding: 18px 22px; font-size: 19px; line-height: 1.4; }
+  .regra b { color: #f5b7a8; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; display: block; margin-bottom: 4px; }
+
+  /* ---------- 5 objetivo ---------- */
+  .st-obj { display: grid; grid-template-columns: 1fr 760px; gap: 50px; align-items: stretch; }
+  .obj-esq { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .obj-frase { border-left: 10px solid var(--coral); padding-left: 32px; font-size: 42px; line-height: 1.2; letter-spacing: -.025em; font-weight: 700; }
+  .obj-frase em { font-style: normal; color: var(--petrol); background: linear-gradient(transparent 62%, rgba(224,106,79,.22) 0); }
+  .obj-meta { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 42px; }
+  .obj-meta span { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-size: 18px; font-weight: 650; }
+  .anel { position: relative; border: 3px dashed transparent; border-radius: 34px; padding: 34px 34px 30px; transition: border-color .6s ease, background .6s ease; display: flex; flex-direction: column; justify-content: center; }
+  .slide.s1 .anel { border-color: var(--fa); background: rgba(234, 88, 12, .05); }
+  .anel-rot { position: absolute; top: -18px; left: 30px; background: var(--fa); color: #fff; border-radius: 99px; padding: 6px 16px; font-size: 17px; font-weight: 800; }
+  .pipe { position: relative; display: grid; gap: 16px; }
+  .pipe-linha { position: absolute; left: 40px; top: 30px; bottom: 30px; width: 4px; background: var(--petrol); border-radius: 99px; }
+  .no { position: relative; display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: center; }
+  .no .ico { width: 84px; height: 84px; border-radius: 26px; padding: 20px; background: var(--petrol); color: #fff; box-shadow: 0 0 0 8px var(--paper); }
+  .no:nth-child(4) .ico { background: var(--coral); }
+  .no b { display: block; font-size: 27px; letter-spacing: -.02em; }
+  .no span { font-size: 20px; color: var(--muted); }
+  .anel-nota { margin-top: 18px; font-size: 20px; color: var(--fa); font-weight: 650; }
+
+  /* ---------- 6 método ---------- */
+  .st-met { display: grid; grid-template-columns: 1.08fr .92fr; gap: 26px; }
+  .met-esq { padding: 28px 32px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 20px; }
+  .met-esq .pessoas { align-self: center; }
+  .met-esq h3, .met-dir h3 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .pessoas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pessoa { text-align: center; color: var(--petrol); transition: color .6s ease, opacity .6s ease, filter .6s ease; position: relative; }
+  .pessoa .ico { width: 150px; height: 150px; }
+  .pessoa .rot { display: block; font-size: 19px; font-weight: 800; min-height: 50px; line-height: 1.2; }
+  .slide.s1 .pessoa:nth-child(1) { color: var(--p01); }
+  .slide.s1 .pessoa:nth-child(2) { color: var(--p02); }
+  .slide.s1 .pessoa:nth-child(3) { color: var(--p03); }
+  .slide.s1 .pessoa.x { color: #b9b2a5; }
+  .pessoa .risco { position: absolute; left: 50%; top: 10px; width: 140px; height: 140px; transform: translateX(-50%); color: var(--coral-deep); }
+  .pessoa.x .rot { color: var(--coral-deep); font-size: 16px; font-weight: 700; }
+  .contas { display: flex; align-items: center; gap: 16px; font-size: 21px; }
+  .contas b { font-size: 48px; line-height: 1; letter-spacing: -.03em; }
+  .contas .seta { color: var(--muted); font-size: 30px; }
+  .contas .fim b { color: var(--petrol); }
+  .crit { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; align-content: end; }
+  .crit li { display: flex; gap: 12px; align-items: center; font-size: 20px; }
+  .crit .ico { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: #e5f4ec; color: var(--ok); }
+  .met-dir { display: grid; grid-template-rows: auto auto auto 1fr; gap: 14px; }
+  .selos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .selo-m { padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
+  .selo-m .ico { width: 58px; height: 58px; padding: 13px; border-radius: 18px; background: rgba(14,77,92,.08); color: var(--petrol); }
+  .selo-m b { display: block; font-size: 24px; }
+  .selo-m span { font-size: 16px; color: var(--muted); }
+  .cep { display: flex; gap: 18px; align-items: center; padding: 18px 22px; background: var(--petrol); color: #f4f0e8; border-radius: 20px; }
+  .cep .ico { width: 54px; height: 54px; color: #f5b7a8; }
+  .cep b { display: block; font-size: 23px; }
+  .cep span { font-size: 17px; color: #cfe0e3; }
+  .origem { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-self: stretch; }
+  .origem > div { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .origem small { display: block; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .origem b { display: block; font-size: 30px; line-height: 1.25; letter-spacing: -.02em; }
+  .origem span { display: block; margin-top: 10px; font-size: 18px; color: var(--muted); }
+
+  /* ---------- 7 procedimento ---------- */
+  .st-proc { display: grid; grid-template-rows: auto auto 1fr; gap: 18px; }
+  .cal { display: grid; grid-template-columns: 250px 1fr 250px; gap: 16px; align-items: stretch; }
+  .enc { padding: 18px 20px; border-top: 8px solid var(--petrol); }
+  .enc small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-deep); }
+  .enc b { display: block; font-size: 25px; margin: 4px 0; }
+  .enc span { font-size: 17px; line-height: 1.3; color: var(--muted); }
+  .dias { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .dias-grade { display: grid; grid-template-columns: repeat(14, 1fr); gap: 7px; }
+  .dia { height: 64px; border-radius: 14px; background: var(--coral); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 20px; position: relative; }
+  .dia::after { content: ""; position: absolute; right: 7px; bottom: 7px; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.75); }
+  .dias-leg { display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); }
+  .dias-leg b { color: var(--ink); }
+  .exs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ex-grupo { padding: 18px 20px; }
+  .ex-grupo h3 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .ex-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ex { text-align: center; font-size: 17px; line-height: 1.25; font-weight: 650; }
+  .ex .ico { display: grid; width: 72px; height: 72px; padding: 16px; border-radius: 22px; background: rgba(14,77,92,.08); color: var(--petrol); margin: 0 auto 8px; }
+  .ex-grupo.ms .ico { background: rgba(224,106,79,.12); color: var(--coral-deep); }
+  .quem { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: stretch; }
+  .quem-barras { padding: 20px 28px; display: grid; gap: 18px; align-content: space-evenly; }
+  .qb { display: grid; grid-template-columns: 90px 250px 1fr 120px; gap: 16px; align-items: center; font-size: 22px; }
+  .qb .trk { height: 44px; background: rgba(22,50,60,.07); border-radius: 99px; overflow: hidden; }
+  .qb .trk i { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 99px; }
+  .qb b { font-size: 42px; font-variant-numeric: tabular-nums; text-align: right; letter-spacing: -.03em; }
+  .qb .chip-caso { font-size: 17px; padding: 4px 12px; }
+  .quem-pq { padding: 24px 26px; font-size: 22px; line-height: 1.4; background: var(--petrol); color: #f4f0e8; border-radius: 22px; display: flex; flex-direction: column; justify-content: center; }
+  .quem-pq b { color: #f5b7a8; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+  /* ---------- 8 réguas ---------- */
+  .st-reg { display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+  #reguas { display: grid; grid-template-rows: repeat(6, 1fr); gap: 8px; min-height: 0; }
+  .regua-row { display: grid; grid-template-columns: 300px 1fr 240px; gap: 52px; align-items: center; background: #fff; border-radius: 18px; border: 1px solid var(--line); padding: 0 24px; box-shadow: var(--shadow); }
+  .regua-rot b { display: block; font-size: 24px; letter-spacing: -.02em; }
+  .regua-rot span { font-size: 15px; color: var(--muted); }
+  .regua-rot em { font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-left: 8px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); vertical-align: 3px; }
+  .regua-rot em.autor { color: var(--petrol); border-color: rgba(14,77,92,.4); }
+  .regua { position: relative; height: 100%; }
+  .regua .trilho2 { position: absolute; left: 0; right: 0; bottom: 26px; height: 12px; border-radius: 99px; background: #e4ded2; }
+  .regua .zona { position: absolute; bottom: 26px; height: 12px; background: var(--coral-soft); }
+  .regua .zona.abaixo { left: 0; border-radius: 99px 0 0 99px; background: repeating-linear-gradient(45deg, #ddd6c8 0 6px, #e9e3d7 6px 12px); }
+  .regua .zona.acima { right: 0; border-radius: 0 99px 99px 0; }
+  .regua .corte { position: absolute; bottom: 18px; width: 3px; height: 28px; background: var(--coral-deep); transform: translateX(-50%); }
+  .regua .lim { position: absolute; bottom: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .regua .lim.max { right: 0; }
+  .regua .lim.cut { transform: translateX(-50%); color: var(--coral-deep); font-weight: 800; }
+  .pin { position: absolute; bottom: 32px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .pin.go { transform: translateX(-50%); }
+  .pin[data-anim="drop"] { transform: translate(-50%, -30px); }
+  .pin[data-anim="drop"].go { transform: translate(-50%, 0); }
+  .pin b { font-size: 15px; font-weight: 800; color: #fff; background: var(--c); border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+  .pin i { width: 3px; height: calc(8px + var(--lv) * 27px); background: var(--c); }
+  .pin i::after { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 3px solid #fff; margin: calc(8px + var(--lv) * 27px - 4px) 0 0 -5.5px; }
+  .regua-nota { font-size: 16px; line-height: 1.3; color: var(--muted); }
+  .regua-nota b { color: var(--coral-deep); }
+  .regua-row.aviso { box-shadow: inset 6px 0 0 var(--fa), var(--shadow); }
+
+  /* ---------- 9 casos ---------- */
+  .st-casos { display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  #casos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; min-height: 0; }
+  .caso { position: relative; min-height: 0; perspective: 1400px; }
+  #contexto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; min-height: 0; height: 100%; }
+  .ctx .c-corpo p, .ctx .c-corpo li { font-size: 18px; line-height: 1.35; }
+  .ctx .c-corpo h3 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .ctx .c-corpo ul { margin: 0; padding-left: 20px; }
+  .caso-in { height: 100%; position: relative; }
+  .caso.virando .caso-in { animation: vira .36s ease; }
+  @keyframes vira { 0% { transform: rotateY(0); } 50% { transform: rotateY(-90deg); } 100% { transform: rotateY(0); } }
+  .face { height: 100%; background: #fff; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+  .caso-back { display: none; }
+  .caso.virado .caso-front { display: none; }
+  .caso.virado .caso-back { display: flex; }
+  .c-top { background: var(--c); color: #fff; padding: 16px 22px 14px; }
+  .c-top div { display: flex; justify-content: space-between; align-items: baseline; }
+  .c-top b { font-size: 44px; line-height: 1; letter-spacing: -.03em; }
+  .c-top span { font-size: 20px; font-weight: 650; }
+  .c-top p { font-size: 17px; opacity: .9; margin-top: 4px; }
+  .c-corpo { padding: 12px 22px 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+  .c-meses-top { display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); }
+  .c-meses-top b { color: var(--ink); font-size: 19px; }
+  .c-track { height: 12px; border-radius: 99px; background: #ece6da; margin-top: 6px; overflow: hidden; }
+  .c-track i { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 99px; }
+  .c-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .c-tags i { font-style: normal; font-size: 15px; background: var(--paper); border-radius: 99px; padding: 4px 11px; }
+  .c-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .c-scores div { background: var(--paper); border-radius: 14px; padding: 8px 12px; }
+  .c-scores small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .c-scores b { font-size: 25px; font-variant-numeric: tabular-nums; }
+  .c-scores em { font-style: normal; font-size: 13px; color: var(--muted); margin-left: 4px; }
+  .c-cart { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 650; }
+  .c-cart .ico { width: 34px; height: 34px; color: var(--c); }
+  .c-barr { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; flex: 1; min-height: 0; }
+  .c-barr i { font-style: normal; font-size: 14.5px; font-weight: 700; color: #fff; background: var(--b); border-radius: 9px; padding: 4px 9px; }
+  .c-fim { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .c-n b { display: block; font-size: 72px; line-height: .85; letter-spacing: -.05em; color: var(--c); font-variant-numeric: tabular-nums; }
+  .c-n span { font-size: 17px; font-weight: 700; }
+  .selo { font-size: 15px; font-weight: 800; border-radius: 99px; padding: 7px 13px; background: #ece7dc; text-align: center; }
+  .selo.boa { background: #e5f4ec; color: var(--ok); }
+  .c-dica { font-size: 13px; color: var(--muted); }
+  .caso-back .c-corpo { gap: 8px; }
+  .caso-back p, .caso-back li { font-size: 17px; line-height: 1.38; }
+  .caso-back ul { margin: 0; padding-left: 20px; }
+  .caso-back h3 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .comum { display: flex; align-items: center; gap: 14px; font-size: 19px; color: var(--muted); }
+  .comum b { color: var(--ink); }
+
+  /* ---------- 10 mapa ---------- */
+  .st-mapa { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+  .legenda { display: flex; gap: 22px; font-size: 17px; color: var(--muted); align-items: center; }
+  .legenda span { display: inline-flex; gap: 8px; align-items: center; }
+  #mapa { display: grid; grid-template-rows: auto repeat(10, 1fr); gap: 6px; min-height: 0; }
+  .hm-row { display: grid; grid-template-columns: 64px 1fr 250px 150px 150px 150px 150px; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 0 18px; border: 1px solid var(--line); transition: box-shadow .4s ease, background .4s ease; }
+  .hm-head { background: transparent; border: 0; padding-top: 0; padding-bottom: 4px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .hm-col { text-align: center; }
+  .hm-col b { display: block; font-size: 22px; letter-spacing: 0; color: var(--c); }
+  .hm-col em { display: block; font-style: normal; font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--ink); }
+  .hm-row .num { font-weight: 800; color: var(--muted); font-size: 20px; font-variant-numeric: tabular-nums; }
+  .hm-row .txt { font-size: 21px; font-weight: 600; }
+  .hm-row .comp { display: flex; gap: 8px; align-items: center; font-size: 16px; color: var(--muted); }
+  .cel { display: grid; place-items: center; }
+  .bolha { width: 34px; height: 34px; border-radius: 50%; display: block; box-shadow: 0 0 0 5px rgba(255,255,255,.9), 0 6px 14px rgba(22,50,60,.2); }
+  .vazio { width: 12px; height: 12px; border-radius: 50%; background: #e4ded2; display: block; }
+  .tag-rep { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--coral-deep); opacity: 0; transition: opacity .4s ease; }
+  .slide.s4 .hm-row.repete { box-shadow: inset 0 0 0 3px var(--coral); background: #fff8f5; }
+  .slide.s4 .hm-row.repete .tag-rep { opacity: 1; }
+  .slide.s4 .hm-row:not(.repete):not(.hm-head) { opacity: .55; }
+
+  /* ---------- 11 waffle ---------- */
+  .st-waf { display: grid; grid-template-columns: 1fr 430px; gap: 34px; }
+  .waffle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-height: 0; }
+  .wcol { display: grid; grid-template-rows: 1fr auto; gap: 12px; min-height: 0; }
+  .wstack { display: flex; flex-direction: column-reverse; gap: 8px; justify-content: flex-start; border-bottom: 4px solid var(--ink); padding-bottom: 8px; }
+  .sq { flex: 0 0 calc((100% - 40px) / 5); min-height: 0; border-radius: 14px; background: var(--c); color: #fff; padding: 12px 16px; display: flex; flex-direction: column; justify-content: space-between; transition: opacity .5s ease, transform .6s var(--ease); transition-delay: var(--d, 0s); }
+  .sq.go { transition-delay: 0s; }
+  .sq span { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  .sq em { font-style: normal; font-size: 15px; font-weight: 800; align-self: flex-start; background: rgba(255,255,255,.22); border-radius: 99px; padding: 2px 8px; }
+  .waffle[data-f="P01"] .sq.go:not([data-caso="P01"]),
+  .waffle[data-f="P02"] .sq.go:not([data-caso="P02"]),
+  .waffle[data-f="P03"] .sq.go:not([data-caso="P03"]) { opacity: .13; }
+  .waffle.sem .sq.go[data-n="24"], .waffle.sem .sq.go[data-n="25"] { opacity: 0; transform: translateY(60px) scale(.85); }
+  .wrot { text-align: left; }
+  .wrot b { display: block; font-size: 64px; line-height: .9; letter-spacing: -.04em; color: var(--c); font-variant-numeric: tabular-nums; }
+  .wrot span { display: block; font-size: 20px; font-weight: 750; margin-top: 4px; }
+  .wrot small { font-size: 15px; color: var(--muted); }
+  .waf-lado { display: flex; flex-direction: column; gap: 16px; }
+  .waf-lado h3 { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  #waf-leitura { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .waf-total { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .waf-total > div:first-child { display: flex; align-items: center; gap: 18px; }
+  .waf-total b { font-size: 84px; line-height: .85; letter-spacing: -.05em; color: var(--petrol); font-variant-numeric: tabular-nums; }
+  .waf-total span { font-size: 21px; font-weight: 650; line-height: 1.25; }
+  .waf-faixa { display: flex; gap: 4px; height: 22px; }
+  .waf-faixa i { border-radius: 6px; }
+  .waf-nota { font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .sem-btn { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; font-size: 18px; font-weight: 700; text-align: left; box-shadow: var(--shadow); }
+  .sem-btn i { width: 46px; height: 26px; border-radius: 99px; background: #ddd6c8; position: relative; flex: none; transition: background .3s; }
+  .sem-btn i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s; }
+  .sem-btn[aria-pressed="true"] i { background: var(--fa); }
+  .sem-btn[aria-pressed="true"] i::after { transform: translateX(20px); }
+
+  /* ---------- 12 dose ---------- */
+  .st-dose { display: grid; grid-template-rows: 1fr auto; gap: 18px; }
+  .dose-grid { display: grid; grid-template-columns: 660px minmax(0, 1fr); gap: 26px; min-height: 0; }
+  .dose-esq { padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .dose-esq h3, .dose-dir h3 { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .dose-row { flex: 1; display: grid; grid-template-columns: 64px 1fr 110px; gap: 16px; align-content: center; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .dose-row:last-of-type { border-bottom: 0; }
+  .blocos { display: grid; grid-template-columns: repeat(12, 29px); gap: 6px; }
+  .blocos i { width: 29px; height: 29px; border-radius: 8px; background: var(--c); display: block; }
+  .dose-row b { font-size: 44px; letter-spacing: -.04em; text-align: right; font-variant-numeric: tabular-nums; line-height: 1; }
+  .dose-row b small { display: block; font-size: 13px; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+  .dose-row .sub { grid-column: 2 / 4; font-size: 16px; color: var(--muted); margin-top: -6px; }
+  .formula { margin-top: auto; font-size: 18px; color: var(--muted); background: var(--paper); border-radius: 14px; padding: 12px 16px; }
+  .formula b { color: var(--ink); }
+  .dose-dir { display: grid; grid-template-rows: auto repeat(3, 1fr); gap: 12px; min-height: 0; }
+  .med-row { display: grid; grid-template-columns: 64px repeat(3, minmax(0, 1fr)) 150px; gap: 10px; align-items: center; padding: 6px 20px; }
+  .med { text-align: center; }
+  .med svg { width: 100%; max-width: 160px; height: 100px; display: block; margin: 0 auto; }
+  .med span { display: block; font-size: 16px; color: var(--muted); }
+  .med b { font-size: 26px; }
+  .med.quente b { color: var(--coral-deep); }
+  .ponteiro { transform-origin: 75px 80px; transform: rotate(-90deg); transition: transform 1.2s var(--ease) var(--d, 0s); }
+  .ponteiro.go { transform: rotate(var(--a)); }
+
+  /* ---------- 13 radar ---------- */
+  .st-radar { display: grid; grid-template-columns: 900px minmax(0, 1fr); gap: 24px; }
+  #radar { width: 100%; height: 100%; display: block; }
+  #radar .poli { transition: opacity .4s ease; }
+  #radar .poli.off { opacity: .07; }
+  #radar polygon.area { fill-opacity: 0; transition: stroke-dashoffset 1.5s ease var(--d, 0s), fill-opacity .8s ease calc(var(--d, 0s) + 1.1s), stroke-opacity .5s; }
+  #radar polygon.area.go { fill-opacity: .1; }
+  .slide.s2 #radar polygon.area.go { fill-opacity: .03; stroke-opacity: .3; }
+  .slide.s2 #radar circle.pt:not(.social) { opacity: .25; }
+  .slide.s2 #radar text.lab:not(.social) { opacity: .45; }
+  #radar circle.pt { transition: opacity .4s, r .4s; }
+  .slide.s2 #radar circle.pt.social { r: 9px; }
+  .radar-lado { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .radar-lado .escala-nota { font-size: 20px; line-height: 1.4; color: var(--muted); }
+  .radar-lado .social { padding: 22px 26px; }
+  .radar-lado .sbar { margin: 12px 0; }
+  .radar-lado .sbar .trk { height: 32px; }
+  .radar-lado .caveat { font-size: 20px; }
+  .liga { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 16px; box-shadow: var(--shadow); transition: opacity .3s; }
+  .liga[aria-pressed="false"] { opacity: .45; }
+  .liga i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
+  .liga b { font-size: 20px; }
+  .liga span { margin-left: auto; font-size: 16px; color: var(--muted); }
+  .liga-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .social { padding: 18px 22px; }
+  .social h3 { font-size: 22px; color: var(--coral-deep); margin-bottom: 10px; }
+  .sbar { display: grid; grid-template-columns: 56px 1fr 52px; gap: 12px; align-items: center; margin: 8px 0; font-weight: 800; }
+  .sbar .trk { position: relative; height: 26px; background: #ece6da; border-radius: 99px; }
+  .sbar .trk i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--c); border-radius: 99px; }
+  .sbar .trk u { position: absolute; left: 25%; top: -6px; bottom: -6px; width: 2px; background: var(--coral-deep); text-decoration: none; }
+  .sbar b { font-size: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+  .sbar-leg { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-left: 68px; margin-right: 64px; }
+  .caveat { background: #fff; border-radius: 16px; padding: 14px 18px; font-size: 18px; line-height: 1.38; border-left: 6px solid var(--fa); }
+
+  /* ---------- 14 discussão ---------- */
+  .st-disc { display: grid; grid-template-rows: 1fr auto; gap: 18px; }
+  .achados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; min-height: 0; }
+  .achado { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .achado .num { font-size: 15px; font-weight: 800; letter-spacing: .14em; color: var(--coral-deep); }
+  .achado h3 { font-size: 28px; line-height: 1.12; letter-spacing: -.02em; }
+  .achado p { font-size: 20px; line-height: 1.38; color: var(--muted); }
+  .vis { background: var(--paper); border-radius: 16px; padding: 18px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .vis svg { width: 100%; height: 100%; }
+  .rep { display: flex; flex-direction: column; gap: 6px; background: #fff; border-radius: 14px; padding: 12px 14px; border-left: 7px solid var(--c); }
+  .rep { padding: 16px 18px; }
+  .rep b { font-size: 21px; line-height: 1.2; }
+  .rep div { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); }
+  .rep div .chip-caso { font-size: 12.5px; }
+  .suporte { display: flex; gap: 10px; align-items: center; font-size: 16px; color: var(--ok); font-weight: 700; }
+  .suporte .ico { width: 28px; height: 28px; }
+  .compara { display: grid; gap: 14px; }
+  .compara small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .compara { gap: 26px; }
+  .compara small { font-size: 14px; }
+  .quad12 { display: flex; gap: 6px; }
+  .quad12 i { width: 30px; height: 30px; border-radius: 7px; background: #dcd5c7; }
+  .quad12 i.ap { background: var(--ap); }
+  .tres-baixos { display: flex; gap: 14px; }
+  .tres-baixos div { display: flex; align-items: center; gap: 6px; font-weight: 800; color: var(--coral-deep); font-size: 28px; }
+  .tres-baixos .ico { width: 46px; height: 46px; }
+  .fecho { display: flex; align-items: center; gap: 14px; font-size: 22px; padding: 14px 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+  .fecho .ico { width: 34px; height: 34px; color: var(--coral-deep); }
+
+  /* ---------- 15 limites ---------- */
+  .st-lim { display: grid; grid-template-columns: 1fr 1.05fr; gap: 26px; }
+  .lim-esq { display: grid; grid-template-rows: auto 1fr; gap: 14px; }
+  .plano { padding: 18px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .plano small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .gente { display: flex; flex-wrap: wrap; gap: 4px; }
+  .gente .ico { width: 32px; height: 32px; color: #c9c1b2; }
+  .gente .ico.on3 { color: var(--petrol); }
+  .plano p { font-size: 19px; margin-top: 8px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; min-height: 0; }
+  .tile { padding: 18px 22px; display: flex; gap: 16px; align-items: center; }
+  .tile .ico { width: 62px; height: 62px; padding: 14px; border-radius: 18px; background: rgba(234,88,12,.1); color: var(--fa); }
+  .tile b { display: block; font-size: 23px; letter-spacing: -.01em; margin-bottom: 4px; }
+  .tile span { font-size: 18px; line-height: 1.35; color: var(--muted); }
+  .lim-dir { background: var(--petrol); border-radius: 24px; padding: 24px 26px; color: #f4f0e8; display: grid; grid-template-rows: auto repeat(4, 1fr); gap: 12px; }
+  .lim-dir .olho { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #f5b7a8; }
+  .lim-dir h3 { font-size: 28px; margin-top: 4px; }
+  .hip { display: grid; grid-template-columns: 1fr 50px 1.15fr; gap: 10px; align-items: center; }
+  .hip .de { background: rgba(255,255,255,.08); border-radius: 14px; padding: 14px 16px; border-left: 6px solid var(--c); }
+  .hip .de b { display: block; font-size: 20px; line-height: 1.25; }
+  .hip .de span { font-size: 15px; color: #cfe0e3; }
+  .hip svg { width: 50px; height: 24px; }
+  .hip .para { background: #f4f0e8; color: var(--ink); border-radius: 14px; padding: 14px 16px; font-size: 21px; font-weight: 650; line-height: 1.3; }
+  .hip .para small { display: block; font-size: 15px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+
+  /* ---------- 16 conclusão ---------- */
+  .st-conc { display: grid; grid-template-rows: 1fr auto auto; gap: 16px; }
+  .conc-grade { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0; }
+  .conc { padding: 20px 30px; display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: center; border-left: 10px solid var(--c); }
+  .conc b { font-size: 104px; line-height: .9; letter-spacing: -.05em; color: var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .conc p { font-size: 27px; line-height: 1.3; }
+  .cautela { font-size: 21px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .cautela .ico { width: 28px; height: 28px; color: var(--coral-deep); }
+  .final { background: var(--petrol-deep); color: #f4f0e8; border-radius: 26px; padding: 22px 34px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+  .final h3 { font-size: 62px; letter-spacing: -.035em; line-height: 1; }
+  .final h3 span { color: #f5b7a8; }
+  .final p { font-size: 18px; color: #cfe0e3; margin-top: 8px; }
+  .final .btn { background: #f4f0e8; color: var(--petrol-deep); border-radius: 99px; padding: 12px 22px; font-weight: 800; font-size: 18px; }
+  .conc-cif { display: flex; height: 10px; width: 360px; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+  .conc-cif i { flex: 1; }
+
+  /* ---------- referências ---------- */
+  .refs { columns: 3; column-gap: 40px; }
+  .refs p { break-inside: avoid; margin: 0 0 20px; font-size: 19px; line-height: 1.38; color: var(--muted); padding-left: 14px; border-left: 3px solid rgba(14,77,92,.18); }
+  .refs b { color: var(--ink); display: block; font-size: 20px; }
+
+  /* ---------- chrome ---------- */
+  #progress { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(14, 77, 92, .16); z-index: 20; }
+  #progress > div { height: 100%; width: 0; background: var(--coral); transition: width .45s ease; }
+  #hud { position: absolute; right: 22px; bottom: 16px; z-index: 25; background: rgba(14, 20, 24, .55); color: #f4f0e8; border-radius: 99px; padding: 4px 11px; font-size: 13px; letter-spacing: .08em; font-weight: 700; }
+  #frag-hint { position: absolute; right: 100px; bottom: 16px; z-index: 25; background: var(--coral); color: #fff; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+  .nav { position: absolute; left: 22px; bottom: 16px; z-index: 24; display: flex; gap: 8px; opacity: 0; transition: opacity .25s; }
+  #scaler:hover .nav, .nav:focus-within { opacity: 1; }
+  .nav button { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--petrol); box-shadow: var(--shadow); font-size: 18px; }
+  #overview { position: absolute; inset: 0; z-index: 30; background: rgba(12, 28, 34, .95); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 28px; align-content: start; overflow: auto; }
+  #overview button { text-align: left; background: rgba(255,255,255,.06); color: #f4f0e8; border-radius: 14px; padding: 12px 14px; font-size: 17px; line-height: 1.3; min-height: 92px; }
+  #overview button small { display: block; color: #f5b7a8; letter-spacing: .08em; font-size: 12px; margin-bottom: 4px; }
+  #overview button.atual { box-shadow: inset 0 0 0 2px var(--coral); }
+  #ajuda { position: absolute; inset: 0; z-index: 32; background: rgba(12, 28, 34, .55); display: grid; place-items: center; }
+  .ajuda-card { background: #fff; border-radius: 20px; padding: 28px 32px; width: 540px; }
+  .ajuda-card h3 { font-size: 28px; margin-bottom: 10px; }
+  .ajuda-card ul { margin: 0 0 16px; padding: 0; list-style: none; }
+  .ajuda-card li { font-size: 18px; margin: 6px 0; }
+  .ajuda-card .btn { background: var(--petrol); color: #fff; border-radius: 99px; padding: 8px 16px; font-weight: 700; }
+  #toast { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 14px; z-index: 40; font-size: 15px; max-width: 720px; }
+
+  /* ---------- notas ---------- */
+  body.modo-notas { background: #0c2c34; color: #f4f0e8; overflow: auto; }
+  body.modo-notas #viewport { display: none; }
+  #app-notas { display: none; }
+  body.modo-notas #app-notas { display: flex; flex-direction: column; min-height: 100vh; padding: 22px; gap: 12px; }
+  #nt-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  #nt-kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #f5b7a8; font-weight: 700; }
+  #nt-titulo { font-size: 26px; line-height: 1.15; margin-top: 4px; }
+  #nt-tempo { font-size: 46px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1; }
+  #nt-tempo.estourou { color: #ffb4a2; }
+  #nt-meta { color: #d5e3e6; font-size: 15px; }
+  #nt-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  #nt-passos li { font-size: 17px; line-height: 1.45; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); color: #a9c1c6; }
+  #nt-passos li small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; margin-bottom: 2px; }
+  #nt-passos li.agora { background: #f4f0e8; color: #0c2c34; font-size: 19px; }
+  #nt-passos li.feito { opacity: .55; }
+  #nt-acoes { display: flex; gap: 10px; }
+  #nt-acoes button { flex: 1; background: #f4f0e8; color: #0c2c34; border-radius: 12px; padding: 14px; font-weight: 750; font-size: 18px; }
+  #nt-zerar { color: #d5e3e6; font-size: 13px; text-decoration: underline; align-self: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    html, body { overflow: visible; height: auto; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #viewport { height: auto; }
+    #scaler { position: static; margin: 0; transform: none !important; width: 1600px; height: auto; overflow: visible; }
+    .slide, .slide.active { display: block !important; position: relative; width: 1600px; height: 900px; break-after: page; page-break-after: always; }
+    .slide:last-of-type { break-after: auto; page-break-after: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    #progress, #hud, #frag-hint, .nav, #overview, #ajuda, #toast { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="scaler">
+
+    <!-- 1 capa -->
+    <section class="slide active" data-title="Capa" data-sec="">
+      <div class="cover-grid">
+        <div class="cover-main">
+          <div class="marca" data-anim="fade">
+            <img src="logo_uniavan.png" alt="uniAvan">
+            <span>Centro Universitário Avantis<br>Curso de Fisioterapia · TCC II · 2026/2</span>
+          </div>
+          <h1>
+            <span data-anim="up" style="--d:.15s">Barreiras percebidas</span>
+            <span data-anim="up" style="--d:.3s">ao exercício domiciliar</span>
+            <span data-anim="up" style="--d:.45s"><em>autoadministrado</em> pós-AVC</span>
+          </h1>
+          <p class="subtitle" data-anim="up" style="--d:.7s">Uma série de casos à luz da Classificação Internacional de Funcionalidade</p>
+          <div class="cif-faixa" data-grow style="--d:1s"><i style="background:var(--fc)"></i><i style="background:var(--ap)"></i><i style="background:var(--fa)"></i><i style="background:var(--fp)"></i></div>
+          <div class="cover-people" data-anim="up" style="--d:1.1s">
+            <div><b>Luís Antonio Muniz do Amaral</b><span>Acadêmico de Fisioterapia</span></div>
+            <div><b>Luciano Bernardes Junior</b><span>Orientador · Mestre em Fisioterapia</span></div>
+          </div>
+        </div>
+        <aside class="cover-aside">
+          <div>
+            <p class="aside-kicker" data-anim="fade" style="--d:.3s">Série de casos</p>
+            <p class="aside-num" data-count="3" style="--d:.4s">3</p>
+            <p class="aside-lead" data-anim="up" style="--d:.6s">adultos na fase crônica do AVC, numa clínica-escola</p>
+          </div>
+          <div data-anim="up" style="--d:.9s">
+            <div class="meses">
+              <div><b data-count="12" style="--d:1s">12</b><small>P01</small></div>
+              <div><b data-count="87" style="--d:1.1s">87</b><small>P02</small></div>
+              <div><b data-count="108" style="--d:1.2s">108</b><small>P03</small></div>
+            </div>
+            <p class="meses-leg">meses desde o último evento</p>
+            <p class="atalhos">F tela cheia · setas avançam · N notas · O visão geral · ? ajuda</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2 contexto -->
+    <section class="slide" data-title="Contexto" data-sec="Contexto" data-steps="2">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Contexto</p><h2>A sequela não termina no evento</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-contexto">
+          <svg id="linha-tempo" viewBox="0 0 1480 300" role="img" aria-label="Linha do tempo em meses, com os três casos"></svg>
+          <div class="trio">
+            <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Incapacidade adquirida</b><p>O AVC está entre as principais causas de morte e de incapacidade.</p><span class="cita">Winstein et al., 2016</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.35s"><i class="ico" data-icon="casa"></i><div><b>A vida diária muda</b><p>Limitações motoras, sensitivas, cognitivas e de linguagem repercutem na participação.</p><span class="cita">Winstein et al., 2016</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.5s"><i class="ico" data-icon="ciclo"></i><div><b>A reabilitação continua</b><p>Depois de 6 meses, segue a prática repetida e contextualizada.</p><span class="cita">Bernhardt et al., 2017</span></div></article>
+          </div>
+          <div class="leitura" data-step="2" data-anim="up"><span>Leitura</span><p>Os três estavam <b>muito além dos 6 meses</b>. Nenhum no período de maior recuperação espontânea.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 problema -->
+    <section class="slide" data-title="O problema" data-sec="Contexto" data-steps="2">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Problema</p><h2>Da clínica para casa, a prática perde o apoio</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-problema">
+          <div class="fluxo-casa">
+            <article class="card polo" data-anim="left" style="--d:.1s">
+              <i class="ico" data-icon="clinica"></i>
+              <h3>Na clínica</h3>
+              <p>Prática supervisionada, com o fisioterapeuta.</p>
+              <span class="cita">Treino orientado à tarefa: benefício com evidência baixa a moderada; dose incerta. French et al., 2016</span>
+            </article>
+            <div class="meio">
+              <div class="seta-casa" data-anim="fade" style="--d:.4s">
+                <svg viewBox="0 0 600 92" preserveAspectRatio="none"><path d="M10 56 H570" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" data-draw style="--d:.5s"/><path d="M548 36 L580 56 L548 76" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" data-anim="fade" style="--d:1.4s"/></svg>
+                <span>cartilha</span>
+              </div>
+              <div class="barreiras-lit" data-step="1">
+                <div class="blit" data-anim="pop" style="--d:0s"><i class="ico" data-icon="bateria"></i>Motivação</div>
+                <div class="blit" data-anim="pop" style="--d:.12s"><i class="ico" data-icon="arvore"></i>Ambiente</div>
+                <div class="blit" data-anim="pop" style="--d:.24s"><i class="ico" data-icon="coracao"></i>Preocupações de saúde</div>
+                <div class="blit" data-anim="pop" style="--d:.36s"><i class="ico" data-icon="deficit"></i>Os próprios déficits</div>
+              </div>
+              <div class="facil" data-step="1" data-anim="up" style="--d:.55s"><i class="ico" data-icon="pessoas"></i>Apoio social facilita<small>Nicholson et al., 2013</small></div>
+            </div>
+            <article class="card polo casa" data-anim="right" style="--d:.9s">
+              <i class="ico" data-icon="casa"></i>
+              <h3>Em casa</h3>
+              <p>Sozinho, sem supervisão. A adesão costuma ficar incompleta.</p>
+              <span class="cita">Pede personalizar, não padronizar. Vadas et al., 2022</span>
+            </article>
+          </div>
+          <div class="card lacuna" data-step="2" data-anim="up">
+            <div class="pontos34" id="pontos34"></div>
+            <div>
+              <b>A lacuna</b>
+              <p>Não localizamos descrição <strong>item a item</strong> das barreiras depois de uma cartilha de clínica-escola. O instrumento existe: <strong>34 itens, de 0 a 4</strong>, feito para a prática não supervisionada orientada à tarefa. Nascimento, 2019; 2024.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CIF -->
+    <section class="slide" data-title="A CIF" data-sec="Contexto" data-steps="2">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>A CIF organiza a barreira, sem culpar a pessoa</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg id="cif-svg" class="cif-svg" viewBox="0 0 940 640" role="img" aria-label="Modelo da CIF com os 34 itens distribuídos"></svg>
+          <div class="cif-lado">
+            <p class="cif-intro" data-anim="up" style="--d:.8s">Funcionalidade é a interação entre a condição de saúde, o corpo, as atividades e a participação, e o contexto.<span class="cita">Organização Mundial da Saúde, 2003</span></p>
+            <div class="card cif-resumo" id="cif-resumo" data-step="1" data-anim="up"></div>
+            <div class="regra" data-step="2" data-anim="up"><b>Regra de alocação</b>O conteúdo principal da frase. "Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. "Difícil demais" julga a execução: atividades. Não é código oficial.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b a 4e componentes da CIF -->
+    <section class="slide" data-title="Funções do corpo" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Funções do corpo</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fc" viewBox="0 0 940 640" role="img" aria-label="Funções do corpo na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fc" style="--c:var(--fc)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Atividades e participação" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Atividades e participação</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="ap" viewBox="0 0 940 640" role="img" aria-label="Atividades e participação na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="ap" style="--c:var(--ap)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Fatores ambientais" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Fatores ambientais</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fa" viewBox="0 0 940 640" role="img" aria-label="Fatores ambientais na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fa" style="--c:var(--fa)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Fatores pessoais" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Fatores pessoais</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fp" viewBox="0 0 940 640" role="img" aria-label="Fatores pessoais na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fp" style="--c:var(--fp)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 objetivo -->
+    <section class="slide" data-title="Objetivo" data-sec="Contexto" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Objetivo</p><h2>O que este trabalho quis descrever</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-obj">
+          <div class="obj-esq">
+            <p class="obj-frase" data-anim="left">Descrever as <em>barreiras percebidas</em> ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e <em>organizá-las pela CIF</em>.</p>
+            <div class="obj-meta" data-anim="up" style="--d:.4s"><span>3 adultos</span><span>fase crônica</span><span>clínica-escola</span><span>out. e nov. de 2026</span></div>
+          </div>
+          <div class="anel">
+            <span class="anel-rot" data-step="1" data-anim="pop">Qualidade de vida · contexto</span>
+            <div class="pipe" id="pipe">
+              <i class="pipe-linha" data-grow="y" style="--d:.3s;transform-origin:center top"></i>
+            </div>
+            <p class="anel-nota" data-step="1" data-anim="up" style="--d:.2s">A EQVE-AVE envolve a leitura. Não é segundo objetivo, e não há correlação nem valor de p.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 método -->
+    <section class="slide" data-title="Método" data-sec="Método" data-steps="2">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Método</p><h2>Quatro triados, três casos descritos de perto</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-met">
+          <div class="card met-esq">
+            <h3 data-anim="fade">Quem participou</h3>
+            <div class="pessoas">
+              <div class="pessoa" data-anim="pop" style="--d:.1s"><i class="ico" data-icon="pessoa"></i><span class="rot" data-step="1">P01</span></div>
+              <div class="pessoa" data-anim="pop" style="--d:.2s"><i class="ico" data-icon="pessoa"></i><span class="rot" data-step="1">P02</span></div>
+              <div class="pessoa" data-anim="pop" style="--d:.3s"><i class="ico" data-icon="pessoa"></i><span class="rot" data-step="1">P03</span></div>
+              <div class="pessoa x" data-anim="pop" style="--d:.4s"><i class="ico" data-icon="pessoa"></i><i class="ico risco" data-icon="x" data-step="1" data-anim="pop"></i><span class="rot" data-step="1">excluída: laudo de meningite</span></div>
+            </div>
+            <div class="contas" data-step="1" data-anim="up" style="--d:.3s">
+              <span><b>4</b> triadas</span><span class="seta">→</span><span><b>1</b> excluída</span><span class="seta">→</span><span class="fim"><b>3</b> completaram os dois encontros</span>
+            </div>
+            <ul class="crit" data-step="2">
+              <li data-anim="left" style="--d:0s"><i class="ico" data-icon="check"></i>AVC confirmado, adulto</li>
+              <li data-anim="left" style="--d:.1s"><i class="ico" data-icon="check"></i>Fase crônica: 6 meses ou mais</li>
+              <li data-anim="left" style="--d:.2s"><i class="ico" data-icon="check"></i>MEEM de 18 ou mais</li>
+              <li data-anim="left" style="--d:.3s"><i class="ico" data-icon="check"></i>Sem outra condição que impedisse a avaliação</li>
+              <li data-anim="left" style="--d:.4s"><i class="ico" data-icon="check"></i>Sem comprometimento motor bilateral</li>
+            </ul>
+          </div>
+          <div class="met-dir">
+            <h3 data-anim="fade" style="--d:.3s">Delineamento</h3>
+            <div class="selos">
+              <div class="card selo-m" data-anim="pop" style="--d:.4s"><i class="ico" data-icon="lupa"></i><div><b>Descritiva</b><span>série de casos</span></div></div>
+              <div class="card selo-m" data-anim="pop" style="--d:.5s"><i class="ico" data-icon="corte"></i><div><b>Transversal</b><span>um recorte no tempo</span></div></div>
+              <div class="card selo-m" data-anim="pop" style="--d:.6s"><i class="ico" data-icon="volta"></i><div><b>Retrospectiva</b><span>escores já registrados</span></div></div>
+              <div class="card selo-m" data-anim="pop" style="--d:.7s"><i class="ico" data-icon="semp"></i><div><b>Sem valor de p</b><span>leitura descritiva</span></div></div>
+            </div>
+            <div class="cep" data-anim="up" style="--d:.9s"><i class="ico" data-icon="escudo"></i><div><b>CEP aprovou antes da coleta</b><span>Parecer 7.819.67 · Resolução CNS nº 466/2012</span></div></div>
+            <div class="origem" data-step="2">
+              <div class="card" data-anim="up" style="--d:.2s"><small>Das fichas da clínica</small><b>MEEM · MIF · Fugl-Meyer</b><span>avaliações feitas por outros discentes</span></div>
+              <div class="card" data-anim="up" style="--d:.35s"><small>Aplicados pelo autor</small><b>EQVE-AVE · Questionário de barreiras</b><span>nos dois encontros</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 procedimento -->
+    <section class="slide" data-title="Procedimento" data-sec="Método" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Procedimento</p><h2>Uma cartilha, 14 dias, um questionário</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-proc">
+          <div class="cal">
+            <div class="card enc" data-anim="left"><small>Encontro 1</small><b>Escala e cartilha</b><span>EQVE-AVE, entrega e demonstração dos exercícios</span></div>
+            <div class="dias">
+              <div class="dias-grade" id="dias"></div>
+              <div class="dias-leg" data-anim="fade" style="--d:1.6s"><span><b>3 × 20</b> repetições, 1 vez ao dia</span><span>marcar na tabela</span><span>fisioterapia semanal continua</span></div>
+            </div>
+            <div class="card enc" data-anim="right" style="--d:1.5s"><small>Encontro 2</small><b>Barreiras</b><span>34 itens lidos em voz alta; a resposta é o número</span></div>
+          </div>
+          <div class="exs">
+            <div class="card ex-grupo" data-anim="up" style="--d:1.8s"><h3><span>Mobilidade</span><span>4 exercícios</span></h3><div class="ex-grade">
+              <div class="ex"><i class="ico" data-icon="levantar"></i>Levantar e sentar</div>
+              <div class="ex"><i class="ico" data-icon="pfrente"></i>Pisar à frente no obstáculo</div>
+              <div class="ex"><i class="ico" data-icon="plado"></i>Pisar ao lado no obstáculo</div>
+              <div class="ex"><i class="ico" data-icon="maos"></i>Sentar e levantar com as mãos</div>
+            </div></div>
+            <div class="card ex-grupo ms" data-anim="up" style="--d:1.95s"><h3><span>Membro superior</span><span>4 exercícios</span></h3><div class="ex-grade">
+              <div class="ex"><i class="ico" data-icon="alcance"></i>Alcançar um objeto</div>
+              <div class="ex"><i class="ico" data-icon="moedas"></i>Moedas no copo</div>
+              <div class="ex"><i class="ico" data-icon="caneta"></i>Deslizar a caneta</div>
+              <div class="ex"><i class="ico" data-icon="agua"></i>Água entre recipientes</div>
+            </div></div>
+          </div>
+          <div class="quem" data-step="1">
+            <div class="card quem-barras" data-anim="up">
+              <div class="qb" style="--c:var(--p01)"><span class="chip-caso">P01</span><span>8 exercícios</span><div class="trk"><i data-grow style="--w:100%;--d:.3s"></i></div><b data-count="480" style="--d:.3s">480</b></div>
+              <div class="qb" style="--c:var(--p02)"><span class="chip-caso">P02</span><span>4 de mobilidade</span><div class="trk"><i data-grow style="--w:50%;--d:.45s"></i></div><b data-count="240" style="--d:.45s">240</b></div>
+              <div class="qb" style="--c:var(--p03)"><span class="chip-caso">P03</span><span>4 de mobilidade</span><div class="trk"><i data-grow style="--w:50%;--d:.6s"></i></div><b data-count="240" style="--d:.6s">240</b></div>
+            </div>
+            <div class="quem-pq" data-anim="right" style="--d:.4s"><b>Por quê</b>P01 tinha a subescala motora em 66/66, sem limitação informada. P02 e P03 usavam a mão só para o básico, com bastante dificuldade. Número à direita: repetições por dia.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 instrumentos -->
+    <section class="slide" data-title="Instrumentos" data-sec="Método" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Instrumentos</p><h2>Onde cada caso cai em cada escala</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-reg">
+          <div id="reguas"></div>
+          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p>Os três ficaram bem acima do corte do MEEM. As duas Fugl-Meyer <b>não se comparam</b>. O corte de 3 no questionário é <b>critério deste trabalho</b>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 casos -->
+    <section class="slide" data-title="Os casos" data-sec="Resultados" data-steps="3">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>Três pessoas, três respostas à mesma lógica</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-casos">
+          <div id="casos"></div>
+          <p class="comum" data-anim="fade" style="--d:.3s"><b>Em comum:</b> fase crônica · deambulavam na comunidade · fisioterapia 1 vez por semana · MEEM de 27 a 30 · 14 dias entre os encontros</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9b contexto clínico -->
+    <section class="slide" data-title="Contexto clínico" data-sec="Resultados" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>O contexto clínico dos três</h2></div><nav class="trilha"></nav></header>
+        <div class="stage"><div id="contexto"></div></div>
+      </div>
+    </section>
+
+    <!-- 10 mapa -->
+    <section class="slide" data-title="Barreiras" data-sec="Resultados" data-steps="4">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>Doze barreiras presentes, em dez itens</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-mapa">
+          <div class="legenda" data-anim="fade"><span>Barreira presente: escore de 3 ou mais · cor do componente:</span><span><i class="dot" style="background:var(--fc)"></i>Funções do corpo</span><span><i class="dot" style="background:var(--ap)"></i>Atividades e participação</span><span><i class="dot" style="background:var(--fa)"></i>Fatores ambientais</span><span><i class="dot" style="background:var(--fp)"></i>Fatores pessoais</span></div>
+          <div id="mapa"></div>
+          <div class="leitura" data-step="4" data-anim="up"><span>Leitura</span><p>Só duas se repetiram: <b>desmotivação</b> (P01, P02) e <b>"com o fisioterapeuta teria mais efeito"</b> (P01, P03).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 waffle -->
+    <section class="slide" data-title="Barreiras na CIF" data-sec="Resultados" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>As barreiras atravessaram a CIF</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-waf">
+          <div class="waffle" id="waffle" data-f="serie"></div>
+          <div class="waf-lado">
+            <div class="waf-total card" data-anim="up">
+              <div><b data-count="12">12</b><span>marcações de barreira, nos quatro componentes</span></div>
+              <div class="waf-faixa"><i data-grow style="flex:5;background:var(--fc);--d:.3s"></i><i data-grow style="flex:1;background:var(--ap);--d:.45s"></i><i data-grow style="flex:2;background:var(--fa);--d:.6s"></i><i data-grow style="flex:4;background:var(--fp);--d:.75s"></i></div>
+            </div>
+            <p class="waf-nota" data-anim="fade" style="--d:.3s">Cada bloco é uma marcação de escore 3 ou mais, não a soma dos escores. Fatores pessoais estão no modelo, mas não são classificados na CIF.</p>
+            <div class="leitura" id="waf-leitura" data-step="1" data-anim="up"><span>Leitura</span><p>Corpo <b>5</b>, pessoais <b>4</b>, ambientais <b>2</b> (as duas de carga), atividades <b>1</b>. Nenhum componente concentrou tudo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 dose -->
+    <section class="slide" data-title="Dose e carga" data-sec="Resultados" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>A mesma receita, percebida de formas opostas</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-dose">
+          <div class="dose-grid">
+            <div class="card dose-esq" id="dose-esq"></div>
+            <div class="dose-dir" id="dose-dir"></div>
+          </div>
+          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p>P01 achou <b>repetições demais</b>. P03, com a mesma dose de P02, achou <b>fácil demais</b>. P02 não marcou carga e foi a única adesão de 100% registrada.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 radar -->
+    <section class="slide" data-title="Qualidade de vida" data-sec="Resultados" data-steps="3">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados · contexto</p><h2>Papéis sociais ficou baixo nos três</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-radar">
+          <svg id="radar" viewBox="-50 40 900 630" role="img" aria-label="Doze domínios da EQVE-AVE nos três casos"></svg>
+          <div class="radar-lado">
+            <p class="escala-nota" data-anim="fade">EQVE-AVE, média de 1 a 5 por domínio. Mais longe do centro, melhor.</p>
+            <div class="liga-grade" id="liga-casos" data-anim="up" style="--d:.2s"></div>
+            <div class="card social" data-step="2" data-anim="up">
+              <h3>Papéis sociais</h3>
+              <div id="social-barras"></div>
+              <div class="sbar-leg"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+            </div>
+            <p class="caveat" data-step="3" data-anim="up">Contexto, não desfecho. Não é a mesma medida da barreira de participação, e a cartilha não trabalha papel social. Em P01, linguagem 1,0, com fala e escuta normais na coleta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 discussão -->
+    <section class="slide" data-title="Discussão" data-sec="Discussão" data-steps="4">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Discussão</p><h2>O que estes três casos permitem dizer</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-disc">
+          <div class="achados">
+            <article class="card achado" data-step="1" data-anim="up">
+              <span class="num">ACHADO 1</span>
+              <h3>A barreira não acompanhou a independência</h3>
+              <div class="vis">
+                <svg viewBox="0 0 420 250">
+                  <path d="M60 210 H400 M60 210 V20" stroke="#16323c" stroke-width="2" fill="none"/>
+                  <text x="400" y="240" text-anchor="end" font-size="15" fill="#4e656e">MIF total →</text>
+                  <text x="20" y="20" font-size="15" fill="#4e656e" transform="rotate(-90 20 20)" text-anchor="end">barreiras →</text>
+                  <text x="128" y="230" text-anchor="middle" font-size="14" fill="#4e656e">90</text>
+                  <text x="312" y="230" text-anchor="middle" font-size="14" fill="#4e656e">117</text>
+                  <path d="M128 185 L312 45" stroke="#c4513a" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+                  <circle cx="128" cy="185" r="17" fill="#9f1239" data-anim="pop" style="--d:.3s"/>
+                  <text x="152" y="181" font-size="17" font-weight="800" fill="#9f1239">P02 · 1 barreira</text>
+                  <circle cx="312" cy="45" r="17" fill="#1e3a8a" data-anim="pop" style="--d:.5s"/>
+                  <text x="288" y="41" font-size="17" font-weight="800" fill="#1e3a8a" text-anchor="end">P01 · 7 barreiras</text>
+                </svg>
+              </div>
+              <p>Mais MIF, mais barreiras: o contrário do esperado. P01 tinha o teto da subescala motora. P03 fica fora: MIF não obtida.</p>
+            </article>
+            <article class="card achado" data-step="2" data-anim="up">
+              <span class="num">ACHADO 2</span>
+              <h3>O que se repetiu não estava na tarefa</h3>
+              <div class="vis">
+                <div class="rep" style="--c:var(--fc)"><b>Desmotivação depois do início</b><div><i class="dot" style="background:var(--fc)"></i>Funções do corpo · <span class="chip-caso" style="--c:var(--p01)">P01</span><span class="chip-caso" style="--c:var(--p02)">P02</span></div></div>
+                <div class="rep" style="--c:var(--fp)"><b>Com o fisioterapeuta teria mais efeito</b><div><i class="dot" style="background:var(--fp)"></i>Fatores pessoais · <span class="chip-caso" style="--c:var(--p01)">P01</span><span class="chip-caso" style="--c:var(--p03)">P03</span></div></div>
+                <div class="suporte"><i class="ico" data-icon="check"></i>P01 e P02 avaliaram o suporte na clínica como excelente</div>
+              </div>
+              <p>Mesmo assim, a barreira apareceu em casa. Nicholson et al., 2013 · Lavis et al., 2023 · Mahmood et al., 2022.</p>
+            </article>
+            <article class="card achado" data-step="3" data-anim="up">
+              <span class="num">ACHADO 3</span>
+              <h3>Papel social baixo é outro assunto</h3>
+              <div class="vis compara">
+                <div><small>Questionário · atividades e participação</small><div class="quad12"><i></i><i></i><i></i><i></i><i></i><i class="ap"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="font-size:15px;margin-top:6px;color:var(--muted)">1 das 12 barreiras</p></div>
+                <div><small>EQVE-AVE · papéis sociais</small><div class="tres-baixos"><div><i class="ico" data-icon="pessoa"></i>2,0</div><div><i class="ico" data-icon="pessoa"></i>2,0</div><div><i class="ico" data-icon="pessoa"></i>1,8</div></div><p style="font-size:15px;margin-top:6px;color:var(--muted)">baixo nos 3 casos</p></div>
+              </div>
+              <p>Construtos vizinhos, não o mesmo número. Um não explica o outro.</p>
+            </article>
+          </div>
+          <div class="fecho" data-step="4" data-anim="up"><i class="ico" data-icon="lupa"></i><span>São três casos: o achado <b>gera hipótese</b>, não descreve a população.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 limites -->
+    <section class="slide" data-title="Limitações" data-sec="Discussão" data-steps="1">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Limites</p><h2>O que esta série não faz, e o que ela sugere</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-lim">
+          <div class="lim-esq">
+            <div class="card plano" data-anim="up">
+              <div><small>Previsto</small><div class="gente" id="gente15"></div><p>cerca de 15 pessoas e uma correlação</p></div>
+              <div><small>Realizado</small><div class="gente" id="gente3"></div><p>3 completaram: série de casos descritiva</p></div>
+            </div>
+            <div class="tiles">
+              <div class="card tile" data-anim="pop" style="--d:.2s"><i class="ico" data-icon="pessoas"></i><div><b>Três casos, uma clínica</b><span>Não estima causa nem prevalência. Murad et al., 2018</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.3s"><i class="ico" data-icon="prancheta"></i><div><b>Validade de conteúdo</b><span>O corte de 3 ou mais é deste trabalho</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.4s"><i class="ico" data-icon="soma"></i><div><b>Escores só como total</b><span>Fugl-Meyer em escalas diferentes</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.5s"><i class="ico" data-icon="falta"></i><div><b>MIF de P03 ausente</b><span>Não foi obtida na ficha</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.6s"><i class="ico" data-icon="caneta"></i><div><b>Adesão só em P02</b><span>O que a própria participante marcou. Bollen et al., 2014</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.7s"><i class="ico" data-icon="pecas"></i><div><b>CIF como organizador</b><span>Não é codificação oficial</span></div></div>
+            </div>
+          </div>
+          <div class="lim-dir" data-step="1" data-anim="right">
+            <div><p class="olho">Hipóteses · não é recomendação clínica</p><h3>Da barreira observada ao próximo estudo</h3></div>
+            <div class="hip" data-anim="left" style="--d:.2s"><div class="de" style="--c:var(--fa)"><b>Repetições demais (P01) e fácil demais (P03)</b><span>fatores ambientais</span></div><svg viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#f5b7a8" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="para">Comparar dose fixa e dose ajustada ao caso<small>Vadas et al., 2022</small></div></div>
+            <div class="hip" data-anim="left" style="--d:.4s"><div class="de" style="--c:var(--fa)"><b>A mesma receita, percebida de formas opostas</b><span>carga da tarefa</span></div><svg viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#f5b7a8" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="para">Uma versão mais fácil e uma mais difícil de cada exercício<small>Odetunde et al., 2024</small></div></div>
+            <div class="hip" data-anim="left" style="--d:.6s"><div class="de" style="--c:var(--fc)"><b>Desmotivação (P01, P02)</b><span>funções do corpo</span></div><svg viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#f5b7a8" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="para">Metas curtas e um contato no meio dos 14 dias<small>Mahmood et al., 2022</small></div></div>
+            <div class="hip" data-anim="left" style="--d:.8s"><div class="de" style="--c:var(--fp)"><b>Fisioterapeuta teria mais efeito (P01, P03)</b><span>fatores pessoais</span></div><svg viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#f5b7a8" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="para">Explicar, na entrega, que o exercício em casa continua a sessão</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 conclusão -->
+    <section class="slide" data-title="Conclusão" data-sec="Discussão" data-steps="5">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Conclusão</p><h2>As barreiras não ficaram num componente só</h2><div class="conc-cif" data-grow style="--d:.2s"><i style="background:var(--fc)"></i><i style="background:var(--ap)"></i><i style="background:var(--fa)"></i><i style="background:var(--fp)"></i></div></div><nav class="trilha"></nav></header>
+        <div class="stage st-conc">
+          <div class="conc-grade">
+            <div class="card conc" style="--c:var(--fp)" data-step="1" data-anim="up"><b data-count="2">2</b><p>barreiras se repetiram: <strong>desmotivação</strong> e a crença de que o exercício com o fisioterapeuta tem mais efeito</p></div>
+            <div class="card conc" style="--c:var(--p01)" data-step="2" data-anim="up"><b data-count="7">7</b><p>barreiras em <strong>P01</strong>, que tinha a subescala motora em 66/66 e MIF 117</p></div>
+            <div class="card conc" style="--c:var(--coral-deep)" data-step="3" data-anim="up"><b>≤ 2</b><p><strong>papéis sociais</strong> foi o domínio de qualidade de vida mais baixo nos três</p></div>
+            <div class="card conc" style="--c:var(--ok)" data-step="4" data-anim="up"><b><span data-count="100">100</span>%</b><p>de adesão à cartilha de mobilidade em <strong>P02</strong></p></div>
+          </div>
+          <p class="cautela" data-step="5" data-anim="fade"><i class="ico" data-icon="lupa"></i>Estes achados descrevem três casos e não se estendem à população de pessoas com AVC.</p>
+          <div class="final" data-step="5" data-anim="up" style="--d:.3s">
+            <div><h3>Obrigado. <span>Perguntas?</span></h3><p>Luís Antonio Muniz do Amaral · orientação: Luciano Bernardes Junior</p></div>
+            <button type="button" class="btn" id="ir-refs">Ver referências</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- referências -->
+    <section class="slide appendix" data-title="Referências" data-sec="">
+      <div class="pad">
+        <header class="head"><div><h2>Referências</h2></div></header>
+        <div class="stage refs">
+          <p><b>Bernhardt et al., 2017</b>Fase crônica a partir de seis meses.</p>
+          <p><b>Winstein et al., 2016</b>Diretriz de reabilitação do AVC.</p>
+          <p><b>French et al., 2016</b>Treino repetitivo de tarefas. Cochrane.</p>
+          <p><b>Hillier e Inglis-Jassiem, 2010</b>Reabilitação em casa ou em centro.</p>
+          <p><b>English et al., 2014</b>Atividade física de quem vive na comunidade.</p>
+          <p><b>Nicholson et al., 2013</b>Barreiras à atividade física após o AVC.</p>
+          <p><b>Vadas et al., 2022</b>Adesão à prática autodirigida.</p>
+          <p><b>Carr e Shepherd, 2008</b>Treino orientado à tarefa.</p>
+          <p><b>Nascimento, 2019</b>Questionário de barreiras. Dissertação, UDESC.</p>
+          <p><b>Nascimento et al., 2024</b>Validade de conteúdo do questionário.</p>
+          <p><b>Organização Mundial da Saúde, 2003</b>Classificação Internacional de Funcionalidade.</p>
+          <p><b>Relhas et al., 2018</b>A CIF no AVC.</p>
+          <p><b>Folstein, Folstein e McHugh, 1975</b>Mini Exame do Estado Mental.</p>
+          <p><b>Bertolucci et al., 1994</b>MEEM, escolaridade e ponto de corte.</p>
+          <p><b>Michaelsen et al., 2011</b>Fugl-Meyer, versão brasileira.</p>
+          <p><b>Riberto et al., 2004</b>MIF, versão brasileira.</p>
+          <p><b>Williams et al., 1999</b>Stroke Specific Quality of Life Scale.</p>
+          <p><b>Lima et al., 2008</b>EQVE-AVE e modelo Rasch.</p>
+          <p><b>Brasil, 2012</b>Resolução CNS nº 466.</p>
+          <p><b>Mahmood et al., 2022</b>Consenso sobre adesão ao exercício em casa.</p>
+          <p><b>Lavis, van Vliet e Tavener, 2023</b>Reabilitação domiciliar.</p>
+          <p><b>Odetunde et al., 2024</b>Adesão e a fala de cuidadores.</p>
+          <p><b>Bollen et al., 2014</b>Medidas de adesão autorrelatada.</p>
+          <p><b>Murad et al., 2018</b>O que uma série de casos pode afirmar.</p>
+          <p><b>Ozkan et al., 2024</b>Participação meses depois do AVC.</p>
+          <p><b>Lee e Howe, 2024 · Rensink et al., 2009</b>Treino orientado à tarefa. Lista completa em ABNT no artigo.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="progress"><div></div></div>
+    <div id="frag-hint" hidden>continua</div>
+    <div class="nav">
+      <button type="button" id="antes" aria-label="Anterior">←</button>
+      <button type="button" id="depois" aria-label="Próximo">→</button>
+    </div>
+    <div id="hud">1 / 16</div>
+    <div id="overview" hidden></div>
+    <div id="ajuda" hidden>
+      <div class="ajuda-card">
+        <h3>Controles</h3>
+        <ul>
+          <li><b>→</b>, espaço ou Page Down: avança um passo</li>
+          <li><b>←</b> ou Page Up: volta um passo</li>
+          <li><b>F</b>: tela cheia</li>
+          <li><b>N</b>: notas do apresentador</li>
+          <li><b>O</b>: visão geral dos slides</li>
+          <li><b>R</b>: referências</li>
+        </ul>
+        <button type="button" class="btn" id="fechar-ajuda">Fechar</button>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </div>
+</div>
+
+<div id="app-notas">
+  <div id="nt-top">
+    <div><div id="nt-kicker">Notas · esta janela fica com você</div><h1 id="nt-titulo">Notas</h1></div>
+    <div id="nt-tempo">0:00</div>
+  </div>
+  <p id="nt-meta"></p>
+  <ol id="nt-passos"></ol>
+  <div id="nt-acoes"><button type="button" id="nt-prev">Anterior</button><button type="button" id="nt-next">Próximo</button></div>
+  <button type="button" id="nt-zerar">Zerar o cronômetro</button>
+</div>
+
+<script>
+const ICONES = {
+  pessoa: '<circle cx="12" cy="6.5" r="3.5"/><path d="M5 21v-4.5a7 7 0 0 1 14 0V21"/>',
+  pessoas: '<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20v-3a6 6 0 0 1 12 0v3"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5V20"/>',
+  casa: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  clinica: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M12 9v7M8.5 12.5h7"/>',
+  raio: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  ciclo: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
+  bateria: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M5.5 10v4"/>',
+  arvore: '<path d="M12 22v-6"/><path d="M12 3l6 7h-3l4 6H5l4-6H6z"/>',
+  coracao: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  deficit: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  x: '<path d="M5 5l14 14M19 5L5 19"/>',
+  prancheta: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
+  levantar: '<path d="M4 21v-7h8v7M4 14V6"/><path d="M18 17V5M14.5 8.5L18 5l3.5 3.5"/>',
+  pfrente: '<path d="M2 21h20"/><rect x="10" y="15" width="5" height="6" rx="1"/><path d="M3 10c3-5 10-5 14 1"/><path d="M14 11.5l3 .5.5-3"/>',
+  plado: '<path d="M2 21h20"/><rect x="10" y="15" width="5" height="6" rx="1"/><path d="M5 12h14M16 9l3 3-3 3"/><path d="M8 9L5 12l3 3"/>',
+  maos: '<path d="M3 21v-7h8v7M3 14V6"/><path d="M14 14c0-2 1.5-3 3-3h1.5c1.4 0 2.5 1.1 2.5 2.5V17a4 4 0 0 1-4 4h-1a3 3 0 0 1-3-3z"/><path d="M17 11V7"/>',
+  alcance: '<circle cx="18" cy="6" r="3"/><path d="M3 18h7l5-8"/><path d="M12 12l3-2"/>',
+  moedas: '<circle cx="9" cy="5" r="2.5"/><path d="M5 11h12l-1.5 10h-9z"/><path d="M9 8v2"/>',
+  caneta: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  agua: '<path d="M3 10h6l-1 10H4z"/><path d="M15 10h6l-1 10h-4z"/><path d="M7 7c2-3 8-3 10 0"/><path d="M15 5l2 2-2 2"/>',
+  soma: '<path d="M18 4H6l6 8-6 8h12"/>',
+  falta: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  pecas: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+  escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
+  corte: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/>',
+  volta: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+  semp: '<path d="M8 21V8a4 4 0 1 1 4 4H8"/><path d="M4 4l16 16"/>'
+};
+function ico(nome) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[nome] || '') + '</svg>';
+}
+
+const CASOS = [
+  { id:'P01', idade:49, sexo:'homem', tipo:'AVC isquêmico · recidiva', meses:12, lado:'direito', dominante:'Dominante afetado', mao:'Destro', hemi:'Hemisfério esquerdo', meem:'28', fm:'66/66', fmNota:'motora', mif:'117', eqve:'179', cartilha:'8 exercícios', reps:480, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:7, condicoes:'Diabetes. Antiagregante, hipoglicemiante, estatina e antidepressivo.', cuidador:'Sem cuidador.', orientacao:'Já tinha orientação domiciliar impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'Não devolveu a tabela de automonitoramento.' },
+  { id:'P02', idade:40, sexo:'mulher', tipo:'Primeiro evento', meses:87, lado:'esquerdo', dominante:'Dominante preservado', mao:'Destra', hemi:'Hemisfério direito', meem:'30', fm:'54/126', fmNota:'completa', mif:'90', eqve:'214', cartilha:'4 de mobilidade', reps:240, adesao:'Adesão de 100%', adesaoBoa:true, nBarreiras:1, condicoes:'Hipertensão. Anti-hipertensivo, anticonvulsivante e antiespástico.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Já tinha orientação verbal e impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'A tabela voltou com os quatro exercícios marcados nas duas semanas.' },
+  { id:'P03', idade:59, sexo:'mulher', tipo:'AVC hemorrágico · recidiva', meses:108, lado:'direito', dominante:'Dominante afetado', mao:'Destra', hemi:'Hemisfério esquerdo', meem:'27', fm:'68/126', fmNota:'completa', mif:'—', eqve:'200', cartilha:'4 de mobilidade', reps:240, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:4, condicoes:'Levotiroxina e colchicina. Andava com bengala.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Não tinha recebido orientação domiciliar antes.', suporte:'', adesaoLonga:'Relatou ter feito os exercícios, exceto no dia da fisioterapia, e não devolveu a tabela.' }
+];
+
+const BARREIRAS = [
+  { n:1, txt:'Esquecimento das tarefas', curto:'Esquecimento', comp:'fc', casos:['P03'] },
+  { n:3, txt:'Desmotivação depois do início', curto:'Desmotivação', comp:'fc', casos:['P01','P02'] },
+  { n:12, txt:'Preferência pelo braço não afetado', curto:'Prefere o braço não afetado', comp:'ap', casos:['P03'] },
+  { n:14, txt:'Não sabia da importância da atividade após o AVC', curto:'Não sabia da importância', comp:'fp', casos:['P01'] },
+  { n:17, txt:'Limitação física percebida pelo AVC', curto:'Limitação física', comp:'fc', casos:['P01'] },
+  { n:18, txt:'Dificuldade cognitiva percebida', curto:'Dificuldade cognitiva', comp:'fc', casos:['P01'] },
+  { n:24, txt:'Tarefa considerada muito fácil', curto:'Tarefa muito fácil', comp:'fa', casos:['P03'] },
+  { n:25, txt:'Repetições consideradas excessivas', curto:'Repetições excessivas', comp:'fa', casos:['P01'] },
+  { n:26, txt:'Exercício com o fisioterapeuta teria mais efeito', curto:'Fisioterapeuta teria mais efeito', comp:'fp', casos:['P01','P03'] },
+  { n:28, txt:'Não gostou das tarefas orientadas', curto:'Não gostou das tarefas', comp:'fp', casos:['P01'] }
+];
+
+const COMP = [
+  { id:'fc', nome:'Funções do corpo', itens:9, lista:'1, 3, 9 e 16 a 21', pergunta:'O que a pessoa percebe no próprio corpo.', ex:['Esquecimento (1)', 'Desmotivação (3)', 'Limitação física (17)', 'Dificuldade cognitiva (18)'] },
+  { id:'ap', nome:'Atividades e participação', itens:8, lista:'2, 12, 22, 23, 29 a 31 e 33', pergunta:'O que percebe ao executar a tarefa.', ex:['Preferência pelo braço não afetado (12)', 'Tarefa difícil demais (23)'] },
+  { id:'fa', nome:'Fatores ambientais', itens:9, lista:'4, 6 a 8, 24, 25, 27, 32 e 34', pergunta:'O que atribui ao ambiente e à prescrição.', ex:['Tarefa fácil demais (24)', 'Repetições excessivas (25)'] },
+  { id:'fp', nome:'Fatores pessoais', itens:8, lista:'5, 10, 11, 13 a 15, 26 e 28', pergunta:'Crenças e hábitos. Estão no modelo, mas a CIF não os classifica.', ex:['Não sabia da importância (14)', 'Fisioterapeuta teria mais efeito (26)', 'Não gostou das tarefas (28)'] }
+];
+
+const CARGA = [
+  { id:'P01', blocos:24, reps:480, sub:'8 exercícios × 3 séries × 20', itens:[['Muito difícil',2],['Muito fácil',2],['Repetições demais',3]], adesao:'Tabela não devolvida', boa:false },
+  { id:'P02', blocos:12, reps:240, sub:'4 exercícios × 3 séries × 20', itens:[['Muito difícil',2],['Muito fácil',0],['Repetições demais',1]], adesao:'Adesão de 100%', boa:true },
+  { id:'P03', blocos:12, reps:240, sub:'4 exercícios × 3 séries × 20', itens:[['Muito difícil',0],['Muito fácil',3],['Repetições demais',0]], adesao:'Tabela não devolvida', boa:false }
+];
+
+const DOMINIOS = [
+  { nome:'Energia', v:[5, 5, 3.3] },
+  { nome:'Papéis familiares', v:[4.3, 4, 4.7] },
+  { nome:'Linguagem', v:[1, 4.6, 3.6] },
+  { nome:'Mobilidade', v:[5, 5, 4.8] },
+  { nome:'Humor', v:[2.4, 5, 5] },
+  { nome:'Personalidade', v:[5, 3, 3.7] },
+  { nome:'Autocuidado', v:[5, 4.4, 4.6] },
+  { nome:'Papéis sociais', v:[2, 2, 1.8] },
+  { nome:'Memória', v:[4.3, 4.3, 4] },
+  { nome:'Membro superior', v:[5, 5, 4.4] },
+  { nome:'Visão', v:[3.3, 5, 5] },
+  { nome:'Trabalho', v:[2, 5, 4] }
+];
+
+const REGUAS = [
+  { sig:'MEEM', nome:'Mini Exame do Estado Mental', orig:'Ficha', min:0, max:30, corte:18, zona:'abaixo', vals:{ P01:28, P02:30, P03:27 }, nota:'<b>Corte 18</b> para incluir' },
+  { sig:'Fugl-Meyer', nome:'membro superior · subescala motora', orig:'Ficha', min:0, max:66, vals:{ P01:66 }, nota:'Máximo 66. <b>Não comparar</b> com a escala completa', aviso:true },
+  { sig:'Fugl-Meyer', nome:'membro superior · escala completa', orig:'Ficha', min:0, max:126, vals:{ P02:54, P03:68 }, nota:'Máximo 126. Soma motricidade, sensibilidade, amplitude e dor', aviso:true },
+  { sig:'MIF', nome:'Medida de Independência Funcional', orig:'Ficha', min:18, max:126, vals:{ P01:117, P02:90 }, nota:'Só o total. <b>P03: não obtida</b>' },
+  { sig:'EQVE-AVE', nome:'Qualidade de vida específica', orig:'Autor', min:49, max:245, vals:{ P01:179, P02:214, P03:200 }, nota:'12 domínios. Maior é melhor' },
+  { sig:'Barreiras', nome:'Questionário · cada um dos 34 itens', orig:'Autor', min:0, max:4, corte:3, zona:'acima', vals:{}, nota:'<b>Barreira presente: 3 ou mais</b>. Corte deste trabalho' }
+];
+
+const ROTEIRO = [
+  { t:30, passos:['Bom dia. Eu sou o Luís, e o orientador é o professor Luciano Bernardes Junior. O trabalho descreve barreiras ao exercício feito em casa, sozinho, depois do AVC. É uma série de três casos: serve para descrever estas três pessoas, não para generalizar.'] },
+  { t:50, passos:['A linha do tempo se desenha: o AVC, os primeiros seis meses e, daí em diante, a fase crônica. Bernhardt, 2017. Embaixo: incapacidade, vida diária e reabilitação que continua. Winstein, 2016.', 'Clique: os três casos caem na linha, em 12, 87 e 108 meses.', 'Clique: a leitura. Nenhum estava no período de maior recuperação espontânea.'] },
+  { t:60, passos:['Na clínica, a prática é supervisionada. O treino orientado à tarefa tem benefício com evidência baixa a moderada, e a dose é incerta. French, 2016. A cartilha leva a prática para casa, onde a pessoa fica sozinha.', 'Clique: em casa aparecem barreiras de motivação, ambiente, saúde e dos próprios déficits. O apoio social facilita. Nicholson, 2013. Personalizar, não padronizar: Vadas, 2022.', 'Clique: a lacuna. Não achamos descrição item a item depois de uma cartilha de clínica-escola. O instrumento existe: 34 itens, de 0 a 4. Nascimento, 2019 e 2024.'] },
+  { t:40, passos:['O modelo da CIF se desenha: condição de saúde, corpo, atividades e participação, e o contexto, que são os fatores ambientais e pessoais. Organiza a barreira sem chamá-la de falta de colaboração. OMS, 2003.', 'Clique: os 34 itens caem nos componentes, 9, 8, 9 e 8. Cada um tem o próprio slide.', 'Clique: a regra. Foi o conteúdo principal da frase. Fácil demais e repetições excessivas julgam a prescrição e foram para ambientais. Difícil demais julga a execução e foi para atividades. Não é código oficial.'] },
+  { t:15, passos:['Funções do corpo: nove itens. Nesta série, cinco marcações. Esquecimento em P03, desmotivação em P01 e P02, limitação física e dificuldade cognitiva em P01.'] },
+  { t:15, passos:['Atividades e participação: oito itens, e só uma marcação chegou a 3. P03 prefere o braço não afetado. O item 23, tarefa difícil demais, ficou abaixo do corte.'] },
+  { t:15, passos:['Fatores ambientais: nove itens. As duas marcações são as de carga. P03 achou a tarefa fácil demais e P01 achou as repetições excessivas.'] },
+  { t:15, passos:['Fatores pessoais: oito itens. Estão no modelo, mas a CIF não os classifica. P01 não sabia da importância e não gostou das tarefas. P01 e P03 acharam que com o fisioterapeuta teria mais efeito.'] },
+  { t:40, passos:['Leia o objetivo. À direita, o caminho: a cartilha, o questionário, o corte em 3, a CIF e a leitura caso a caso.', 'Clique: a qualidade de vida envolve tudo como contexto. Não é segundo objetivo, e não há correlação nem valor de p.'] },
+  { t:55, passos:['Descritiva, transversal e retrospectiva, sem valor de p. O CEP aprovou antes da coleta: parecer 7.819.67.', 'Clique: das quatro pessoas triadas, uma saiu porque o laudo era de meningite, não de AVC. Três completaram os dois encontros.', 'Clique: os critérios de inclusão e a origem dos dados. MEEM, MIF e Fugl-Meyer vieram das fichas; a EQVE-AVE e o questionário fui eu que apliquei.'] },
+  { t:60, passos:['Encontro 1: EQVE-AVE, entrega da cartilha e demonstração. Os 14 dias se preenchem: três séries de 20, uma vez ao dia, marcando na tabela, com a fisioterapia semanal mantida. Encontro 2: o questionário, lido em voz alta. Embaixo, os oito exercícios.', 'Clique: quem recebeu o quê. P01 recebeu os oito, porque estava em 66/66 na subescala motora. P02 e P03 receberam os quatro de mobilidade, porque usavam a mão só para o básico. Isso dá 480 e 240 repetições por dia.'] },
+  { t:50, passos:['Cada régua mostra a escala inteira e onde cada caso caiu. MEEM bem acima do corte de 18. Fugl-Meyer em duas réguas, de 66 e de 126, que não se comparam. MIF só para P01 e P02. EQVE-AVE de 49 a 245. O questionário vai de 0 a 4 por item.', 'Clique: a leitura. O corte de 3 é critério deste trabalho, porque o instrumento só tem validade de conteúdo.'] },
+  { t:70, passos:['Três colunas, uma por clique.', 'P01: 49 anos, 12 meses, dominante afetado, teto da subescala motora e MIF 117. Sete barreiras. Não devolveu a tabela.', 'P02: 40 anos, 87 meses, dominante preservado, MIF 90. Uma barreira. Adesão de 100% ao que foi orientado.', 'P03: 59 anos, 108 meses, de bengala, sem MIF. Quatro barreiras. Relatou ter feito os exercícios, menos no dia da fisioterapia, e não devolveu a tabela.'] },
+  { t:12, passos:['O contexto clínico dos três: medicação, cuidador e o que houve com a tabela. Se a banca não pedir, passe direto.'] },
+  { t:60, passos:['A matriz: as dez barreiras que chegaram a 3 ou mais em algum caso, na cor do componente.', 'Clique: P01 acende sete.', 'Clique: P02 acende uma, a desmotivação, com escore 4.', 'Clique: P03 acende quatro, uma em cada componente.', 'Clique: duas se repetiram, a desmotivação e a crença de que com o fisioterapeuta teria mais efeito.'] },
+  { t:40, passos:['As doze marcações caem nos componentes: corpo 5, pessoais 4, ambientais 2, atividades 1.', 'Clique: a leitura. Nenhum componente concentrou tudo. As duas ambientais são as de carga.'] },
+  { t:55, passos:['A lógica foi a mesma: três de vinte, uma vez ao dia. Cada bloco são 20 repetições, então P01 fez 480 e os outros 240. Os medidores mostram os itens de carga de 0 a 4, com a faixa de barreira em coral.', 'Clique: a mesma receita foi percebida de formas opostas. Não diga que P01 e P03 tiveram adesão zero: a tabela não voltou.'] },
+  { t:50, passos:['O radar da EQVE-AVE se desenha. Mais longe do centro é melhor. É contexto, não desfecho.', 'Clique: os três ficam visíveis juntos.', 'Clique: papéis sociais pulsa. É o único domínio em 2 ou menos nos três, inclusive em P02, que teve o maior total, 214.', 'Clique: o cuidado. Não é a mesma medida da barreira de participação. A linguagem de P01 deu 1,0, mas a fala e a escuta estavam normais na coleta.'] },
+  { t:65, passos:['Três achados, um por clique.', 'Achado 1: a barreira não acompanhou a independência. P01 tinha MIF 117 e sete barreiras; P02, MIF 90 e uma. P03 fica de fora porque não tem MIF.', 'Achado 2: o que se repetiu não estava na execução. A desmotivação e a crença no fisioterapeuta apareceram mesmo com o suporte avaliado como excelente.', 'Achado 3: papéis sociais ficou baixo nos três, mas atividades e participação quase não apareceu no questionário. São construtos vizinhos.', 'Clique: três casos geram hipótese, não descrevem a população.'] },
+  { t:50, passos:['Estavam previstas cerca de 15 pessoas e uma correlação. Três completaram, e o estudo virou série de casos. As limitações estão em seis blocos; fale direto, sem pedir desculpas.', 'Clique: cada barreira observada vira uma hipótese para outro estudo, não uma recomendação clínica.'] },
+  { t:35, passos:['O título já é a conclusão: as barreiras não ficaram num componente só.', 'Duas barreiras se repetiram.', 'P01, com o teto motor e MIF 117, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos. Agradeça e abra para perguntas. A tecla R abre as referências.'] },
+  { t:0, passos:['Referências. A seta para a esquerda volta para as perguntas.'] }
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function cor(id) { return 'var(--' + id.toLowerCase() + ')'; }
+function corHex(nome) { return getComputedStyle(document.documentElement).getPropertyValue('--' + nome).trim(); }
+function contagem(casoId, compId, sem) {
+  return BARREIRAS.filter(b => b.comp === compId && b.casos.includes(casoId) && !(sem && (b.n === 24 || b.n === 25))).length;
+}
+function serieComp(compId, sem) {
+  return BARREIRAS.filter(b => b.comp === compId && !(sem && (b.n === 24 || b.n === 25))).reduce((a, b) => a + b.casos.length, 0);
+}
+
+/* ---------- construtores ---------- */
+function montarIcones(root) {
+  (root || document).querySelectorAll('[data-icon]').forEach(el => { if (!el.firstChild) el.innerHTML = ico(el.dataset.icon); });
+}
+
+function montarLinhaTempo() {
+  const X = m => 90 + m / 120 * 1340;
+  const Y = 182;
+  const petrol = corHex('petrol');
+  let g = '';
+  g += '<rect x="' + X(0) + '" y="' + (Y - 13) + '" width="' + (X(6) - X(0)) + '" height="26" rx="13" fill="#d8cfbf" data-grow style="--d:.2s"/>';
+  g += '<rect x="' + (X(6) + 5) + '" y="' + (Y - 13) + '" width="' + (X(120) - X(6) - 5) + '" height="26" rx="13" fill="' + petrol + '" data-grow style="--d:.55s"/>';
+  [0, 6, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120].forEach((m, k) => {
+    const lab = m === 0 ? '0' : m === 6 ? '6 m' : m === 12 ? '1 ano' : (m / 12) + ' anos';
+    g += '<g data-anim="fade" style="--d:' + (0.6 + k * 0.05).toFixed(2) + 's"><line x1="' + X(m) + '" x2="' + X(m) + '" y1="' + (Y + 18) + '" y2="' + (Y + 28) + '" stroke="#8fa3a9" stroke-width="2"/><text x="' + X(m) + '" y="' + (Y + 52) + '" text-anchor="middle" font-size="19" fill="#4e656e" font-family="Segoe UI">' + lab + '</text></g>';
+  });
+  g += '<text x="' + X(120) + '" y="' + (Y + 92) + '" text-anchor="end" font-size="17" fill="#4e656e" font-family="Segoe UI" data-anim="fade" style="--d:1.2s">tempo desde o último evento →</text>';
+  g += '<text x="' + X(48) + '" y="' + (Y - 30) + '" text-anchor="middle" font-size="26" font-weight="800" fill="' + petrol + '" font-family="Segoe UI" data-anim="up" style="--d:1s">Fase crônica: a partir de 6 meses</text>';
+  g += '<g data-anim="pop" style="--d:.1s"><circle cx="' + X(0) + '" cy="' + Y + '" r="30" fill="' + corHex('coral') + '"/><g transform="translate(' + (X(0) - 15) + ' ' + (Y - 15) + ') scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round">' + ICONES.raio + '</g></g>';
+  g += '<text x="' + X(0) + '" y="' + (Y - 46) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + corHex('coral-deep') + '" font-family="Segoe UI" data-anim="fade" style="--d:.2s">AVC</text>';
+  CASOS.forEach((c, k) => {
+    const x = X(c.meses);
+    const hex = corHex(c.id.toLowerCase());
+    g += '<g data-step="1"><g data-anim="drop" style="--d:' + (k * 0.22).toFixed(2) + 's">' +
+      '<line x1="' + x + '" x2="' + x + '" y1="' + (Y - 14) + '" y2="' + (Y - 92) + '" stroke="' + hex + '" stroke-width="4"/>' +
+      '<circle cx="' + x + '" cy="' + Y + '" r="10" fill="#fff" stroke="' + hex + '" stroke-width="5"/>' +
+      '<circle cx="' + x + '" cy="' + (Y - 118) + '" r="30" fill="' + hex + '"/>' +
+      '<text x="' + x + '" y="' + (Y - 111) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Segoe UI">' + c.id + '</text>' +
+      '<text x="' + (x + 40) + '" y="' + (Y - 111) + '" font-size="24" font-weight="800" fill="' + hex + '" font-family="Segoe UI">' + c.meses + ' meses</text>' +
+      '</g></g>';
+  });
+  document.getElementById('linha-tempo').innerHTML = g;
+}
+
+function montarPontos34() {
+  document.getElementById('pontos34').innerHTML = Array.from({ length: 34 }, (_, k) => '<i data-anim="pop" style="--d:' + (0.2 + k * 0.025).toFixed(3) + 's"></i>').join('');
+}
+
+function desenharCif(svg, foco) {
+  const caixa = { fc:{ x:20, y:240 }, ap:{ x:520, y:240 }, fa:{ x:20, y:480 }, fp:{ x:520, y:480 } };
+  const w = 400, h = 130;
+  const vivo = !foco;
+  let g = '';
+  const linhas = ['M470 112 V545', 'M420 305 H520', 'M420 545 H520', 'M395 112 L220 240', 'M545 112 L720 240'];
+  linhas.forEach((d, k) => {
+    g += '<path d="' + d + '" stroke="#8fa3a9" stroke-width="4" fill="none" stroke-linecap="round"' +
+      (vivo ? ' pathLength="1" data-draw style="--d:' + (0.5 + k * 0.12).toFixed(2) + 's"' : '') + '/>';
+  });
+  g += '<g' + (vivo ? ' data-anim="drop" style="--d:.1s"' : '') + '><rect x="290" y="20" width="360" height="92" rx="20" fill="' + corHex('petrol') + '"/>' +
+    '<text x="470" y="54" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="2" fill="#f5b7a8" font-family="Segoe UI">CONDIÇÃO DE SAÚDE</text>' +
+    '<text x="470" y="90" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Segoe UI">AVC, fase crônica</text></g>';
+  COMP.forEach((c, k) => {
+    const p = caixa[c.id];
+    const hex = corHex(c.id);
+    let dots = '';
+    for (let i = 0; i < c.itens; i++) {
+      dots += '<circle cx="' + (p.x + 36 + i * 29) + '" cy="' + (p.y + 94) + '" r="11" fill="' + hex + '"' +
+        (vivo ? ' data-anim="pop" style="--d:' + (k * 0.25 + i * 0.05).toFixed(2) + 's"' : '') + '/>';
+    }
+    const estado = (c.id === foco ? ' sel' : '') + (foco && c.id !== foco ? ' off' : '');
+    g += '<g class="cif-box' + estado + '">' +
+      '<g' + (vivo ? ' data-anim="up" style="--d:' + (0.8 + k * 0.12).toFixed(2) + 's"' : '') + '><rect x="' + p.x + '" y="' + p.y + '" width="' + w + '" height="' + h + '" rx="22" fill="#fff" stroke="' + hex + '" stroke-width="3"/>' +
+      '<text x="' + (p.x + 26) + '" y="' + (p.y + 50) + '" font-size="26" font-weight="800" fill="' + hex + '" font-family="Segoe UI">' + esc(c.nome) + '</text></g>' +
+      '<g' + (vivo ? ' data-step="1"' : '') + '><text x="' + (p.x + w - 24) + '" y="' + (p.y + 102) + '" text-anchor="end" font-size="23" font-weight="800" fill="#16323c" font-family="Segoe UI">' + c.itens + ' itens</text>' + dots + '</g></g>';
+  });
+  svg.innerHTML = g;
+}
+function painelComp(id) {
+  const c = COMP.find(x => x.id === id);
+  const marcas = [];
+  BARREIRAS.filter(b => b.comp === id).forEach(b => b.casos.forEach(caso => marcas.push({ b, caso })));
+  const nota = id === 'ap' ? '<p class="comp-nota">O item 23, tarefa difícil demais, ficou abaixo do corte de 3.</p>' : '';
+  return '<div class="comp-painel"><div class="comp-topo"><b data-count="' + marcas.length + '">' + marcas.length + '</b><span>' + (marcas.length === 1 ? 'marcação nesta série' : 'marcações nesta série') + '</span></div>' +
+    '<p class="pergunta">' + esc(c.pergunta) + '</p><p class="itens">' + c.itens + ' itens no questionário: ' + esc(c.lista) + '</p>' +
+    '<div class="comp-lista">' + marcas.map((m, i) => '<div class="comp-item" data-anim="left" style="--c:var(--' + id + ');--d:' + (0.2 + i * 0.08).toFixed(2) + 's"><b>' + m.b.n + '</b><span>' + esc(m.b.txt) + '</span><i class="chip-caso" style="--c:' + cor(m.caso) + '">' + m.caso + '</i></div>').join('') + '</div>' + nota + '</div>';
+}
+function montarCif() {
+  document.querySelectorAll('.cif-svg').forEach(svg => desenharCif(svg, svg.dataset.foco || ''));
+  document.querySelectorAll('[data-comp]').forEach(el => { el.innerHTML = painelComp(el.dataset.comp); });
+  document.getElementById('cif-resumo').innerHTML = COMP.map(c => '<div class="cif-linha" style="--c:' + cor(c.id) + '"><b>' + esc(c.nome) + '</b><span>' + c.itens + ' itens</span></div>').join('');
+}
+
+function montarPipe() {
+  const nos = [
+    ['casa', 'Cartilha e 14 dias em casa', 'prática autoadministrada, orientada à tarefa'],
+    ['prancheta', 'Questionário de barreiras', '34 itens, de 0 a 4'],
+    ['check', 'Barreira presente', 'escore de 3 ou mais'],
+    ['pecas', 'Componente da CIF', 'corpo, atividades, ambiente, pessoais'],
+    ['lupa', 'Leitura caso a caso', 'descritiva, sem valor de p']
+  ];
+  const pipe = document.getElementById('pipe');
+  pipe.insertAdjacentHTML('beforeend', nos.map((n, k) => '<div class="no" data-anim="left" style="--d:' + (0.4 + k * 0.22).toFixed(2) + 's"><i class="ico" data-icon="' + n[0] + '"></i><div><b>' + n[1] + '</b><span>' + n[2] + '</span></div></div>').join(''));
+}
+
+function montarDias() {
+  document.getElementById('dias').innerHTML = Array.from({ length: 14 }, (_, k) => '<div class="dia" data-anim="pop" style="--d:' + (0.3 + k * 0.08).toFixed(2) + 's">' + (k + 1) + '</div>').join('');
+}
+
+function montarReguas() {
+  const ordem = ['P01', 'P02', 'P03'];
+  document.getElementById('reguas').innerHTML = REGUAS.map((r, ri) => {
+    const pos = v => (v - r.min) / (r.max - r.min) * 100;
+    const ents = Object.entries(r.vals).sort((a, b) => a[1] - b[1]);
+    const niveis = [];
+    let prev = null;
+    ents.forEach(([id, v]) => {
+      let lv = 0;
+      if (prev && pos(v) - pos(prev.v) < 9) lv = prev.lv ? 0 : 1;
+      niveis.push({ id, v, lv });
+      prev = { v, lv };
+    });
+    niveis.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
+    const base = 0.35 + ri * 0.14;
+    const pins = niveis.map((p, k) => '<div class="pin" data-anim="drop" style="left:' + pos(p.v) + '%;--c:' + cor(p.id) + ';--lv:' + p.lv + ';--d:' + (base + 0.35 + k * 0.14).toFixed(2) + 's"><b>' + p.id + ' · ' + p.v + '</b><i></i></div>').join('');
+    let corte = '';
+    if (r.corte != null) {
+      const zona = r.zona === 'abaixo' ? '<div class="zona abaixo" style="width:' + pos(r.corte) + '%"></div>' : '<div class="zona acima" style="left:' + pos(r.corte) + '%"></div>';
+      corte = zona + '<div class="corte" style="left:' + pos(r.corte) + '%"></div><span class="lim cut" style="left:' + pos(r.corte) + '%">' + r.corte + '</span>';
+    }
+    return '<div class="regua-row' + (r.aviso ? ' aviso' : '') + '" data-anim="up" style="--d:' + base.toFixed(2) + 's">' +
+      '<div class="regua-rot"><b>' + r.sig + '<em class="' + (r.orig === 'Autor' ? 'autor' : '') + '">' + r.orig + '</em></b><span>' + r.nome + '</span></div>' +
+      '<div class="regua"><div class="trilho2" data-grow style="--d:' + (base + 0.1).toFixed(2) + 's"></div>' + corte + pins + '<span class="lim">' + r.min + '</span><span class="lim max">' + r.max + '</span></div>' +
+      '<div class="regua-nota">' + r.nota + '</div></div>';
+  }).join('');
+}
+
+function montarCasos() {
+  const root = document.getElementById('casos');
+  root.innerHTML = CASOS.map((c, k) => {
+    return '<article class="caso" data-step="' + (k + 1) + '" data-anim="up" style="--c:' + cor(c.id) + '">' +
+      '<div class="caso-in"><div class="face caso-front">' +
+        '<header class="c-top"><div><b>' + c.id + '</b><span>' + c.idade + ' anos · ' + c.sexo + '</span></div><p>' + esc(c.tipo) + '</p></header>' +
+        '<div class="c-corpo">' +
+          '<div><div class="c-meses-top"><span>Tempo de lesão</span><b>' + c.meses + ' meses</b></div><div class="c-track"><i data-grow style="--w:' + (c.meses / 120 * 100).toFixed(1) + '%;--d:.35s"></i></div></div>' +
+          '<div class="c-tags"><i>Lado afetado: ' + c.lado + '</i><i>' + c.dominante + '</i></div>' +
+          '<div class="c-scores">' +
+            '<div><small>MEEM</small><b>' + c.meem + '</b></div>' +
+            '<div><small>Fugl-Meyer</small><b>' + c.fm + '</b><em>' + c.fmNota + '</em></div>' +
+            '<div><small>MIF</small><b>' + c.mif + '</b>' + (c.mif === '—' ? '<em>não obtida</em>' : '') + '</div>' +
+            '<div><small>EQVE-AVE</small><b>' + c.eqve + '</b></div>' +
+          '</div>' +
+          '<div class="c-cart"><i class="ico" data-icon="prancheta"></i>' + c.cartilha + ' · ' + c.reps + ' repetições/dia</div>' +
+          '<div class="c-barr">' + BARREIRAS.filter(b => b.casos.includes(c.id)).map((b, j) => '<i data-anim="pop" style="--b:' + cor(b.comp) + ';--d:' + (0.5 + j * 0.07).toFixed(2) + 's">' + esc(b.curto) + '</i>').join('') + '</div>' +
+          '<div class="c-fim"><div class="c-n"><b data-count="' + c.nBarreiras + '" style="--d:.5s">' + c.nBarreiras + '</b><span>' + (c.nBarreiras === 1 ? 'barreira presente' : 'barreiras presentes') + '</span></div>' +
+            '<span class="selo' + (c.adesaoBoa ? ' boa' : '') + '">' + c.adesao + '</span></div>' +
+        '</div></div></div></article>';
+  }).join('');
+}
+function montarContexto() {
+  document.getElementById('contexto').innerHTML = CASOS.map((c, k) => {
+    const lista = BARREIRAS.filter(b => b.casos.includes(c.id)).map(b => '<li>' + esc(b.txt) + '</li>').join('');
+    return '<article class="ctx" data-anim="up" style="--c:' + cor(c.id) + ';--d:' + (k * 0.12).toFixed(2) + 's"><div class="face">' +
+      '<header class="c-top"><div><b>' + c.id + '</b><span>contexto clínico</span></div><p>' + esc(c.mao) + ' · ' + esc(c.hemi) + '</p></header>' +
+      '<div class="c-corpo"><p>' + esc(c.condicoes) + '</p><p>' + esc(c.cuidador) + ' ' + esc(c.orientacao) + '</p>' +
+      (c.suporte ? '<p>' + esc(c.suporte) + '</p>' : '') +
+      '<h3>Barreiras presentes</h3><ul>' + lista + '</ul><h3>Tabela</h3><p>' + esc(c.adesaoLonga) + '</p></div></div></article>';
+  }).join('');
+}
+
+function montarMapa() {
+  const casos = ['P01', 'P02', 'P03'];
+  const nomes = { fc:'Funções do corpo', ap:'Atividades e participação', fa:'Fatores ambientais', fp:'Fatores pessoais' };
+  let h = '<div class="hm-row hm-head"><span>Item</span><span>Barreira</span><span>Componente</span>' + casos.map((c, k) => {
+    const n = CASOS[k].nBarreiras;
+    return '<span class="hm-col" style="--c:' + cor(c) + '"><b>' + c + '</b><em data-step="' + (k + 1) + '"><span data-count="' + n + '">' + n + '</span> ' + (n === 1 ? 'barreira' : 'barreiras') + '</em></span>';
+  }).join('') + '<span></span></div>';
+  h += BARREIRAS.map((b, r) => '<div class="hm-row' + (b.casos.length > 1 ? ' repete' : '') + '" data-anim="left" style="--d:' + (0.1 + r * 0.05).toFixed(2) + 's">' +
+    '<span class="num">' + b.n + '</span><span class="txt">' + esc(b.txt) + '</span><span class="comp"><i class="dot" style="background:var(--' + b.comp + ')"></i>' + nomes[b.comp] + '</span>' +
+    casos.map((c, k) => '<span class="cel">' + (b.casos.includes(c)
+      ? '<i class="bolha" data-step="' + (k + 1) + '" data-anim="pop" style="--d:' + (r * 0.06).toFixed(2) + 's;background:var(--' + b.comp + ')"></i>'
+      : '<i class="vazio" data-step="' + (k + 1) + '" data-anim="fade" style="--d:' + (r * 0.03).toFixed(2) + 's"></i>') + '</span>').join('') +
+    '<span class="tag-rep">em dois casos</span></div>').join('');
+  document.getElementById('mapa').innerHTML = h;
+}
+
+function montarWaffle() {
+  const pintar = (el, sem) => {
+    let idx = 0;
+    el.innerHTML = COMP.map(c => {
+      const sqs = [];
+      BARREIRAS.filter(b => b.comp === c.id && !(sem && (b.n === 24 || b.n === 25))).forEach(b => b.casos.forEach(caso => sqs.push({ b, caso })));
+      const html = sqs.map(s => '<div class="sq" data-anim="drop" data-n="' + s.b.n + '" data-caso="' + s.caso + '" style="--c:var(--' + c.id + ');--d:' + (0.2 + (idx++) * 0.1).toFixed(2) + 's"><span>' + s.b.n + ' · ' + esc(s.b.curto) + '</span><em>' + s.caso + '</em></div>').join('');
+      return '<div class="wcol" style="--c:var(--' + c.id + ')"><div class="wstack">' + html + '</div><div class="wrot" data-anim="up" style="--d:.1s"><b>' + serieComp(c.id, sem) + '</b><span>' + c.nome + '</span><small>' + c.itens + ' itens no questionário</small></div></div>';
+    }).join('');
+  };
+  pintar(document.getElementById('waffle'), false);
+}
+
+function medidor(score, k, base) {
+  const ang = -90 + score * 45;
+  const quente = score >= 3;
+  return '<div class="med' + (quente ? ' quente' : '') + '"><svg viewBox="0 0 150 92">' +
+    '<path d="M20 80 A55 55 0 0 1 130 80" stroke="#e4ded2" stroke-width="14" fill="none" stroke-linecap="round"/>' +
+    '<path d="M113.9 41.1 A55 55 0 0 1 130 80" stroke="' + corHex('coral') + '" stroke-width="14" fill="none" stroke-linecap="round"/>' +
+    '<g class="ponteiro" data-needle style="--a:' + ang + 'deg;--d:' + (base + k * 0.15).toFixed(2) + 's"><line x1="75" y1="80" x2="75" y2="34" stroke="#16323c" stroke-width="4" stroke-linecap="round"/></g>' +
+    '<circle cx="75" cy="80" r="7" fill="#16323c"/></svg>';
+}
+function montarDose() {
+  document.getElementById('dose-esq').innerHTML = '<h3 data-anim="fade">Repetições por dia · cada bloco = 20</h3>' + CARGA.map((c, k) => {
+    const blocos = Array.from({ length: c.blocos }, (_, i) => '<i data-anim="pop" style="--d:' + (0.2 + k * 0.3 + i * 0.03).toFixed(2) + 's"></i>').join('');
+    return '<div class="dose-row" style="--c:' + cor(c.id) + '"><span class="chip-caso">' + c.id + '</span><div class="blocos">' + blocos + '</div><b><span data-count="' + c.reps + '" style="--d:' + (0.2 + k * 0.3).toFixed(2) + 's">' + c.reps + '</span><small>por dia</small></b><span class="sub">' + c.sub + '</span></div>';
+  }).join('') + '<p class="formula" data-anim="up" style="--d:1.4s">Mesma lógica para os três: <b>3 séries de 20, uma vez ao dia</b>. Muda só o número de exercícios.</p>';
+  document.getElementById('dose-dir').innerHTML = '<h3 data-anim="fade" style="padding-left:4px">Carga percebida · itens 23, 24 e 25, de 0 a 4 · coral = barreira</h3>' + CARGA.map((c, k) => {
+    const base = 0.6 + k * 0.3;
+    return '<div class="card med-row" data-anim="right" style="--c:' + cor(c.id) + ';--d:' + (base - 0.3).toFixed(2) + 's"><span class="chip-caso">' + c.id + '</span>' +
+      c.itens.map(([nome, s], i) => medidor(s, i, base) + '<span>' + nome + '</span><b>' + s + '</b></div>').join('') +
+      '<span class="selo' + (c.boa ? ' boa' : '') + '">' + c.adesao + '</span></div>';
+  }).join('');
+}
+
+function montarRadar() {
+  const svg = document.getElementById('radar');
+  const cx = 400, cy = 350, R = 250, n = DOMINIOS.length;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const xy = (i, v) => { const a = ang(i), r = (Number(v) / 5) * R; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const coral = corHex('coral'), coralD = corHex('coral-deep');
+  let g = '';
+  for (let k = 1; k <= 5; k++) {
+    const pts = Array.from({ length: n }, (_, i) => xy(i, k).map(v => v.toFixed(1)).join(',')).join(' ');
+    g += '<polygon points="' + pts + '" fill="' + (k === 2 ? 'rgba(224,106,79,.06)' : 'none') + '" stroke="' + (k === 2 ? 'rgba(196,81,58,.45)' : 'rgba(22,50,60,.14)') + '" stroke-width="' + (k === 2 ? 2 : 1.2) + '" data-anim="fade" style="--d:' + (k * 0.06).toFixed(2) + 's"/>';
+    const p = xy(0, k);
+    g += '<text x="' + (p[0] + 8).toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" font-size="13" fill="#4e656e" font-family="Segoe UI">' + k + '</text>';
+  }
+  DOMINIOS.forEach((d, i) => {
+    const fora = xy(i, 5);
+    const soc = i === 7;
+    g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fora[0].toFixed(1) + '" y2="' + fora[1].toFixed(1) + '" stroke="' + (soc ? coral : 'rgba(22,50,60,.14)') + '" stroke-width="' + (soc ? 3 : 1) + '"/>';
+    const t = xy(i, 5.6);
+    const c = Math.cos(ang(i));
+    const anchor = c > 0.25 ? 'start' : c < -0.25 ? 'end' : 'middle';
+    g += '<text class="lab' + (soc ? ' social' : '') + '" x="' + t[0].toFixed(1) + '" y="' + t[1].toFixed(1) + '" text-anchor="' + anchor + '" dominant-baseline="middle" font-size="' + (soc ? 25 : 20) + '" font-family="Segoe UI" font-weight="' + (soc ? 800 : 600) + '" fill="' + (soc ? coralD : '#16323c') + '" style="transition:opacity .4s">' + esc(d.nome) + '</text>';
+  });
+  const s = xy(7, 1.95);
+  g += '<circle cx="' + s[0].toFixed(1) + '" cy="' + s[1].toFixed(1) + '" r="34" fill="none" stroke="' + coral + '" stroke-width="4" data-step="2" data-pulse/>';
+  CASOS.forEach((c, idx) => {
+    const hex = corHex(c.id.toLowerCase());
+    const pts = DOMINIOS.map((d, i) => xy(i, d.v[idx]).map(v => v.toFixed(1)).join(',')).join(' ');
+    g += '<g class="poli" data-caso="' + c.id + '"><polygon class="area" points="' + pts + '" fill="' + hex + '" stroke="' + hex + '" stroke-width="3.2" stroke-linejoin="round" pathLength="1" data-draw style="--d:' + (0.4 + idx * 0.35).toFixed(2) + 's"/>';
+    DOMINIOS.forEach((d, i) => {
+      const p = xy(i, d.v[idx]);
+      g += '<circle class="pt' + (i === 7 ? ' social' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="' + hex + '" data-anim="fade" style="--d:' + (1.4 + idx * 0.35).toFixed(2) + 's"/>';
+    });
+    g += '</g>';
+  });
+  svg.innerHTML = g;
+  document.getElementById('liga-casos').innerHTML = CASOS.map(c => '<div class="liga" style="--c:' + cor(c.id) + '"><i></i><b>' + c.id + '</b><span>' + c.eqve + '</span></div>').join('');
+  document.getElementById('social-barras').innerHTML = CASOS.map((c, k) => {
+    const v = DOMINIOS[7].v[k];
+    return '<div class="sbar" style="--c:' + cor(c.id) + '"><span class="chip-caso">' + c.id + '</span><div class="trk"><i data-grow style="--w:' + ((v - 1) / 4 * 100).toFixed(1) + '%;--d:' + (0.2 + k * 0.15).toFixed(2) + 's"></i><u></u></div><b>' + v.toFixed(1).replace('.', ',') + '</b></div>';
+  }).join('');
+}
+
+function montarGente() {
+  document.getElementById('gente15').innerHTML = Array.from({ length: 15 }, () => '<i class="ico" data-icon="pessoa"></i>').join('');
+  document.getElementById('gente3').innerHTML = Array.from({ length: 3 }, () => '<i class="ico on3" data-icon="pessoa"></i>').join('');
+}
+
+/* ---------- motor ---------- */
+const ANIM = '[data-anim],[data-grow],[data-draw],[data-pulse],[data-count],[data-needle]';
+const slides = [...document.querySelectorAll('.slide')];
+const principais = slides.filter(s => !s.classList.contains('appendix')).length;
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i = 0, f = 0, notesWin = null, t0 = null;
+
+function passosDe(s) {
+  let m = Number(s.dataset.steps || 0);
+  s.querySelectorAll('[data-step]').forEach(e => { m = Math.max(m, Number(e.dataset.step)); });
+  return m;
+}
+function visivel(el, slide, passo) {
+  let n = el;
+  while (n && n !== slide) {
+    if (n.dataset && n.dataset.step && Number(n.dataset.step) > passo) return false;
+    n = n.parentNode;
+  }
+  return true;
+}
+function fmt(n) { return Math.round(n).toLocaleString('pt-BR'); }
+function contar(el) {
+  const alvo = Number(el.dataset.count);
+  const tok = {};
+  el._tok = tok;
+  if (reduz) { el.textContent = fmt(alvo); return; }
+  const atraso = (parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0) * 1000;
+  el.textContent = '0';
+  const ini = performance.now() + atraso;
+  const dur = 1100;
+  const passo = agora => {
+    if (el._tok !== tok) return;
+    const p = Math.min(1, Math.max(0, (agora - ini) / dur));
+    el.textContent = fmt(alvo * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+function sync(slide, passo) {
+  slide.querySelectorAll('[data-step]').forEach(el => el.classList.toggle('on', Number(el.dataset.step) <= passo));
+  for (let k = 1; k <= 8; k++) slide.classList.toggle('s' + k, k <= passo);
+  slide.querySelectorAll(ANIM).forEach(el => {
+    const v = visivel(el, slide, passo);
+    const tem = el.classList.contains('go');
+    if (v && !tem) { el.classList.add('go'); if (el.dataset.count != null) contar(el); }
+    else if (!v && tem) { el.classList.remove('go'); if (el.dataset.count != null) { el._tok = null; el.textContent = '0'; } }
+  });
+}
+function reset(slide) {
+  slide.querySelectorAll('.go').forEach(e => e.classList.remove('go'));
+  slide.querySelectorAll('[data-count]').forEach(e => { e._tok = null; e.textContent = '0'; });
+}
+function estadoFinal() {
+  slides.forEach(s => {
+    const m = passosDe(s);
+    s.querySelectorAll('[data-step]').forEach(el => el.classList.add('on'));
+    for (let k = 1; k <= m; k++) s.classList.add('s' + k);
+    s.querySelectorAll(ANIM).forEach(el => {
+      el.classList.add('go');
+      if (el.dataset.count != null) { el._tok = null; el.textContent = fmt(Number(el.dataset.count)); }
+    });
+  });
+}
+
+function trilhas() {
+  const secs = ['Contexto', 'Método', 'Resultados', 'Discussão'];
+  slides.forEach(s => {
+    const nav = s.querySelector('.trilha');
+    if (!nav) return;
+    const at = secs.indexOf(s.dataset.sec);
+    nav.innerHTML = secs.map((x, k) => '<span class="' + (k === at ? 'atual' : k < at ? 'feito' : '') + '">' + x + '</span>').join('');
+  });
+}
+
+function pintar(entrou) {
+  const s = slides[i];
+  const max = passosDe(s);
+  f = Math.max(0, Math.min(f, max));
+  slides.forEach((x, idx) => { x.classList.toggle('active', idx === i); x.setAttribute('aria-hidden', idx === i ? 'false' : 'true'); });
+  if (entrou) {
+    reset(s);
+    s.querySelectorAll('[data-step]').forEach(el => el.classList.toggle('on', Number(el.dataset.step) <= f));
+    requestAnimationFrame(() => requestAnimationFrame(() => sync(s, f)));
+  } else {
+    sync(s, f);
+  }
+  const ap = s.classList.contains('appendix');
+  document.getElementById('hud').textContent = ap ? 'Referências' : (i + 1) + ' / ' + principais;
+  document.getElementById('progress').firstElementChild.style.width = (ap ? 100 : (i + (max ? f / max : 1)) / principais * 100) + '%';
+  document.getElementById('frag-hint').hidden = f >= max;
+  try { sessionStorage.setItem('tcc-slide', String(i)); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
+  document.querySelectorAll('#overview button').forEach(b => b.classList.toggle('atual', Number(b.dataset.i) === i));
+  enviarNotas();
+}
+function ir(n, modo) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  f = modo === -1 ? 99 : 0;
+  pintar(true);
+}
+function painelAberto() { return !document.getElementById('overview').hidden || !document.getElementById('ajuda').hidden; }
+function fecharPaineis() { document.getElementById('overview').hidden = true; document.getElementById('ajuda').hidden = true; }
+function proximo() {
+  if (painelAberto()) { fecharPaineis(); return; }
+  if (!t0) t0 = Date.now();
+  if (f < passosDe(slides[i])) { f++; pintar(false); return; }
+  if (i < slides.length - 1) ir(i + 1, 1);
+}
+function anterior() {
+  if (painelAberto()) { fecharPaineis(); return; }
+  if (f > 0) { f--; pintar(false); return; }
+  if (i > 0) ir(i - 1, -1);
+}
+function abrirOverview() {
+  const ov = document.getElementById('overview');
+  if (!ov.childElementCount) {
+    ov.innerHTML = slides.map((s, idx) => '<button type="button" data-i="' + idx + '"><small>' + (s.classList.contains('appendix') ? 'APOIO' : String(idx + 1).padStart(2, '0')) + '</small>' + esc(s.dataset.title) + '</button>').join('');
+    ov.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ov.hidden = true; ir(Number(b.dataset.i), 0); });
+  }
+  ov.hidden = !ov.hidden;
+  ov.querySelectorAll('button').forEach(b => b.classList.toggle('atual', Number(b.dataset.i) === i));
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._id); toast._id = setTimeout(() => { t.hidden = true; }, 4200);
+}
+function abrirNotas() {
+  if (notesWin && !notesWin.closed) { notesWin.focus(); enviarNotas(); return; }
+  notesWin = window.open('apresentacao.html?notas=1', 'tccNotas', 'width=520,height=860,menubar=no,toolbar=no');
+  if (!notesWin) toast('O navegador bloqueou a janela de notas. Permita pop-ups neste arquivo e tecle N de novo.');
+}
+function metaTexto(idx) {
+  const ate = ROTEIRO.slice(0, idx + 1).reduce((a, r) => a + r.t, 0);
+  const total = ROTEIRO.reduce((a, r) => a + r.t, 0);
+  const fm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  return 'Slide ' + (idx + 1) + (slides[idx].classList.contains('appendix') ? ' · apoio' : ' de ' + principais) + ' · ao fim deste slide: ' + fm(ate) + ' de ' + fm(total);
+}
+function enviarNotas() {
+  if (!notesWin || notesWin.closed) return;
+  const r = ROTEIRO[i] || { passos: [] };
+  notesWin.postMessage({ type:'sync', title: slides[i].dataset.title, passos: r.passos, f, t0, meta: metaTexto(i) }, '*');
+}
+function ajustar() {
+  document.documentElement.style.setProperty('--fit', String(Math.min(window.innerWidth / 1600, window.innerHeight / 900)));
+}
+
+function verificar() {
+  const erros = [];
+  const espCaso = { P01:{ fc:3, ap:0, fa:1, fp:3 }, P02:{ fc:1, ap:0, fa:0, fp:0 }, P03:{ fc:1, ap:1, fa:1, fp:1 } };
+  const espSerie = { fc:5, ap:1, fa:2, fp:4 };
+  CASOS.forEach(c => {
+    const n = BARREIRAS.filter(b => b.casos.includes(c.id)).length;
+    if (n !== c.nBarreiras) erros.push(c.id + ' n=' + n);
+    COMP.forEach(comp => { if (contagem(c.id, comp.id, false) !== espCaso[c.id][comp.id]) erros.push(c.id + comp.id); });
+  });
+  COMP.forEach(comp => { if (serieComp(comp.id, false) !== espSerie[comp.id]) erros.push('série ' + comp.id); });
+  if (serieComp('fa', true) !== 0 || serieComp('fc', true) !== 5 || serieComp('fp', true) !== 4 || serieComp('ap', true) !== 1) erros.push('sem 24/25');
+  if (COMP.reduce((a, c) => a + c.itens, 0) !== 34) erros.push('34 itens');
+  if (ROTEIRO.length !== slides.length) erros.push('roteiro ' + ROTEIRO.length + '/' + slides.length);
+  if (DOMINIOS[7].v.some(v => v > 2)) erros.push('papéis sociais');
+  const tot = DOMINIOS.map(d => d.v);
+  if (CARGA.some((c, k) => c.blocos * 20 !== c.reps || c.reps !== CASOS[k].reps)) erros.push('dose');
+  if (!tot.length) erros.push('domínios');
+  const texto = document.getElementById('scaler').textContent;
+  ['66/66', '54/126', '68/126', '7.819.67', '117', '214', '179', '200', '100%'].forEach(s => { if (!texto.includes(s)) erros.push('falta ' + s); });
+  if (erros.length) {
+    const b = document.createElement('div');
+    b.id = 'erro-dados';
+    b.textContent = 'Revise os dados: ' + erros.join(' · ');
+    b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;background:#9f1239;color:#fff;z-index:99;padding:10px 14px;font-family:Segoe UI,sans-serif';
+    document.body.appendChild(b);
+  }
+  return erros;
+}
+function medirOcupacao() {
+  const res = [];
+  const atual = i;
+  slides.forEach((s, idx) => {
+    slides.forEach(x => x.classList.toggle('active', x === s));
+    const sr = s.getBoundingClientRect();
+    const stage = s.querySelector('.stage, .cover-grid');
+    if (!stage) return;
+    const st = stage.getBoundingClientRect();
+    let maxB = st.top, fora = [];
+    stage.querySelectorAll('*').forEach(el => {
+      if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      maxB = Math.max(maxB, r.bottom);
+      if (r.bottom > sr.bottom + 2 || r.right > sr.right + 2) fora.push(el.className && el.className.baseVal === undefined ? String(el.className).slice(0, 24) : el.tagName);
+    });
+    res.push({ slide: idx + 1, titulo: s.dataset.title, ocupa: Math.round((maxB - st.top) / st.height * 100), fora: fora.slice(0, 4) });
+  });
+  slides.forEach((x, k) => x.classList.toggle('active', k === atual));
+  return res;
+}
+
+function iniciarDeck() {
+  montarLinhaTempo();
+  montarPontos34();
+  montarCif();
+  montarPipe();
+  montarDias();
+  montarReguas();
+  montarCasos();
+  montarContexto();
+  montarMapa();
+  montarWaffle();
+  montarDose();
+  montarRadar();
+  montarGente();
+  montarIcones();
+  trilhas();
+
+  document.getElementById('antes').addEventListener('click', e => { e.stopPropagation(); anterior(); });
+  document.getElementById('depois').addEventListener('click', e => { e.stopPropagation(); proximo(); });
+  document.getElementById('ir-refs').addEventListener('click', e => { e.stopPropagation(); ir(slides.length - 1, 0); });
+  document.getElementById('fechar-ajuda').addEventListener('click', () => { document.getElementById('ajuda').hidden = true; });
+  document.getElementById('ajuda').addEventListener('click', e => { if (e.target.id === 'ajuda') document.getElementById('ajuda').hidden = true; });
+  slides.forEach(slide => slide.addEventListener('click', e => {
+    if (e.target.closest('button, a, input')) return;
+    const r = slide.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (x > 0.75) proximo(); else if (x < 0.12) anterior();
+  }));
+  window.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'Escape') { fecharPaineis(); return; }
+    if (k === 'o' || k === 'O') { abrirOverview(); return; }
+    if (k === '?') { document.getElementById('ajuda').hidden = !document.getElementById('ajuda').hidden; return; }
+    if (painelAberto()) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(k)) { e.preventDefault(); proximo(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); anterior(); }
+    else if (k === 'Home') { e.preventDefault(); ir(0, 0); }
+    else if (k === 'End') { e.preventDefault(); ir(principais - 1, 0); }
+    else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    else if (k === 'n' || k === 'N') abrirNotas();
+    else if (k === 'r' || k === 'R') ir(slides.length - 1, 0);
+  });
+  window.addEventListener('message', e => {
+    if (!notesWin || e.source !== notesWin || !e.data) return;
+    if (e.data.cmd === 'next') proximo();
+    if (e.data.cmd === 'prev') anterior();
+    if (e.data.cmd === 'pronta') enviarNotas();
+    if (e.data.cmd === 'zerar') { t0 = Date.now(); enviarNotas(); }
+  });
+  window.addEventListener('resize', ajustar);
+  document.addEventListener('fullscreenchange', ajustar);
+  window.addEventListener('beforeprint', estadoFinal);
+  ajustar();
+
+  const q = new URLSearchParams(location.search);
+  const erros = verificar();
+  window.__deck = { ir, proximo, anterior, estadoFinal, medirOcupacao, passosDe, slides, erros };
+  if (q.has('pdf')) { estadoFinal(); return; }
+  const hash = Number(String(location.hash).replace('#', ''));
+  let salvo = null;
+  try { salvo = sessionStorage.getItem('tcc-slide'); } catch (e) {}
+  if (hash >= 1 && hash <= slides.length) ir(hash - 1, 0);
+  else if (salvo != null && salvo !== '') ir(Number(salvo), 0);
+  else ir(0, 0);
+  if (q.has('teste')) document.body.dataset.erros = erros.join(' | ') || 'ok';
+}
+
+function iniciarNotas() {
+  const lista = document.getElementById('nt-passos');
+  const tempo = document.getElementById('nt-tempo');
+  let base = null;
+  window.addEventListener('message', e => {
+    if (e.source !== window.opener || !e.data || e.data.type !== 'sync') return;
+    document.getElementById('nt-titulo').textContent = e.data.title || '';
+    document.getElementById('nt-meta').textContent = e.data.meta || '';
+    lista.replaceChildren();
+    (e.data.passos || []).forEach((p, k) => {
+      const li = document.createElement('li');
+      li.className = k === e.data.f ? 'agora' : k < e.data.f ? 'feito' : '';
+      const sm = document.createElement('small');
+      sm.textContent = k === 0 ? 'Ao entrar' : 'Clique ' + k;
+      li.appendChild(sm);
+      li.appendChild(document.createTextNode(p));
+      lista.appendChild(li);
+    });
+    base = e.data.t0 || null;
+  });
+  setInterval(() => {
+    if (!base) { tempo.textContent = '0:00'; return; }
+    const s = Math.floor((Date.now() - base) / 1000);
+    tempo.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    tempo.classList.toggle('estourou', s > 15 * 60);
+  }, 500);
+  const manda = cmd => { if (window.opener) window.opener.postMessage({ cmd }, '*'); };
+  document.getElementById('nt-next').addEventListener('click', () => manda('next'));
+  document.getElementById('nt-prev').addEventListener('click', () => manda('prev'));
+  document.getElementById('nt-zerar').addEventListener('click', () => manda('zerar'));
+  window.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); manda('next'); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); manda('prev'); }
+  });
+  if (window.opener) manda('pronta');
+  else document.getElementById('nt-titulo').textContent = 'Abra as notas pela tecla N, na apresentação.';
+}
+
+if (new URLSearchParams(location.search).has('notas')) {
+  document.body.classList.add('modo-notas');
+  iniciarNotas();
+} else {
+  iniciarDeck();
+}
+</script>
+</body>
+</html>
