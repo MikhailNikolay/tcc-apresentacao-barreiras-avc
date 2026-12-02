@@ -29,7 +29,11 @@
     --fit: 1;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #101618; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #101618;
+    position: fixed; inset: 0; width: 100%; overscroll-behavior: none; touch-action: none;
+  }
+  body.modo-notas { position: static; inset: auto; width: auto; height: auto; overflow: auto; touch-action: auto; }
   body { font-family: "Segoe UI", "Segoe UI Variable", Calibri, sans-serif; color: var(--ink); }
   button, input { font: inherit; color: inherit; }
   button { background: none; border: 0; cursor: pointer; padding: 0; }
@@ -38,11 +42,15 @@
   h1, h2, h3, p { margin: 0; }
   ::selection { background: #f3c7bc; }
 
-  #viewport { height: 100%; }
+  #viewport {
+    position: fixed; left: var(--vx, 0px); top: var(--vy, 0px);
+    width: var(--vw, 100%); height: var(--vh, 100%);
+    overflow: hidden;
+  }
   #scaler {
     position: absolute; width: 1600px; height: 900px;
-    left: 50%; top: 50%; margin: -450px 0 0 -800px;
-    transform: scale(var(--fit)); transform-origin: center center;
+    left: 50%; top: 50%; margin: 0;
+    transform: translate(-50%, -50%) scale(var(--fit)); transform-origin: center center;
     background: var(--paper); overflow: hidden;
   }
   .slide {
@@ -595,18 +603,8 @@
   #nt-acoes button { flex: 1; background: #f4f0e8; color: #0c2c34; border-radius: 12px; padding: 14px; font-weight: 750; font-size: 18px; }
   #nt-zerar { color: #d5e3e6; font-size: 13px; text-decoration: underline; align-self: center; }
 
-  #toque, #giro { display: none; }
-  @media screen and (max-width: 900px) and (orientation: portrait) {
-    #giro {
-      display: flex; position: fixed; inset: 0; z-index: 90;
-      background: #0c333d; color: #f4f0e8;
-      flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 12px; padding: 28px;
-    }
-    #giro b { font-size: 34px; letter-spacing: -.03em; }
-    #giro p { margin: 0; font-size: 18px; line-height: 1.35; color: #d5e3e6; max-width: 18ch; }
-  }
-  @media screen and (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  #toque { display: none; }
+  @media (hover: none) and (pointer: coarse) {
     #toque { display: block; }
     #toque button {
       position: fixed; z-index: 60; bottom: calc(10px + env(safe-area-inset-bottom));
@@ -629,12 +627,13 @@
   @page { size: 1600px 900px; margin: 0; }
   @media print {
     html, body { overflow: visible; height: auto; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    #viewport { height: auto; }
+    html, body { position: static; overflow: visible; height: auto; touch-action: auto; }
+    #viewport { position: static !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; }
     #scaler { position: static; margin: 0; transform: none !important; width: 1600px; height: auto; overflow: visible; }
     .slide, .slide.active { display: block !important; position: relative; width: 1600px; height: 900px; break-after: page; page-break-after: always; }
     .slide:last-of-type { break-after: auto; page-break-after: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    #progress, #hud, #frag-hint, .nav, #overview, #ajuda, #toast, #toque, #giro { display: none !important; }
+    #progress, #hud, #frag-hint, .nav, #overview, #ajuda, #toast, #toque { display: none !important; }
   }
 </style>
 </head>
@@ -1154,11 +1153,6 @@
   <button type="button" id="toque-depois" aria-label="Próximo">→</button>
   <span id="toque-hud">1 / 21</span>
 </div>
-<div id="giro">
-  <b>Gire o celular</b>
-  <p>A apresentação é na horizontal.</p>
-</div>
-
 <div id="app-notas">
   <div id="nt-top">
     <div><div id="nt-kicker">Notas · esta janela fica com você</div><h1 id="nt-titulo">Notas</h1></div>
@@ -1702,7 +1696,15 @@ function enviarNotas() {
   notesWin.postMessage({ type:'sync', title: slides[i].dataset.title, passos: r.passos, f, t0, meta: metaTexto(i) }, '*');
 }
 function ajustar() {
-  document.documentElement.style.setProperty('--fit', String(Math.min(window.innerWidth / 1600, window.innerHeight / 900)));
+  const vv = window.visualViewport;
+  const w = vv ? vv.width : window.innerWidth;
+  const h = vv ? vv.height : window.innerHeight;
+  const raiz = document.documentElement.style;
+  raiz.setProperty('--vw', w + 'px');
+  raiz.setProperty('--vh', h + 'px');
+  raiz.setProperty('--vx', (vv ? vv.offsetLeft : 0) + 'px');
+  raiz.setProperty('--vy', (vv ? vv.offsetTop : 0) + 'px');
+  raiz.setProperty('--fit', String(Math.min(w / 1600, h / 900)));
 }
 
 function verificar() {
@@ -1825,6 +1827,11 @@ function iniciarDeck() {
     if (e.data.cmd === 'zerar') { t0 = Date.now(); enviarNotas(); }
   });
   window.addEventListener('resize', ajustar);
+  window.addEventListener('orientationchange', ajustar);
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', ajustar);
+    visualViewport.addEventListener('scroll', ajustar);
+  }
   document.addEventListener('fullscreenchange', ajustar);
   window.addEventListener('beforeprint', estadoFinal);
   ajustar();
