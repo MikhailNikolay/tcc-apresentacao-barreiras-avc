@@ -325,6 +325,14 @@
   .pin i::after { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 3px solid #fff; margin: calc(8px + var(--lv) * 27px - 4px) 0 0 -5.5px; }
   .regua-nota { font-size: 16px; line-height: 1.3; color: var(--muted); }
   .regua-nota b { color: var(--coral-deep); }
+  .regua-resumo {
+    position: absolute; left: 0; right: 0; bottom: 44px;
+    display: flex; justify-content: center; gap: 10px; pointer-events: none;
+  }
+  .regua-resumo span {
+    font-size: 15px; font-weight: 800; color: #fff; background: var(--c);
+    border-radius: 99px; padding: 2px 10px; white-space: nowrap;
+  }
   .regua-row.aviso { box-shadow: inset 6px 0 0 var(--fa), var(--shadow); }
 
   /* ---------- 9 casos ---------- */
@@ -1002,7 +1010,7 @@
                   <text x="400" y="240" text-anchor="end" font-size="15" fill="#4e656e">MIF total →</text>
                   <text x="20" y="20" font-size="15" fill="#4e656e" transform="rotate(-90 20 20)" text-anchor="end">barreiras →</text>
                   <text x="128" y="230" text-anchor="middle" font-size="14" fill="#4e656e">90</text>
-                  <text x="312" y="230" text-anchor="middle" font-size="14" fill="#4e656e">117</text>
+                  <text x="312" y="230" text-anchor="middle" font-size="14" fill="#4e656e">122</text>
                   <path d="M128 185 L312 45" stroke="#c4513a" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
                   <circle cx="128" cy="185" r="17" fill="#9f1239" data-anim="pop" style="--d:.3s"/>
                   <text x="152" y="181" font-size="17" font-weight="800" fill="#9f1239">P02 · 1 barreira</text>
@@ -1074,7 +1082,7 @@
         <div class="stage st-conc">
           <div class="conc-grade">
             <div class="card conc" style="--c:var(--fp)" data-step="1" data-anim="up"><b data-count="2">2</b><p>barreiras se repetiram: <strong>desmotivação</strong> e a crença de que o exercício com o fisioterapeuta tem mais efeito</p></div>
-            <div class="card conc" style="--c:var(--p01)" data-step="2" data-anim="up"><b data-count="7">7</b><p>barreiras em <strong>P01</strong>, que tinha a subescala motora em 66/66 e MIF 117</p></div>
+            <div class="card conc" style="--c:var(--p01)" data-step="2" data-anim="up"><b data-count="7">7</b><p>barreiras em <strong>P01</strong>, que tinha a subescala motora em 66/66 e MIF 122 e 126</p></div>
             <div class="card conc" style="--c:var(--coral-deep)" data-step="3" data-anim="up"><b>≤ 2</b><p><strong>papéis sociais</strong> foi o domínio de qualidade de vida mais baixo nos três</p></div>
             <div class="card conc" style="--c:var(--ok)" data-step="4" data-anim="up"><b><span data-count="100">100</span>%</b><p>de adesão à cartilha de mobilidade em <strong>P02</strong></p></div>
           </div>
@@ -1201,7 +1209,7 @@ function ico(nome) {
 }
 
 const CASOS = [
-  { id:'P01', idade:49, sexo:'homem', tipo:'AVC isquêmico · recidiva', meses:12, lado:'direito', dominante:'Dominante afetado', mao:'Destro', hemi:'Hemisfério esquerdo', meem:'28', fm:'66/66', fmNota:'motora', mif:'117', eqve:'179', cartilha:'8 exercícios', reps:480, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:7, condicoes:'Diabetes. Antiagregante, hipoglicemiante, estatina e antidepressivo.', cuidador:'Sem cuidador.', orientacao:'Já tinha orientação domiciliar impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'Não devolveu a tabela de automonitoramento.' },
+  { id:'P01', idade:49, sexo:'homem', tipo:'AVC isquêmico · recidiva', meses:12, lado:'direito', dominante:'Dominante afetado', mao:'Destro', hemi:'Hemisfério esquerdo', meem:'28', fm:'66/66', fmNota:'motora', mif:'122; 126', eqve:'179', cartilha:'8 exercícios', reps:480, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:7, condicoes:'Diabetes. Antiagregante, hipoglicemiante, estatina e antidepressivo.', cuidador:'Sem cuidador.', orientacao:'Já tinha orientação domiciliar impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'Não devolveu a tabela de automonitoramento.' },
   { id:'P02', idade:40, sexo:'mulher', tipo:'Primeiro evento', meses:87, lado:'esquerdo', dominante:'Dominante preservado', mao:'Destra', hemi:'Hemisfério direito', meem:'30', fm:'54/126', fmNota:'completa', mif:'90', eqve:'214', cartilha:'4 de mobilidade', reps:240, adesao:'Adesão de 100%', adesaoBoa:true, nBarreiras:1, condicoes:'Hipertensão. Anti-hipertensivo, anticonvulsivante e antiespástico.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Já tinha orientação verbal e impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'A tabela voltou com os quatro exercícios marcados nas duas semanas.' },
   { id:'P03', idade:59, sexo:'mulher', tipo:'AVC hemorrágico · recidiva', meses:108, lado:'direito', dominante:'Dominante afetado', mao:'Destra', hemi:'Hemisfério esquerdo', meem:'27', fm:'68/126', fmNota:'completa', mif:'—', eqve:'200', cartilha:'4 de mobilidade', reps:240, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:4, condicoes:'Levotiroxina e colchicina. Andava com bengala.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Não tinha recebido orientação domiciliar antes.', suporte:'', adesaoLonga:'Relatou ter feito os exercícios, exceto no dia da fisioterapia, e não devolveu a tabela.' }
 ];
@@ -1251,9 +1259,9 @@ const REGUAS = [
   { sig:'MEEM', nome:'Mini Exame do Estado Mental', orig:'Ficha', min:0, max:30, corte:18, zona:'abaixo', vals:{ P01:28, P02:30, P03:27 }, nota:'<b>Corte 18</b> para incluir' },
   { sig:'Fugl-Meyer', nome:'membro superior · subescala motora', orig:'Ficha', min:0, max:66, vals:{ P01:66 }, nota:'Máximo 66. <b>Não comparar</b> com a escala completa', aviso:true },
   { sig:'Fugl-Meyer', nome:'membro superior · escala completa', orig:'Ficha', min:0, max:126, vals:{ P02:54, P03:68 }, nota:'Máximo 126. Soma motricidade, sensibilidade, amplitude e dor', aviso:true },
-  { sig:'MIF', nome:'Medida de Independência Funcional', orig:'Ficha', min:18, max:126, vals:{ P01:117, P02:90 }, nota:'Só o total. <b>P03: não obtida</b>' },
+  { sig:'MIF', nome:'Medida de Independência Funcional', orig:'Ficha', min:18, max:126, vals:{ P01:122, P02:90 }, nota:'P01: 122 e 126 (duas avaliações). P02: só o total. <b>P03: não obtida</b>' },
   { sig:'EQVE-AVE', nome:'Qualidade de vida específica', orig:'Autor', min:49, max:245, vals:{ P01:179, P02:214, P03:200 }, nota:'12 domínios. Maior é melhor' },
-  { sig:'Barreiras', nome:'Questionário · cada um dos 34 itens', orig:'Autor', min:0, max:4, corte:3, zona:'acima', vals:{}, nota:'<b>Barreira presente: 3 ou mais</b>. Corte deste trabalho' }
+  { sig:'Barreiras', nome:'Questionário · cada um dos 34 itens', orig:'Autor', min:0, max:4, corte:3, zona:'acima', vals:{}, resumo:{ P01:7, P02:1, P03:4 }, nota:'<b>Barreira presente: 3 ou mais</b> por item. Contagem de marcações, não um total único' }
 ];
 
 const ROTEIRO = [
@@ -1269,15 +1277,15 @@ const ROTEIRO = [
   { t:55, passos:['Descritiva, transversal e retrospectiva, sem valor de p. O CEP aprovou antes da coleta: parecer 7.819.67.', 'Clique: das quatro pessoas triadas, uma saiu porque o laudo era de meningite, não de AVC. Três completaram os dois encontros.', 'Clique: os critérios de inclusão e a origem dos dados. MEEM, MIF e Fugl-Meyer vieram das fichas; a EQVE-AVE e o questionário fui eu que apliquei.'] },
   { t:60, passos:['Encontro 1: EQVE-AVE, entrega da cartilha e demonstração. Os 14 dias se preenchem: três séries de 20, uma vez ao dia, marcando na tabela, com a fisioterapia semanal mantida. Encontro 2: o questionário, lido em voz alta. Embaixo, os oito exercícios.', 'Clique: quem recebeu o quê. P01 recebeu os oito, porque estava em 66/66 na subescala motora. P02 e P03 receberam os quatro de mobilidade, porque usavam a mão só para o básico. Isso dá 480 e 240 repetições por dia.'] },
   { t:50, passos:['Cada régua mostra a escala inteira e onde cada caso caiu. MEEM bem acima do corte de 18. Fugl-Meyer em duas réguas, de 66 e de 126, que não se comparam. MIF só para P01 e P02. EQVE-AVE de 49 a 245. O questionário vai de 0 a 4 por item.', 'Clique: a leitura. O corte de 3 é critério deste trabalho, porque o instrumento só tem validade de conteúdo.'] },
-  { t:70, passos:['Três colunas, uma por clique.', 'P01: 49 anos, 12 meses, dominante afetado, teto da subescala motora e MIF 117. Sete barreiras. Não devolveu a tabela.', 'P02: 40 anos, 87 meses, dominante preservado, MIF 90. Uma barreira. Adesão de 100% ao que foi orientado.', 'P03: 59 anos, 108 meses, de bengala, sem MIF. Quatro barreiras. Relatou ter feito os exercícios, menos no dia da fisioterapia, e não devolveu a tabela.'] },
+  { t:70, passos:['Três colunas, uma por clique.', 'P01: 49 anos, 12 meses, dominante afetado, teto da subescala motora e MIF 122 e 126. Sete barreiras. Não devolveu a tabela.', 'P02: 40 anos, 87 meses, dominante preservado, MIF 90. Uma barreira. Adesão de 100% ao que foi orientado.', 'P03: 59 anos, 108 meses, de bengala, sem MIF. Quatro barreiras. Relatou ter feito os exercícios, menos no dia da fisioterapia, e não devolveu a tabela.'] },
   { t:12, passos:['O contexto clínico dos três: medicação, cuidador e o que houve com a tabela. Se a banca não pedir, passe direto.'] },
   { t:60, passos:['A matriz: as dez barreiras que chegaram a 3 ou mais em algum caso, na cor do componente.', 'Clique: P01 acende sete.', 'Clique: P02 acende uma, a desmotivação, com escore 4.', 'Clique: P03 acende quatro, uma em cada componente.', 'Clique: duas se repetiram, a desmotivação e a crença de que com o fisioterapeuta teria mais efeito.'] },
   { t:40, passos:['As doze marcações caem nos componentes: corpo 5, pessoais 4, ambientais 2, atividades 1.', 'Clique: a leitura. Nenhum componente concentrou tudo. As duas ambientais são as de carga.'] },
   { t:55, passos:['A lógica foi a mesma: três de vinte, uma vez ao dia. Cada bloco são 20 repetições, então P01 fez 480 e os outros 240. Os medidores mostram os itens de carga de 0 a 4, com a faixa de barreira em coral.', 'Clique: a mesma receita foi percebida de formas opostas. Não diga que P01 e P03 tiveram adesão zero: a tabela não voltou.'] },
   { t:50, passos:['O radar da EQVE-AVE se desenha. Mais longe do centro é melhor. É contexto, não desfecho.', 'Clique: os três ficam visíveis juntos.', 'Clique: papéis sociais pulsa. É o único domínio em 2 ou menos nos três, inclusive em P02, que teve o maior total, 214.', 'Clique: o cuidado. Não é a mesma medida da barreira de participação. A linguagem de P01 deu 1,0, mas a fala e a escuta estavam normais na coleta.'] },
-  { t:65, passos:['Três achados, um por clique.', 'Achado 1: a barreira não acompanhou a independência. P01 tinha MIF 117 e sete barreiras; P02, MIF 90 e uma. P03 fica de fora porque não tem MIF.', 'Achado 2: o que se repetiu não estava na execução. A desmotivação e a crença no fisioterapeuta apareceram mesmo com o suporte avaliado como excelente.', 'Achado 3: papéis sociais ficou baixo nos três, mas atividades e participação quase não apareceu no questionário. São construtos vizinhos.', 'Clique: três casos geram hipótese, não descrevem a população.'] },
+  { t:65, passos:['Três achados, um por clique.', 'Achado 1: a barreira não acompanhou a independência. P01 tinha MIF 122 e 126 e sete barreiras; P02, MIF 90 e uma. P03 fica de fora porque não tem MIF.', 'Achado 2: o que se repetiu não estava na execução. A desmotivação e a crença no fisioterapeuta apareceram mesmo com o suporte avaliado como excelente.', 'Achado 3: papéis sociais ficou baixo nos três, mas atividades e participação quase não apareceu no questionário. São construtos vizinhos.', 'Clique: três casos geram hipótese, não descrevem a população.'] },
   { t:50, passos:['Estavam previstas cerca de 15 pessoas e uma correlação. Três completaram, e o estudo virou série de casos. As limitações estão em seis blocos; fale direto, sem pedir desculpas.', 'Clique: cada barreira observada vira uma hipótese para outro estudo, não uma recomendação clínica.'] },
-  { t:35, passos:['O título já é a conclusão: as barreiras não ficaram num componente só.', 'Duas barreiras se repetiram.', 'P01, com o teto motor e MIF 117, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos. Agradeça e abra para perguntas. A tecla R abre as referências.'] },
+  { t:35, passos:['O título já é a conclusão: as barreiras não ficaram num componente só.', 'Duas barreiras se repetiram.', 'P01, com o teto motor e MIF 122 e 126, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos. Agradeça e abra para perguntas. A tecla R abre as referências.'] },
   { t:0, passos:['Referências. A seta para a esquerda volta para as perguntas.'] }
 ];
 
@@ -1407,6 +1415,11 @@ function montarReguas() {
     niveis.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
     const base = 0.35 + ri * 0.14;
     const pins = niveis.map((p, k) => '<div class="pin" data-anim="drop" style="left:' + pos(p.v) + '%;--c:' + cor(p.id) + ';--lv:' + p.lv + ';--d:' + (base + 0.35 + k * 0.14).toFixed(2) + 's"><b>' + p.id + ' · ' + p.v + '</b><i></i></div>').join('');
+    const resumo = r.resumo
+      ? '<div class="regua-resumo" data-anim="up" style="--d:' + (base + 0.35).toFixed(2) + 's">' +
+        ordem.filter(id => r.resumo[id] != null).map(id => '<span style="--c:' + cor(id) + '">' + id + ' · ' + r.resumo[id] + '</span>').join('') +
+        '</div>'
+      : '';
     let corte = '';
     if (r.corte != null) {
       const zona = r.zona === 'abaixo' ? '<div class="zona abaixo" style="width:' + pos(r.corte) + '%"></div>' : '<div class="zona acima" style="left:' + pos(r.corte) + '%"></div>';
@@ -1414,7 +1427,7 @@ function montarReguas() {
     }
     return '<div class="regua-row' + (r.aviso ? ' aviso' : '') + '" data-anim="up" style="--d:' + base.toFixed(2) + 's">' +
       '<div class="regua-rot"><b>' + r.sig + '<em class="' + (r.orig === 'Autor' ? 'autor' : '') + '">' + r.orig + '</em></b><span>' + r.nome + '</span></div>' +
-      '<div class="regua"><div class="trilho2" data-grow style="--d:' + (base + 0.1).toFixed(2) + 's"></div>' + corte + pins + '<span class="lim">' + r.min + '</span><span class="lim max">' + r.max + '</span></div>' +
+      '<div class="regua"><div class="trilho2" data-grow style="--d:' + (base + 0.1).toFixed(2) + 's"></div>' + corte + pins + resumo + '<span class="lim">' + r.min + '</span><span class="lim max">' + r.max + '</span></div>' +
       '<div class="regua-nota">' + r.nota + '</div></div>';
   }).join('');
 }
@@ -1725,7 +1738,7 @@ function verificar() {
   if (CARGA.some((c, k) => c.blocos * 20 !== c.reps || c.reps !== CASOS[k].reps)) erros.push('dose');
   if (!tot.length) erros.push('domínios');
   const texto = document.getElementById('scaler').textContent;
-  ['66/66', '54/126', '68/126', '7.819.67', '117', '214', '179', '200', '100%'].forEach(s => { if (!texto.includes(s)) erros.push('falta ' + s); });
+  ['66/66', '54/126', '68/126', '7.819.67', '122', '126', '214', '179', '200', '100%'].forEach(s => { if (!texto.includes(s)) erros.push('falta ' + s); });
   if (erros.length) {
     const b = document.createElement('div');
     b.id = 'erro-dados';
