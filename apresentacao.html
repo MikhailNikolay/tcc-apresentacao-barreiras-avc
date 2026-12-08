@@ -1261,7 +1261,7 @@ const REGUAS = [
   { sig:'Fugl-Meyer', nome:'membro superior · escala completa', orig:'Ficha', min:0, max:126, vals:{ P02:54, P03:68 }, nota:'Máximo 126. Soma motricidade, sensibilidade, amplitude e dor', aviso:true },
   { sig:'MIF', nome:'Medida de Independência Funcional', orig:'Ficha', min:18, max:126, vals:{ P01:122, P02:90 }, nota:'P01: 122 e 126 (duas avaliações). P02: só o total. <b>P03: não obtida</b>' },
   { sig:'EQVE-AVE', nome:'Qualidade de vida específica', orig:'Autor', min:49, max:245, vals:{ P01:179, P02:214, P03:200 }, nota:'12 domínios. Maior é melhor' },
-  { sig:'Barreiras', nome:'Questionário · cada um dos 34 itens', orig:'Autor', min:0, max:4, corte:3, zona:'acima', vals:{}, resumo:{ P01:7, P02:1, P03:4 }, nota:'<b>Barreira presente: 3 ou mais</b> por item. Contagem de marcações, não um total único' }
+  { sig:'Barreiras', nome:'Questionário · cada um dos 34 itens', orig:'Autor', min:0, max:4, corte:3, zona:'acima', vals:{}, resumo:{ P01:7, P02:1, P03:4 }, nota:'<b>P01: 7 · P02: 1 · P03: 4</b> barreiras. Presente se o item ≥ 3' }
 ];
 
 const ROTEIRO = [
@@ -1416,7 +1416,7 @@ function montarReguas() {
     const base = 0.35 + ri * 0.14;
     const pins = niveis.map((p, k) => '<div class="pin" data-anim="drop" style="left:' + pos(p.v) + '%;--c:' + cor(p.id) + ';--lv:' + p.lv + ';--d:' + (base + 0.35 + k * 0.14).toFixed(2) + 's"><b>' + p.id + ' · ' + p.v + '</b><i></i></div>').join('');
     const resumo = r.resumo
-      ? '<div class="regua-resumo" data-anim="up" style="--d:' + (base + 0.35).toFixed(2) + 's">' +
+      ? '<div class="regua-resumo">' +
         ordem.filter(id => r.resumo[id] != null).map(id => '<span style="--c:' + cor(id) + '">' + id + ' · ' + r.resumo[id] + '</span>').join('') +
         '</div>'
       : '';
