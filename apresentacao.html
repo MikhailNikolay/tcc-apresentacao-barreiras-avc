@@ -593,7 +593,8 @@
   #progress { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(14, 77, 92, .16); z-index: 20; }
   #progress > div { height: 100%; width: 0; background: var(--coral); transition: width .45s ease; }
   #hud { position: absolute; right: 22px; bottom: 16px; z-index: 25; background: rgba(14, 20, 24, .55); color: #f4f0e8; border-radius: 99px; padding: 4px 11px; font-size: 13px; letter-spacing: .08em; font-weight: 700; }
-  #frag-hint { position: absolute; right: 100px; bottom: 16px; z-index: 25; background: var(--coral); color: #fff; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+  #frag-hint { position: absolute; right: 100px; bottom: 12px; z-index: 25; background: var(--coral); color: #fff; border-radius: 99px; padding: 6px 16px; font-size: 16px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(196,81,58,.35); }
+  #frag-hint.prox { background: var(--petrol); box-shadow: 0 6px 18px rgba(14,77,92,.3); }
   .nav { position: absolute; left: 22px; bottom: 16px; z-index: 24; display: flex; gap: 8px; opacity: 0; transition: opacity .25s; }
   #viewport:hover .nav, .nav:focus-within { opacity: 1; }
   .nav button { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--petrol); box-shadow: var(--shadow); font-size: 18px; }
@@ -736,11 +737,11 @@
         <div class="stage st-contexto">
           <svg id="linha-tempo" viewBox="0 0 1480 300" role="img" aria-label="Linha do tempo em meses, com os três casos"></svg>
           <div class="trio">
-            <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Impacto no mundo</b><p>O AVC é a 2ª causa de morte e a 3ª de morte e incapacidade somadas.</p><span class="cita">GBD 2019 Stroke Collaborators, 2021</span></div></article>
-            <article class="card icard" data-anim="up" style="--d:1.35s"><i class="ico" data-icon="casa"></i><div><b>A vida diária muda</b><p>Limitações motoras, sensitivas, cognitivas e de linguagem repercutem na participação.</p><span class="cita">Winstein et al., 2016</span></div></article>
-            <article class="card icard" data-anim="up" style="--d:1.5s"><i class="ico" data-icon="ciclo"></i><div><b>A reabilitação continua</b><p>Depois de 6 meses, segue a prática repetida e contextualizada.</p><span class="cita">Bernhardt et al., 2017</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Impacto no mundo</b><p>No mundo, o AVC é a 2ª causa de morte e a 3ª de morte e incapacidade somadas.</p><span class="cita">GBD 2019 Stroke Collaborators, 2021</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.35s"><i class="ico" data-icon="casa"></i><div><b>A vida diária muda</b><p>Quem sobrevive costuma ficar com limitações motoras, sensitivas, cognitivas e de linguagem.</p><span class="cita">Winstein et al., 2016</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.5s"><i class="ico" data-icon="ciclo"></i><div><b>A reabilitação continua</b><p>Na fase crônica, depois de 6 meses, a reabilitação continua com prática repetida.</p><span class="cita">Bernhardt et al., 2017</span></div></article>
           </div>
-          <div class="leitura" data-step="2" data-anim="up"><span>Leitura</span><p>Os três estavam <b>muito além dos 6 meses</b>. Nenhum no período de maior recuperação espontânea.</p></div>
+          <div class="leitura" data-step="2" data-anim="up"><span>Leitura</span><p>Os três estavam <b>muito além dos 6 meses</b>. Nessa fase, a prática vai para <b>casa</b>: aí está o problema.</p></div>
         </div>
       </div>
     </section>
@@ -754,35 +755,35 @@
             <article class="card polo" data-anim="left" style="--d:.1s">
               <i class="ico" data-icon="clinica"></i>
               <h3>Na clínica</h3>
-              <p>Prática supervisionada, com o fisioterapeuta.</p>
-              <span class="cita">Treino orientado à tarefa: benefício com evidência baixa a moderada; dose incerta. French et al., 2016</span>
+              <p>Na clínica, a prática é supervisionada pelo fisioterapeuta.</p>
+              <span class="cita">O treino orientado à tarefa tem benefício, com evidência baixa a moderada, e a dose ainda é incerta. French et al., 2016</span>
             </article>
             <div class="meio">
               <div class="seta-casa" data-anim="fade" style="--d:.4s">
                 <svg viewBox="0 0 600 92" preserveAspectRatio="none"><path d="M10 56 H570" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" data-draw style="--d:.5s"/><path d="M548 36 L580 56 L548 76" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" data-anim="fade" style="--d:1.4s"/></svg>
                 <span>cartilha</span>
               </div>
-              <p class="lit-tit" data-step="1" data-anim="fade">Barreiras descritas na literatura</p>
+              <p class="lit-tit" data-step="1" data-anim="fade">Em casa, a literatura descreve barreiras</p>
               <div class="barreiras-lit" data-step="1">
                 <div class="blit" data-anim="pop" style="--d:0s"><i class="ico" data-icon="bateria"></i>Motivação</div>
                 <div class="blit" data-anim="pop" style="--d:.12s"><i class="ico" data-icon="arvore"></i>Ambiente</div>
                 <div class="blit" data-anim="pop" style="--d:.24s"><i class="ico" data-icon="coracao"></i>Preocupações de saúde</div>
                 <div class="blit" data-anim="pop" style="--d:.36s"><i class="ico" data-icon="deficit"></i>Os próprios déficits</div>
               </div>
-              <div class="facil" data-step="1" data-anim="up" style="--d:.55s"><i class="ico" data-icon="pessoas"></i>Apoio social facilita<small>Nicholson et al., 2013</small></div>
+              <div class="facil" data-step="1" data-anim="up" style="--d:.55s"><i class="ico" data-icon="pessoas"></i>O apoio social facilita<small>Nicholson et al., 2013</small></div>
             </div>
             <article class="card polo casa" data-anim="right" style="--d:.9s">
               <i class="ico" data-icon="casa"></i>
               <h3>Em casa</h3>
-              <p>Sozinho, sem supervisão. A adesão costuma ficar incompleta.</p>
-              <span class="cita">A prescrição deve ser personalizada, não padronizada. Vadas et al., 2022</span>
+              <p>Em casa, a pessoa fica sozinha, e a adesão costuma ficar incompleta.</p>
+              <span class="cita">A prescrição deveria ser personalizada, não padronizada. Vadas et al., 2022</span>
             </article>
           </div>
           <div class="card lacuna" data-step="2" data-anim="up">
             <div class="pontos34" id="pontos34"></div>
             <div>
               <b>A lacuna</b>
-              <p>Não localizamos descrição <strong>item a item</strong> das barreiras depois de uma cartilha de clínica-escola. O instrumento existe: <strong>34 itens, de 0 a 4</strong>, feito para a prática não supervisionada orientada à tarefa. Nascimento, 2019; 2024.</p>
+              <p>Já existe um questionário específico: <strong>34 itens, de 0 a 4</strong> (Nascimento, 2019; 2024). Mas não encontramos descrição <strong>item a item</strong> dessas barreiras depois de uma cartilha de clínica-escola. Para organizá-las, usei a CIF.</p>
             </div>
           </div>
         </div>
@@ -796,9 +797,9 @@
         <div class="stage st-cif">
           <svg id="cif-svg" class="cif-svg" viewBox="0 0 940 640" role="img" aria-label="Modelo da CIF com os 34 itens distribuídos"></svg>
           <div class="cif-lado">
-            <p class="cif-intro" data-anim="up" style="--d:.8s">Funcionalidade é a interação entre a condição de saúde, o corpo, as atividades e a participação, e o contexto.<span class="cita">Organização Mundial da Saúde, 2003</span></p>
+            <p class="cif-intro" data-anim="up" style="--d:.8s">A CIF vê a funcionalidade como interação entre condição de saúde, corpo, atividades e participação, e o contexto. Assim, organiza a barreira sem culpar a pessoa.<span class="cita">Organização Mundial da Saúde, 2003</span></p>
             <div class="card cif-resumo" id="cif-resumo" data-step="1" data-anim="up"></div>
-            <div class="regra" data-step="2" data-anim="up"><b>Regra de alocação</b>Cada item foi para o componente do conteúdo principal da frase. "Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. "Difícil demais" julga a execução: atividades. Não é codificação oficial da CIF.</div>
+            <div class="regra" data-step="2" data-anim="up"><b>Regra de alocação</b>Cada item foi para o componente do conteúdo principal da frase. "Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. "Difícil demais" julga a execução: atividades. É proposta deste trabalho, não codificação oficial da CIF.</div>
           </div>
         </div>
       </div>
@@ -848,7 +849,7 @@
         <header class="head"><div><p class="kicker">Objetivo</p><h2>O que este trabalho quis descrever</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-obj">
           <div class="obj-esq">
-            <p class="obj-frase" data-anim="left">Descrever as <em>barreiras percebidas</em> ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e <em>organizá-las pela CIF</em>.</p>
+            <p class="obj-frase" data-anim="left">O objetivo foi descrever as <em>barreiras percebidas</em> ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e <em>organizá-las pela CIF</em>.</p>
             <div class="obj-meta" data-anim="up" style="--d:.4s"><span>3 adultos</span><span>fase crônica</span><span>clínica-escola</span><span>out. e nov. de 2026</span></div>
           </div>
           <div class="anel">
@@ -937,7 +938,7 @@
               <div class="qb" style="--c:var(--p02)"><span class="chip-caso">P02</span><span>4 de mobilidade</span><div class="trk"><i data-grow style="--w:50%;--d:.45s"></i></div><b data-count="240" style="--d:.45s">240</b></div>
               <div class="qb" style="--c:var(--p03)"><span class="chip-caso">P03</span><span>4 de mobilidade</span><div class="trk"><i data-grow style="--w:50%;--d:.6s"></i></div><b data-count="240" style="--d:.6s">240</b></div>
             </div>
-            <div class="quem-pq" data-anim="right" style="--d:.4s"><b>Por quê</b>P01 tinha a subescala motora em 66/66, sem limitação informada. P02 e P03 usavam a mão só para o básico, com bastante dificuldade. Número à direita: repetições por dia.</div>
+            <div class="quem-pq" data-anim="right" style="--d:.4s"><b>Por quê</b>P01 recebeu os oito: estava em 66/66 na subescala motora. P02 e P03 receberam os quatro de mobilidade: usavam a mão só para o básico. À direita, repetições por dia.</div>
           </div>
         </div>
       </div>
@@ -949,7 +950,7 @@
         <header class="head"><div><p class="kicker">Instrumentos</p><h2>Onde cada caso cai em cada escala</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-reg">
           <div id="reguas"></div>
-          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p>Os três ficaram bem acima do corte do MEEM. As duas Fugl-Meyer <b>não se comparam</b>. O corte de 3 no questionário é <b>critério deste trabalho</b>.</p></div>
+          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p>Os três ficaram bem acima do corte do MEEM. As duas Fugl-Meyer <b>não se comparam</b>. O corte de 3 no questionário é <b>critério deste trabalho</b>, porque o instrumento só tem validade de conteúdo.</p></div>
         </div>
       </div>
     </section>
@@ -980,7 +981,7 @@
         <div class="stage st-mapa">
           <div class="legenda" data-anim="fade"><span>Barreira presente: escore de 3 ou mais · cor do componente:</span><span><i class="dot" style="background:var(--fc)"></i>Funções do corpo</span><span><i class="dot" style="background:var(--ap)"></i>Atividades e participação</span><span><i class="dot" style="background:var(--fa)"></i>Fatores ambientais</span><span><i class="dot" style="background:var(--fp)"></i>Fatores pessoais</span></div>
           <div id="mapa"></div>
-          <div class="leitura" data-step="4" data-anim="up"><span>Leitura</span><p>Só duas se repetiram: <b>desmotivação</b> (P01, P02) e <b>"com o fisioterapeuta teria mais efeito"</b> (P01, P03).</p></div>
+          <div class="leitura" data-step="4" data-anim="up"><span>Leitura</span><p>Só duas se repetiram: a <b>desmotivação</b>, em P01 e P02, e a crença de que <b>"com o fisioterapeuta teria mais efeito"</b>, em P01 e P03.</p></div>
         </div>
       </div>
     </section>
@@ -1060,7 +1061,7 @@
                   <text x="288" y="41" font-size="17" font-weight="800" fill="#1e3a8a" text-anchor="end">P01 · 7 barreiras</text>
                 </svg>
               </div>
-              <p>Mais independência não significou menos barreiras. P01 tinha o teto da subescala motora. P03 fica fora: MIF não obtida.</p>
+              <p>Mais independência não significou menos barreiras. São só dois pontos: uma observação, não uma tendência. P03 fica fora: MIF não obtida.</p>
             </article>
             <article class="card achado" data-step="2" data-anim="up">
               <span class="num">ACHADO 2</span>
@@ -1079,7 +1080,7 @@
                 <div><small>Questionário · atividades e participação</small><div class="quad12"><i></i><i></i><i></i><i></i><i></i><i class="ap"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="font-size:15px;margin-top:6px;color:var(--muted)">1 das 12 barreiras</p></div>
                 <div><small>EQVE-AVE · papéis sociais</small><div class="tres-baixos"><div><i class="ico" data-icon="pessoa"></i>2,0</div><div><i class="ico" data-icon="pessoa"></i>2,0</div><div><i class="ico" data-icon="pessoa"></i>1,8</div></div><p style="font-size:15px;margin-top:6px;color:var(--muted)">baixo nos 3 casos</p></div>
               </div>
-              <p>São medidas vizinhas, mas diferentes: uma não explica a outra.</p>
+              <p>Papéis sociais ficou baixo nos três, mas quase não houve barreira de participação. São medidas vizinhas, mas diferentes.</p>
             </article>
           </div>
           <div class="fecho" data-step="4" data-anim="up"><i class="ico" data-icon="lupa"></i><span>São três casos: o achado <b>gera hipótese</b>, não descreve a população.</span></div>
@@ -1099,7 +1100,7 @@
             </div>
             <div class="tiles">
               <div class="card tile" data-anim="pop" style="--d:.2s"><i class="ico" data-icon="pessoas"></i><div><b>Três casos, uma clínica</b><span>Não estima causa nem prevalência. Murad et al., 2018</span></div></div>
-              <div class="card tile" data-anim="pop" style="--d:.3s"><i class="ico" data-icon="prancheta"></i><div><b>Validade de conteúdo</b><span>O corte de 3 ou mais é deste trabalho</span></div></div>
+              <div class="card tile" data-anim="pop" style="--d:.3s"><i class="ico" data-icon="prancheta"></i><div><b>Validade de conteúdo</b><span>O corte de 3 é deste trabalho; respostas registradas sem correção</span></div></div>
               <div class="card tile" data-anim="pop" style="--d:.4s"><i class="ico" data-icon="soma"></i><div><b>Escores só como total</b><span>Fugl-Meyer em escalas diferentes</span></div></div>
               <div class="card tile" data-anim="pop" style="--d:.5s"><i class="ico" data-icon="falta"></i><div><b>MIF de P03 ausente</b><span>Não foi obtida na ficha</span></div></div>
               <div class="card tile" data-anim="pop" style="--d:.6s"><i class="ico" data-icon="caneta"></i><div><b>Adesão só em P02</b><span>O que a própria participante marcou. Bollen et al., 2014</span></div></div>
@@ -1174,7 +1175,7 @@
             <div class="card conc" style="--c:var(--coral-deep)" data-step="3" data-anim="up"><b>≤ 2</b><p><strong>papéis sociais</strong> foi o domínio de qualidade de vida mais baixo nos três</p></div>
             <div class="card conc" style="--c:var(--ok)" data-step="4" data-anim="up"><b><span data-count="100">100</span>%</b><p>de adesão à cartilha de mobilidade em <strong>P02</strong></p></div>
           </div>
-          <p class="cautela" data-step="5" data-anim="fade"><i class="ico" data-icon="lupa"></i>Estes achados descrevem três casos e não se estendem à população de pessoas com AVC.</p>
+          <p class="cautela" data-step="5" data-anim="fade"><i class="ico" data-icon="lupa"></i>Estes achados descrevem três casos e não se estendem à população de pessoas com AVC. Agradeço ao professor Luciano, aos participantes e à banca.</p>
           <div class="final" data-step="5" data-anim="up" style="--d:.3s">
             <div><h3>Obrigado. <span>Perguntas?</span></h3><p>Luís Antonio Muniz do Amaral · orientação: Luciano Bernardes Junior</p></div>
             <button type="button" class="btn" id="ir-refs">Ver referências</button>
@@ -1220,7 +1221,7 @@
     </section>
 
     <div id="progress"><div></div></div>
-    <div id="frag-hint" hidden>continua</div>
+    <div id="frag-hint" hidden>▶ clique</div>
     <div class="nav">
       <button type="button" id="antes" aria-label="Anterior">←</button>
       <button type="button" id="depois" aria-label="Próximo">→</button>
@@ -1833,7 +1834,11 @@ function pintar(entrou) {
   const ap = s.classList.contains('appendix');
   document.getElementById('hud').textContent = ap ? 'Referências' : (i + 1) + ' / ' + principais;
   document.getElementById('progress').firstElementChild.style.width = (ap ? 100 : (i + (max ? f / max : 1)) / principais * 100) + '%';
-  document.getElementById('frag-hint').hidden = f >= max;
+  const dica = document.getElementById('frag-hint');
+  const fimDeck = ap || (f >= max && (!slides[i + 1] || slides[i + 1].classList.contains('appendix')));
+  dica.hidden = fimDeck;
+  dica.classList.toggle('prox', f >= max);
+  dica.textContent = f < max ? '▶ clique' : '▶ próximo slide';
   try { sessionStorage.setItem('tcc-slide', String(i)); } catch (e) {}
   history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
   document.querySelectorAll('#overview button').forEach(b => b.classList.toggle('atual', Number(b.dataset.i) === i));
