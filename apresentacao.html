@@ -132,6 +132,7 @@
   .meses b { display: block; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
   .meses small { font-size: 13px; letter-spacing: .08em; color: #c9dadd; }
   .meses-leg { margin-top: 12px; font-size: 17px; color: #d5e3e6; }
+  .capa-ressalva { margin-top: 14px; font-size: 20px; font-weight: 650; color: #f4f0e8; }
   .atalhos { margin-top: 26px; font-size: 14px; color: #a9c1c6; }
 
   /* ---------- 2 contexto ---------- */
@@ -724,7 +725,8 @@
               <div><b data-count="108" style="--d:1.2s">108</b><small>P03</small></div>
             </div>
             <p class="meses-leg">meses desde o último evento</p>
-            <p class="atalhos">F tela cheia · setas avançam · N notas · O visão geral · ? ajuda</p>
+            <p class="capa-ressalva">Descrevo estas três pessoas, sem generalizar.</p>
+            <p class="atalhos">F tela cheia · setas avançam · O visão geral · ? ajuda</p>
           </div>
         </aside>
       </div>
@@ -1303,7 +1305,7 @@ function ico(nome) {
 const CASOS = [
   { id:'P01', idade:49, sexo:'homem', tipo:'AVC isquêmico · recidiva', meses:12, lado:'direito', dominante:'Dominante afetado', mao:'Destro', hemi:'Hemisfério esquerdo', meem:'28', fm:'66/66', fmNota:'motora', mif:'122; 126', eqve:'179', cartilha:'8 exercícios', reps:480, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:7, condicoes:'Diabetes. Antiagregante, hipoglicemiante, estatina e antidepressivo.', cuidador:'Sem cuidador.', orientacao:'Já tinha orientação domiciliar impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'Não devolveu a tabela de automonitoramento.' },
   { id:'P02', idade:40, sexo:'mulher', tipo:'Primeiro evento', meses:87, lado:'esquerdo', dominante:'Dominante preservado', mao:'Destra', hemi:'Hemisfério direito', meem:'30', fm:'54/126', fmNota:'completa', mif:'90', eqve:'214', cartilha:'4 de mobilidade', reps:240, adesao:'Adesão de 100%', adesaoBoa:true, nBarreiras:1, condicoes:'Hipertensão. Anti-hipertensivo, anticonvulsivante e antiespástico.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Já tinha orientação verbal e impressa.', suporte:'Avaliou o suporte do fisioterapeuta como excelente.', adesaoLonga:'A tabela voltou com os quatro exercícios marcados nas duas semanas.' },
-  { id:'P03', idade:59, sexo:'mulher', tipo:'AVC hemorrágico · recidiva', meses:108, lado:'direito', dominante:'Dominante afetado', mao:'Destra', hemi:'Hemisfério esquerdo', meem:'27', fm:'68/126', fmNota:'completa', mif:'—', eqve:'200', cartilha:'4 de mobilidade', reps:240, adesao:'Tabela não devolvida', adesaoBoa:false, nBarreiras:4, condicoes:'Levotiroxina e colchicina. Andava com bengala.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Não tinha recebido orientação domiciliar antes.', suporte:'', adesaoLonga:'Relatou ter feito os exercícios, exceto no dia da fisioterapia, e não devolveu a tabela.' }
+  { id:'P03', idade:59, sexo:'mulher', tipo:'AVC hemorrágico · recidiva', meses:108, lado:'direito', dominante:'Dominante afetado', mao:'Destra', hemi:'Hemisfério esquerdo', meem:'27', fm:'68/126', fmNota:'completa', mif:'—', eqve:'200', cartilha:'4 de mobilidade', reps:240, extra:'Com bengala', adesao:'Relatou ter feito; tabela não devolvida', adesaoBoa:false, nBarreiras:4, condicoes:'Levotiroxina e colchicina. Andava com bengala.', cuidador:'Cuidador familiar em tempo parcial.', orientacao:'Não tinha recebido orientação domiciliar antes.', suporte:'', adesaoLonga:'Relatou ter feito os exercícios, exceto no dia da fisioterapia, e não devolveu a tabela.' }
 ];
 
 const BARREIRAS = [
@@ -1622,7 +1624,7 @@ function montarCasos() {
         '<header class="c-top"><div><b>' + c.id + '</b><span>' + c.idade + ' anos · ' + c.sexo + '</span></div><p>' + esc(c.tipo) + '</p></header>' +
         '<div class="c-corpo">' +
           '<div><div class="c-meses-top"><span>Tempo de lesão</span><b>' + c.meses + ' meses</b></div><div class="c-track"><i data-grow style="--w:' + (c.meses / 120 * 100).toFixed(1) + '%;--d:.35s"></i></div></div>' +
-          '<div class="c-tags"><i>Lado afetado: ' + c.lado + '</i><i>' + c.dominante + '</i></div>' +
+          '<div class="c-tags"><i>Lado afetado: ' + c.lado + '</i><i>' + c.dominante + '</i>' + (c.extra ? '<i>' + c.extra + '</i>' : '') + '</div>' +
           '<div class="c-scores">' +
             '<div><small>MEEM</small><b>' + c.meem + '</b></div>' +
             '<div><small>Fugl-Meyer</small><b>' + c.fm + '</b><em>' + c.fmNota + '</em></div>' +
