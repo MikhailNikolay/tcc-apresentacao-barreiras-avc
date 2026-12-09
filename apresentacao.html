@@ -127,11 +127,6 @@
   .aside-kicker { letter-spacing: .16em; text-transform: uppercase; font-size: 14px; font-weight: 800; color: #f5b7a8; }
   .aside-num { font-size: 230px; line-height: .8; font-weight: 800; letter-spacing: -.05em; margin: 14px 0 10px; }
   .aside-lead { font-size: 27px; line-height: 1.25; }
-  .roteiro-capa { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .roteiro-capa li { display: flex; align-items: center; gap: 18px; }
-  .roteiro-capa li > b { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #f5b7a8; font-size: 21px; }
-  .roteiro-capa li > span { font-size: 29px; font-weight: 750; letter-spacing: -.01em; line-height: 1.1; }
-  .roteiro-capa li small { display: block; font-size: 16px; font-weight: 500; color: #c9dadd; letter-spacing: 0; margin-top: 3px; }
   .meses { display: flex; gap: 10px; }
   .meses div { background: rgba(255,255,255,.09); border-radius: 16px; padding: 12px 16px; }
   .meses b { display: block; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -183,11 +178,7 @@
   .cif-box.sel rect { stroke-width: 7; }
   .cif-resumo { padding: 8px 26px; display: flex; flex-direction: column; justify-content: space-evenly; }
   .cif-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-left: 8px solid var(--c); padding: 10px 16px; font-size: 26px; font-weight: 750; letter-spacing: -.02em; }
-  .cif-linha span { font-size: 18px; font-weight: 650; color: var(--muted); flex: none; }
-  .cif-linha b small { display: block; font-size: 16px; font-weight: 550; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
-  .cif-lado.cif-lado-intro { grid-template-rows: auto auto; align-content: center; gap: 28px; }
-  .cif-lado-intro .cif-intro { font-size: 27px; }
-  .cif-lado-intro .regra { font-size: 22px; }
+  .cif-linha span { font-size: 18px; font-weight: 650; color: var(--muted); }
   .cif-foco-lado { grid-template-rows: 1fr; }
   .comp-painel { height: 100%; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
   .comp-topo { display: flex; align-items: center; gap: 18px; }
@@ -224,8 +215,6 @@
   /* ---------- 5 objetivo ---------- */
   .st-obj { display: grid; grid-template-columns: 1fr 760px; gap: 50px; align-items: stretch; }
   .obj-esq { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-  .obj-pergunta { font-size: 25px; line-height: 1.35; color: var(--muted); padding-left: 42px; }
-  .obj-pergunta b { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--coral-deep); margin-bottom: 6px; }
   .obj-frase { border-left: 10px solid var(--coral); padding-left: 32px; font-size: 42px; line-height: 1.2; letter-spacing: -.025em; font-weight: 700; }
   .obj-frase em { font-style: normal; color: var(--petrol); background: linear-gradient(transparent 62%, rgba(224,106,79,.22) 0); }
   .obj-meta { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 42px; }
@@ -472,7 +461,7 @@
   #radar .poli.off { opacity: .07; }
   #radar polygon.area { fill-opacity: 0; transition: stroke-dashoffset 1.5s ease var(--d, 0s), fill-opacity .8s ease calc(var(--d, 0s) + 1.1s), stroke-opacity .5s; }
   #radar polygon.area.go { fill-opacity: .1; }
-  .slide.s2 #radar polygon.area.go { fill-opacity: .04; stroke-opacity: .55; }
+  .slide.s2 #radar polygon.area.go { fill-opacity: .03; stroke-opacity: .3; }
   .slide.s2 #radar circle.pt:not(.social) { opacity: .25; }
   .slide.s2 #radar text.lab:not(.social) { opacity: .45; }
   #radar circle.pt { transition: opacity .4s, r .4s; }
@@ -566,10 +555,33 @@
   .final h3 span { color: #f5b7a8; }
   .final p { font-size: 18px; color: #cfe0e3; margin-top: 8px; }
   .final .btn { background: #f4f0e8; color: var(--petrol-deep); border-radius: 99px; padding: 12px 22px; font-weight: 800; font-size: 18px; }
-  .final-btns { display: flex; gap: 12px; }
-  .final .btn#ir-apoio { background: transparent; color: #f4f0e8; border: 2px solid rgba(244,240,232,.5); }
   .conc-cif { display: flex; height: 10px; width: 360px; border-radius: 99px; overflow: hidden; margin-top: 12px; }
   .conc-cif i { flex: 1; }
+
+  /* ---------- implicações para a cartilha ---------- */
+  .st-impl { display: grid; grid-template-rows: 1fr 1fr auto; gap: 14px; }
+  .impl-linha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; min-height: 0; }
+  .impl { padding: 16px 22px 14px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; border-top: 7px solid var(--c); min-height: 0; }
+  .impl .topo { display: flex; gap: 14px; align-items: center; }
+  .impl .ico { width: 54px; height: 54px; padding: 12px; border-radius: 16px; background: rgba(14,77,92,.08); color: var(--c); flex: none; }
+  .impl h3 { font-size: 27px; line-height: 1.15; letter-spacing: -.01em; }
+  .impl .serie { font-size: 23px; line-height: 1.35; background: rgba(14,77,92,.05); border-radius: 12px; padding: 10px 14px; align-self: start; }
+  .impl .serie small { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-deep); margin-bottom: 3px; }
+  .impl .ref { font-size: 15px; color: var(--muted); }
+  .st-impl .leitura p { font-size: 23px; }
+
+  /* ---------- perspectivas ---------- */
+  .st-persp { display: grid; grid-template-rows: auto 1fr; gap: 26px; }
+  .persp-frase { font-size: 34px; line-height: 1.25; letter-spacing: -.015em; max-width: 34ch; border-left: 8px solid var(--coral); padding: 4px 0 4px 24px; }
+  .persp-frase b { color: var(--petrol); }
+  .persp-trilha { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr; gap: 10px; align-items: stretch; min-height: 0; }
+  .persp-trilha .seta { width: 50px; height: 24px; align-self: center; }
+  .etapa { padding: 26px 30px; border-top: 8px solid var(--c); display: flex; flex-direction: column; gap: 12px; }
+  .etapa .ico { width: 72px; height: 72px; padding: 16px; border-radius: 20px; background: rgba(14,77,92,.08); color: var(--c); }
+  .etapa small { font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-top: 4px; }
+  .etapa h3 { font-size: 38px; letter-spacing: -.02em; line-height: 1.1; }
+  .etapa ul { margin: 8px 0 0; padding-left: 24px; display: grid; gap: 14px; }
+  .etapa li { font-size: 25px; line-height: 1.32; }
 
   /* ---------- referências ---------- */
   .refs { columns: 3; column-gap: 40px; }
@@ -654,7 +666,7 @@
 <div id="viewport">
   <div id="scaler">
 
-    <!-- 1 · Capa -->
+    <!-- 1 capa -->
     <section class="slide active" data-title="Capa" data-sec="">
       <div class="cover-grid">
         <div class="cover-main">
@@ -676,43 +688,43 @@
         </div>
         <aside class="cover-aside">
           <div>
-            <p class="aside-kicker" data-anim="fade" style="--d:.3s">Roteiro da apresentação</p>
-            <ol class="roteiro-capa">
-              <li data-anim="left" style="--d:.45s"><b>1</b><span>Introdução<small>o problema e a lente da CIF</small></span></li>
-              <li data-anim="left" style="--d:.55s"><b>2</b><span>Objetivo</span></li>
-              <li data-anim="left" style="--d:.65s"><b>3</b><span>Método<small>quem, como e com quais instrumentos</small></span></li>
-              <li data-anim="left" style="--d:.75s"><b>4</b><span>Resultados<small>os três casos e as barreiras</small></span></li>
-              <li data-anim="left" style="--d:.85s"><b>5</b><span>Discussão e limites</span></li>
-              <li data-anim="left" style="--d:.95s"><b>6</b><span>Conclusão</span></li>
-            </ol>
+            <p class="aside-kicker" data-anim="fade" style="--d:.3s">Série de casos</p>
+            <p class="aside-num" data-count="3" style="--d:.4s">3</p>
+            <p class="aside-lead" data-anim="up" style="--d:.6s">adultos na fase crônica do AVC, numa clínica-escola</p>
           </div>
-          <div data-anim="up" style="--d:1.1s">
+          <div data-anim="up" style="--d:.9s">
+            <div class="meses">
+              <div><b data-count="12" style="--d:1s">12</b><small>P01</small></div>
+              <div><b data-count="87" style="--d:1.1s">87</b><small>P02</small></div>
+              <div><b data-count="108" style="--d:1.2s">108</b><small>P03</small></div>
+            </div>
+            <p class="meses-leg">meses desde o último evento</p>
             <p class="atalhos">F tela cheia · setas avançam · N notas · O visão geral · ? ajuda</p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 2 · Contexto -->
-    <section class="slide" data-title="Contexto" data-sec="Introdução" data-steps="1">
+    <!-- 2 contexto -->
+    <section class="slide" data-title="Contexto" data-sec="Contexto" data-steps="2">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Introdução · contexto</p><h2>A sequela do AVC não termina no evento</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Contexto</p><h2>A sequela não termina no evento</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-contexto">
-          <svg id="linha-tempo" viewBox="0 0 1480 300" role="img" aria-label="Linha do tempo em meses: os primeiros seis meses e a fase crônica"></svg>
+          <svg id="linha-tempo" viewBox="0 0 1480 300" role="img" aria-label="Linha do tempo em meses, com os três casos"></svg>
           <div class="trio">
             <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Incapacidade adquirida</b><p>O AVC está entre as principais causas de morte e de incapacidade.</p><span class="cita">Winstein et al., 2016</span></div></article>
             <article class="card icard" data-anim="up" style="--d:1.35s"><i class="ico" data-icon="casa"></i><div><b>A vida diária muda</b><p>Limitações motoras, sensitivas, cognitivas e de linguagem repercutem na participação.</p><span class="cita">Winstein et al., 2016</span></div></article>
             <article class="card icard" data-anim="up" style="--d:1.5s"><i class="ico" data-icon="ciclo"></i><div><b>A reabilitação continua</b><p>Depois de 6 meses, segue a prática repetida e contextualizada.</p><span class="cita">Bernhardt et al., 2017</span></div></article>
           </div>
-          <div class="leitura" data-step="1" data-anim="up"><span>Ideia-chave</span><p>Na <b>fase crônica</b>, a reabilitação continua, e boa parte dela passa a acontecer <b>em casa</b>.</p></div>
+          <div class="leitura" data-step="2" data-anim="up"><span>Leitura</span><p>Os três estavam <b>muito além dos 6 meses</b>. Nenhum no período de maior recuperação espontânea.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 3 · O problema -->
-    <section class="slide" data-title="O problema" data-sec="Introdução" data-steps="2">
+    <!-- 3 problema -->
+    <section class="slide" data-title="O problema" data-sec="Contexto" data-steps="2">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Introdução · problema</p><h2>Da clínica para casa, a prática perde o apoio</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Problema</p><h2>Da clínica para casa, a prática perde o apoio</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-problema">
           <div class="fluxo-casa">
             <article class="card polo" data-anim="left" style="--d:.1s">
@@ -752,45 +764,83 @@
       </div>
     </section>
 
-    <!-- 4 · A CIF -->
-    <section class="slide" data-title="A CIF" data-sec="Introdução" data-steps="1">
+    <!-- 4 CIF -->
+    <section class="slide" data-title="A CIF" data-sec="Contexto" data-steps="2">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Introdução · a lente</p><h2>A CIF organiza a barreira, sem culpar a pessoa</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">A lente</p><h2>A CIF organiza a barreira, sem culpar a pessoa</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-cif">
-          <svg class="cif-svg" data-modo="modelo" viewBox="0 0 940 640" role="img" aria-label="Modelo da CIF: condição de saúde, funções do corpo, atividades e participação, fatores ambientais e pessoais"></svg>
-          <div class="cif-lado cif-lado-intro">
-            <p class="cif-intro" data-anim="up" style="--d:.8s">Funcionalidade é a <b>interação</b> entre a condição de saúde, o corpo, as atividades e a participação, e o contexto (fatores ambientais e pessoais).<span class="cita">Organização Mundial da Saúde, 2003 · Relhas et al., 2018</span></p>
-            <div class="regra" data-step="1" data-anim="up"><b>Por que usar a CIF aqui</b>Para ler a dificuldade de fazer o exercício em casa como resultado dessa interação, e não como "falta de colaboração" do paciente.</div>
+          <svg id="cif-svg" class="cif-svg" viewBox="0 0 940 640" role="img" aria-label="Modelo da CIF com os 34 itens distribuídos"></svg>
+          <div class="cif-lado">
+            <p class="cif-intro" data-anim="up" style="--d:.8s">Funcionalidade é a interação entre a condição de saúde, o corpo, as atividades e a participação, e o contexto.<span class="cita">Organização Mundial da Saúde, 2003</span></p>
+            <div class="card cif-resumo" id="cif-resumo" data-step="1" data-anim="up"></div>
+            <div class="regra" data-step="2" data-anim="up"><b>Regra de alocação</b>O conteúdo principal da frase. "Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. "Difícil demais" julga a execução: atividades. Não é código oficial.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5 · Objetivo -->
-    <section class="slide" data-title="Objetivo" data-sec="Introdução" data-steps="1">
+    <!-- 4b a 4e componentes da CIF -->
+    <section class="slide" data-title="Funções do corpo" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Funções do corpo</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fc" viewBox="0 0 940 640" role="img" aria-label="Funções do corpo na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fc" style="--c:var(--fc)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Atividades e participação" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Atividades e participação</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="ap" viewBox="0 0 940 640" role="img" aria-label="Atividades e participação na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="ap" style="--c:var(--ap)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Fatores ambientais" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Fatores ambientais</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fa" viewBox="0 0 940 640" role="img" aria-label="Fatores ambientais na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fa" style="--c:var(--fa)"></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-title="Fatores pessoais" data-sec="Contexto" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">A lente</p><h2>Fatores pessoais</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-cif">
+          <svg class="cif-svg" data-foco="fp" viewBox="0 0 940 640" role="img" aria-label="Fatores pessoais na CIF"></svg>
+          <div class="cif-lado cif-foco-lado" data-comp="fp" style="--c:var(--fp)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 objetivo -->
+    <section class="slide" data-title="Objetivo" data-sec="Contexto" data-steps="1">
       <div class="pad">
         <header class="head"><div><p class="kicker">Objetivo</p><h2>O que este trabalho quis descrever</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-obj">
           <div class="obj-esq">
-            <p class="obj-pergunta" data-anim="fade"><b>Pergunta</b>Quando a pessoa leva a cartilha para casa, o que ela percebe como barreira, e em que parte da CIF isso aparece?</p>
-            <p class="obj-frase" data-anim="left" style="--d:.25s">Descrever as <em>barreiras percebidas</em> ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e <em>organizá-las pela CIF</em>.</p>
-            <div class="obj-meta" data-anim="up" style="--d:.5s"><span>série de casos</span><span>fase crônica</span><span>clínica-escola</span><span>out. e nov. de 2026</span></div>
+            <p class="obj-frase" data-anim="left">Descrever as <em>barreiras percebidas</em> ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e <em>organizá-las pela CIF</em>.</p>
+            <div class="obj-meta" data-anim="up" style="--d:.4s"><span>3 adultos</span><span>fase crônica</span><span>clínica-escola</span><span>out. e nov. de 2026</span></div>
           </div>
           <div class="anel">
             <span class="anel-rot" data-step="1" data-anim="pop">Qualidade de vida · contexto</span>
             <div class="pipe" id="pipe">
               <i class="pipe-linha" data-grow="y" style="--d:.3s;transform-origin:center top"></i>
             </div>
-            <p class="anel-nota" data-step="1" data-anim="up" style="--d:.2s">A qualidade de vida (EQVE-AVE) entra como contexto para ler as barreiras. Não é segundo objetivo; não há correlação nem valor de p.</p>
+            <p class="anel-nota" data-step="1" data-anim="up" style="--d:.2s">A EQVE-AVE envolve a leitura. Não é segundo objetivo, e não há correlação nem valor de p.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6 · Participantes -->
-    <section class="slide" data-title="Participantes" data-sec="Método" data-steps="2">
+    <!-- 6 método -->
+    <section class="slide" data-title="Método" data-sec="Método" data-steps="2">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Método · participantes e delineamento</p><h2>Quatro pessoas triadas, três casos descritos</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Método</p><h2>Quatro pessoas triadas, três casos descritos de perto</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-met">
           <div class="card met-esq">
             <h3 data-anim="fade">Quem participou</h3>
@@ -815,8 +865,8 @@
             <h3 data-anim="fade" style="--d:.3s">Delineamento</h3>
             <div class="selos">
               <div class="card selo-m" data-anim="pop" style="--d:.4s"><i class="ico" data-icon="lupa"></i><div><b>Descritiva</b><span>série de casos</span></div></div>
-              <div class="card selo-m" data-anim="pop" style="--d:.5s"><i class="ico" data-icon="corte"></i><div><b>Transversal</b><span>um recorte no tempo</span></div></div>
-              <div class="card selo-m" data-anim="pop" style="--d:.6s"><i class="ico" data-icon="volta"></i><div><b>Retrospectiva</b><span>escores já registrados</span></div></div>
+              <div class="card selo-m" data-anim="pop" style="--d:.5s"><i class="ico" data-icon="volta"></i><div><b>Dados prévios</b><span>MEEM, MIF e Fugl-Meyer</span></div></div>
+              <div class="card selo-m" data-anim="pop" style="--d:.6s"><i class="ico" data-icon="corte"></i><div><b>Dois encontros</b><span>14 dias de intervalo</span></div></div>
               <div class="card selo-m" data-anim="pop" style="--d:.7s"><i class="ico" data-icon="semp"></i><div><b>Sem valor de p</b><span>leitura descritiva</span></div></div>
             </div>
             <div class="cep" data-anim="up" style="--d:.9s"><i class="ico" data-icon="escudo"></i><div><b>CEP aprovou antes da coleta</b><span>Parecer 7.819.67 · Resolução CNS nº 466/2012</span></div></div>
@@ -829,10 +879,10 @@
       </div>
     </section>
 
-    <!-- 7 · Procedimento -->
+    <!-- 7 procedimento -->
     <section class="slide" data-title="Procedimento" data-sec="Método" data-steps="1">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Método · procedimento</p><h2>Uma cartilha, 14 dias, um questionário</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Procedimento</p><h2>Uma cartilha, 14 dias, um questionário</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-proc">
           <div class="cal">
             <div class="card enc" data-anim="left"><small>Encontro 1</small><b>Escala e cartilha</b><span>EQVE-AVE, entrega e demonstração dos exercícios</span></div>
@@ -868,33 +918,18 @@
       </div>
     </section>
 
-    <!-- 8 · Instrumentos -->
+    <!-- 8 instrumentos -->
     <section class="slide" data-title="Instrumentos" data-sec="Método" data-steps="1">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Método · instrumentos</p><h2>Os cinco instrumentos</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Instrumentos</p><h2>Onde cada caso cai em cada escala</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-reg">
           <div id="reguas"></div>
-          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p><b>Ficha</b> da clínica: MEEM, Fugl-Meyer e MIF. <b>Aplicados pelo autor</b>: EQVE-AVE e questionário de barreiras. As duas versões da Fugl-Meyer <b>não se comparam</b>.</p></div>
+          <div class="leitura" data-step="1" data-anim="up"><span>Leitura</span><p>Os três ficaram bem acima do corte do MEEM. As duas Fugl-Meyer <b>não se comparam</b>. O corte de 3 no questionário é <b>critério deste trabalho</b>.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 9 · Análise pela CIF -->
-    <section class="slide" data-title="Análise pela CIF" data-sec="Método" data-steps="2">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Método · análise</p><h2>Como os 34 itens foram organizados na CIF</h2></div><nav class="trilha"></nav></header>
-        <div class="stage st-cif">
-          <svg id="cif-svg" class="cif-svg" viewBox="0 0 940 640" role="img" aria-label="Modelo da CIF com os 34 itens do questionário distribuídos"></svg>
-          <div class="cif-lado">
-            <p class="cif-intro" data-anim="up" style="--d:.8s">Cada item do questionário foi colocado em <b>um</b> componente, pelo <b>conteúdo principal da frase</b>. Depois, contou-se quantos itens tiveram escore de 3 ou mais.</p>
-            <div class="card cif-resumo" id="cif-resumo" data-step="1" data-anim="up"></div>
-            <div class="regra" data-step="2" data-anim="up"><b>Casos de fronteira</b>"Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. "Difícil demais" julga a execução: atividades. É uma proposta deste trabalho, não codificação oficial.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 · Os casos -->
+    <!-- 9 casos -->
     <section class="slide" data-title="Os casos" data-sec="Resultados" data-steps="3">
       <div class="pad">
         <header class="head"><div><p class="kicker">Resultados</p><h2>Três pessoas, três respostas à mesma lógica</h2></div><nav class="trilha"></nav></header>
@@ -905,10 +940,18 @@
       </div>
     </section>
 
-    <!-- 11 · Barreiras -->
+    <!-- 9b contexto clínico -->
+    <section class="slide" data-title="Contexto clínico" data-sec="Resultados" data-steps="0">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Resultados</p><h2>O contexto clínico dos três</h2></div><nav class="trilha"></nav></header>
+        <div class="stage"><div id="contexto"></div></div>
+      </div>
+    </section>
+
+    <!-- 10 mapa -->
     <section class="slide" data-title="Barreiras" data-sec="Resultados" data-steps="4">
       <div class="pad">
-        <header class="head"><div><p class="kicker">Resultados</p><h2>Doze marcações de barreira, em dez itens</h2></div><nav class="trilha"></nav></header>
+        <header class="head"><div><p class="kicker">Resultados</p><h2>Doze barreiras presentes, em dez itens</h2></div><nav class="trilha"></nav></header>
         <div class="stage st-mapa">
           <div class="legenda" data-anim="fade"><span>Barreira presente: escore de 3 ou mais · cor do componente:</span><span><i class="dot" style="background:var(--fc)"></i>Funções do corpo</span><span><i class="dot" style="background:var(--ap)"></i>Atividades e participação</span><span><i class="dot" style="background:var(--fa)"></i>Fatores ambientais</span><span><i class="dot" style="background:var(--fp)"></i>Fatores pessoais</span></div>
           <div id="mapa"></div>
@@ -917,7 +960,7 @@
       </div>
     </section>
 
-    <!-- 12 · Barreiras na CIF -->
+    <!-- 11 waffle -->
     <section class="slide" data-title="Barreiras na CIF" data-sec="Resultados" data-steps="1">
       <div class="pad">
         <header class="head"><div><p class="kicker">Resultados</p><h2>As barreiras atravessaram a CIF</h2></div><nav class="trilha"></nav></header>
@@ -935,7 +978,7 @@
       </div>
     </section>
 
-    <!-- 13 · Dose e carga -->
+    <!-- 12 dose -->
     <section class="slide" data-title="Dose e carga" data-sec="Resultados" data-steps="1">
       <div class="pad">
         <header class="head"><div><p class="kicker">Resultados</p><h2>A mesma receita, percebida de formas opostas</h2></div><nav class="trilha"></nav></header>
@@ -949,7 +992,7 @@
       </div>
     </section>
 
-    <!-- 14 · Qualidade de vida -->
+    <!-- 13 radar -->
     <section class="slide" data-title="Qualidade de vida" data-sec="Resultados" data-steps="3">
       <div class="pad">
         <header class="head"><div><p class="kicker">Resultados · contexto</p><h2>Papéis sociais ficou baixo nos três</h2></div><nav class="trilha"></nav></header>
@@ -963,13 +1006,13 @@
               <div id="social-barras"></div>
               <div class="sbar-leg"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
             </div>
-            <p class="caveat" data-step="3" data-anim="up">Contexto, não desfecho. Não é a mesma medida da barreira de participação, e a cartilha não trabalha papel social. Em P01, linguagem 1,0, com fala e escuta normais na coleta.</p>
+            <p class="caveat" data-step="3" data-anim="up">Contexto, não desfecho. Não é a mesma medida da barreira de participação, e a cartilha não trabalha papel social. Respostas registradas sem correção: em P01, linguagem 1,0, com fala e escuta normais; em P02 e P03, enunciados negativos pedem cautela.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 15 · Discussão -->
+    <!-- 14 discussão -->
     <section class="slide" data-title="Discussão" data-sec="Discussão" data-steps="4">
       <div class="pad">
         <header class="head"><div><p class="kicker">Discussão</p><h2>O que estes três casos permitem dizer</h2></div><nav class="trilha"></nav></header>
@@ -985,13 +1028,14 @@
                   <text x="20" y="20" font-size="15" fill="#4e656e" transform="rotate(-90 20 20)" text-anchor="end">barreiras →</text>
                   <text x="128" y="230" text-anchor="middle" font-size="14" fill="#4e656e">90</text>
                   <text x="312" y="230" text-anchor="middle" font-size="14" fill="#4e656e">122</text>
+                  <path d="M128 185 L312 45" stroke="#c4513a" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
                   <circle cx="128" cy="185" r="17" fill="#9f1239" data-anim="pop" style="--d:.3s"/>
                   <text x="152" y="181" font-size="17" font-weight="800" fill="#9f1239">P02 · 1 barreira</text>
                   <circle cx="312" cy="45" r="17" fill="#1e3a8a" data-anim="pop" style="--d:.5s"/>
                   <text x="288" y="41" font-size="17" font-weight="800" fill="#1e3a8a" text-anchor="end">P01 · 7 barreiras</text>
                 </svg>
               </div>
-              <p>Mais independência não significou menos barreiras: P01, no teto motor, marcou sete. P03 fica fora: MIF não obtida.</p>
+              <p>Mais independência não significou menos barreiras. P01 tinha o teto da subescala motora. P03 fica fora: MIF não obtida.</p>
             </article>
             <article class="card achado" data-step="2" data-anim="up">
               <span class="num">ACHADO 2</span>
@@ -1018,7 +1062,7 @@
       </div>
     </section>
 
-    <!-- 16 · Limitações -->
+    <!-- 15 limites -->
     <section class="slide" data-title="Limitações" data-sec="Discussão" data-steps="1">
       <div class="pad">
         <header class="head"><div><p class="kicker">Limites</p><h2>O que esta série não faz, e o que ela sugere</h2></div><nav class="trilha"></nav></header>
@@ -1048,7 +1092,53 @@
       </div>
     </section>
 
-    <!-- 17 · Conclusão -->
+    <!-- implicações para a cartilha -->
+    <section class="slide" data-title="Da série para a cartilha" data-sec="Discussão" data-steps="3">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Implicações · para a clínica-escola</p><h2>Seis pontos para a próxima cartilha</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-impl">
+          <div class="impl-linha" data-step="1">
+            <article class="card impl" style="--c:var(--fa)" data-anim="up"><div class="topo"><i class="ico" data-icon="soma"></i><h3>Dose ajustada ao caso, não uma receita única</h3></div><p class="serie"><small>Na série</small>480 repetições/dia: P01 achou <b>demais</b>. 240: P03 achou <b>fácil demais</b>.</p><p class="ref">Vadas et al., 2022</p></article>
+            <article class="card impl" style="--c:var(--fa)" data-anim="up"><div class="topo"><i class="ico" data-icon="ciclo"></i><h3>Uma versão mais fácil e uma mais difícil de cada exercício</h3></div><p class="serie"><small>Na série</small>A mesma lógica de prescrição foi percebida de <b>formas opostas</b>.</p><p class="ref">Odetunde et al., 2024</p></article>
+            <article class="card impl" style="--c:var(--fp)" data-anim="up"><div class="topo"><i class="ico" data-icon="casa"></i><h3>Explicar que o exercício em casa continua a sessão</h3></div><p class="serie"><small>Na série</small>P01 e P03: <b>"com o fisioterapeuta teria mais efeito"</b>. P01 não sabia da importância.</p><p class="ref">Mahmood et al., 2022</p></article>
+          </div>
+          <div class="impl-linha" data-step="2">
+            <article class="card impl" style="--c:var(--fc)" data-anim="up"><div class="topo"><i class="ico" data-icon="check"></i><h3>Metas curtas e um contato no meio do período</h3></div><p class="serie"><small>Na série</small><b>Desmotivação</b> em P01 e P02, mesmo com suporte avaliado como excelente.</p><p class="ref">Mahmood et al., 2022</p></article>
+            <article class="card impl" style="--c:var(--ap)" data-anim="up"><div class="topo"><i class="ico" data-icon="maos"></i><h3>Tarefas escolhidas com a pessoa, com significado para ela</h3></div><p class="serie"><small>Na série</small>P01 <b>não gostou das tarefas</b>. P03 preferiu o braço não afetado.</p><p class="ref">Vadas et al., 2022</p></article>
+            <article class="card impl" style="--c:var(--petrol)" data-anim="up"><div class="topo"><i class="ico" data-icon="caneta"></i><h3>Registro simples, lembrete e devolução combinada</h3></div><p class="serie"><small>Na série</small>Só <b>1 de 3 tabelas</b> voltou. P03 relatou esquecimento.</p><p class="ref">Bollen et al., 2014</p></article>
+          </div>
+          <div class="leitura" data-step="3" data-anim="up"><span>Leitura</span><p>A série <b>mostra o problema</b>; a literatura <b>sustenta o ajuste</b>. São pontos de partida para os acadêmicos, ainda não testados nestes casos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- perspectivas -->
+    <section class="slide" data-title="Perspectivas" data-sec="Discussão" data-steps="3">
+      <div class="pad">
+        <header class="head"><div><p class="kicker">Perspectivas</p><h2>Para onde este trabalho pode ir</h2></div><nav class="trilha"></nav></header>
+        <div class="stage st-persp">
+          <p class="persp-frase" data-anim="fade">Que a cartilha deixe de ser <b>um papel padrão</b> e passe a ser <b>uma prescrição pensada para a pessoa</b>.</p>
+          <div class="persp-trilha">
+            <article class="card etapa" style="--c:var(--coral-deep)" data-step="1" data-anim="up">
+              <i class="ico" data-icon="clinica"></i><small>Agora</small><h3>Na clínica-escola</h3>
+              <ul><li>Levar os seis pontos aos acadêmicos que elaboram cartilhas</li><li>Usar o questionário de barreiras como conversa na entrega e no retorno</li></ul>
+            </article>
+            <svg class="seta" data-step="2" data-anim="fade" viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#c4513a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <article class="card etapa" style="--c:var(--petrol)" data-step="2" data-anim="up">
+              <i class="ico" data-icon="pessoas"></i><small>Próximo estudo</small><h3>Mais participantes</h3>
+              <ul><li>Chegar aos cerca de 15 previstos</li><li>Registrar adesão de forma mais confiável</li><li>Testar a relação entre barreiras, funcionalidade e qualidade de vida</li></ul>
+            </article>
+            <svg class="seta" data-step="3" data-anim="fade" viewBox="0 0 50 24"><path d="M2 12H42M34 4l9 8-9 8" stroke="#c4513a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <article class="card etapa" style="--c:var(--fp)" data-step="3" data-anim="up">
+              <i class="ico" data-icon="lupa"></i><small>Mestrado</small><h3>Cartilha individualizada</h3>
+              <ul><li>Construir a cartilha a partir das barreiras de cada pessoa, lidas pela CIF</li><li>Comparar dose fixa e dose ajustada ao caso</li><li>Medir adesão e barreiras antes e depois</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 conclusão -->
     <section class="slide" data-title="Conclusão" data-sec="Discussão" data-steps="5">
       <div class="pad">
         <header class="head"><div><p class="kicker">Conclusão</p><h2>As barreiras não ficaram num componente só</h2><div class="conc-cif" data-grow style="--d:.2s"><i style="background:var(--fc)"></i><i style="background:var(--ap)"></i><i style="background:var(--fa)"></i><i style="background:var(--fp)"></i></div></div><nav class="trilha"></nav></header>
@@ -1062,65 +1152,13 @@
           <p class="cautela" data-step="5" data-anim="fade"><i class="ico" data-icon="lupa"></i>Estes achados descrevem três casos e não se estendem à população de pessoas com AVC.</p>
           <div class="final" data-step="5" data-anim="up" style="--d:.3s">
             <div><h3>Obrigado. <span>Perguntas?</span></h3><p>Luís Antonio Muniz do Amaral · orientação: Luciano Bernardes Junior</p></div>
-            <div class="final-btns"><button type="button" class="btn" id="ir-apoio">Slides de apoio</button><button type="button" class="btn" id="ir-refs">Ver referências</button></div>
+            <button type="button" class="btn" id="ir-refs">Ver referências</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- apoio · Apoio · Contexto clínico -->
-    <section class="slide appendix" data-title="Apoio · Contexto clínico" data-sec="" data-steps="0">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Apoio · caracterização</p><h2>O contexto clínico dos três</h2></div><nav class="trilha"></nav></header>
-        <div class="stage"><div id="contexto"></div></div>
-      </div>
-    </section>
-
-    <!-- apoio · Apoio · Funções do corpo -->
-    <section class="slide appendix" data-title="Apoio · Funções do corpo" data-sec="" data-steps="0">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Apoio · barreiras por componente</p><h2>Funções do corpo</h2></div><nav class="trilha"></nav></header>
-        <div class="stage st-cif">
-          <svg class="cif-svg" data-foco="fc" viewBox="0 0 940 640" role="img" aria-label="Funções do corpo na CIF"></svg>
-          <div class="cif-lado cif-foco-lado" data-comp="fc" style="--c:var(--fc)"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- apoio · Apoio · Atividades e participação -->
-    <section class="slide appendix" data-title="Apoio · Atividades e participação" data-sec="" data-steps="0">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Apoio · barreiras por componente</p><h2>Atividades e participação</h2></div><nav class="trilha"></nav></header>
-        <div class="stage st-cif">
-          <svg class="cif-svg" data-foco="ap" viewBox="0 0 940 640" role="img" aria-label="Atividades e participação na CIF"></svg>
-          <div class="cif-lado cif-foco-lado" data-comp="ap" style="--c:var(--ap)"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- apoio · Apoio · Fatores ambientais -->
-    <section class="slide appendix" data-title="Apoio · Fatores ambientais" data-sec="" data-steps="0">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Apoio · barreiras por componente</p><h2>Fatores ambientais</h2></div><nav class="trilha"></nav></header>
-        <div class="stage st-cif">
-          <svg class="cif-svg" data-foco="fa" viewBox="0 0 940 640" role="img" aria-label="Fatores ambientais na CIF"></svg>
-          <div class="cif-lado cif-foco-lado" data-comp="fa" style="--c:var(--fa)"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- apoio · Apoio · Fatores pessoais -->
-    <section class="slide appendix" data-title="Apoio · Fatores pessoais" data-sec="" data-steps="0">
-      <div class="pad">
-        <header class="head"><div><p class="kicker">Apoio · barreiras por componente</p><h2>Fatores pessoais</h2></div><nav class="trilha"></nav></header>
-        <div class="stage st-cif">
-          <svg class="cif-svg" data-foco="fp" viewBox="0 0 940 640" role="img" aria-label="Fatores pessoais na CIF"></svg>
-          <div class="cif-lado cif-foco-lado" data-comp="fp" style="--c:var(--fp)"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- apoio · Referências -->
+    <!-- referências -->
     <section class="slide appendix" data-title="Referências" data-sec="">
       <div class="pad">
         <header class="head"><div><h2>Referências</h2></div></header>
@@ -1172,7 +1210,6 @@
           <li><b>F</b>: tela cheia</li>
           <li><b>N</b>: notas do apresentador</li>
           <li><b>O</b>: visão geral dos slides</li>
-          <li><b>A</b>: slides de apoio (para perguntas)</li>
           <li><b>R</b>: referências</li>
         </ul>
         <button type="button" class="btn" id="fechar-ajuda">Fechar</button>
@@ -1282,38 +1319,39 @@ const DOMINIOS = [
 ];
 
 const REGUAS = [
-  { sig:'MEEM', nome:'cognição · rastreio', orig:'Ficha', min:0, max:30, corte:18, zona:'abaixo', nota:'<b>Corte 18</b> para incluir (Bertolucci et al., 1994)' },
-  { sig:'Fugl-Meyer', nome:'membro superior · subescala motora', orig:'Ficha', min:0, max:66, nota:'Máximo 66 · ficha de P01. <b>Não comparar</b>', aviso:true },
-  { sig:'Fugl-Meyer', nome:'membro superior · escala completa', orig:'Ficha', min:0, max:126, nota:'Máximo 126 · fichas de P02 e P03', aviso:true },
-  { sig:'MIF', nome:'independência nas atividades diárias', orig:'Ficha', min:18, max:126, nota:'18 itens, de 1 a 7. Maior = mais independente' },
-  { sig:'EQVE-AVE', nome:'qualidade de vida específica do AVC', orig:'Autor', min:49, max:245, nota:'12 domínios, de 1 a 5. Maior é melhor' },
-  { sig:'Barreiras', nome:'questionário · 34 itens, cada um de 0 a 4', orig:'Autor', min:0, max:4, corte:3, zona:'acima', nota:'Presente: <b>3 ou mais</b> (critério deste trabalho)' }
+  { sig:'MEEM', nome:'Mini Exame do Estado Mental', orig:'Ficha', min:0, max:30, corte:18, zona:'abaixo', vals:{ P01:28, P02:30, P03:27 }, nota:'<b>Corte 18</b> para incluir' },
+  { sig:'Fugl-Meyer', nome:'membro superior · subescala motora', orig:'Ficha', min:0, max:66, vals:{ P01:66 }, nota:'Máximo 66. <b>Não comparar</b> com a escala completa', aviso:true },
+  { sig:'Fugl-Meyer', nome:'membro superior · escala completa', orig:'Ficha', min:0, max:126, vals:{ P02:54, P03:68 }, nota:'Máximo 126. Soma motricidade, sensibilidade, amplitude e dor', aviso:true },
+  { sig:'MIF', nome:'Medida de Independência Funcional', orig:'Ficha', min:18, max:126, vals:{ P01:122, P02:90 }, nota:'P01: 122 e 126 (duas avaliações). P02: só o total. <b>P03: não obtida</b>' },
+  { sig:'EQVE-AVE', nome:'Qualidade de vida específica', orig:'Autor', min:49, max:245, vals:{ P01:179, P02:214, P03:200 }, nota:'12 domínios. Maior é melhor' },
+  { sig:'Barreiras', nome:'marcações com escore 3 ou mais', orig:'Autor', min:0, max:10, vals:{ P01:7, P02:1, P03:4 }, nota:'Cada item vai de 0 a 4. <b>Presente: 3 ou mais</b>. Aqui é a contagem, não um total único' }
 ];
 
 const ROTEIRO = [
-  { t:30, passos:['Bom dia. Sou o Luís; o orientador é o professor Luciano Bernardes Junior. O trabalho descreve as barreiras que pessoas pós-AVC percebem ao fazer exercício em casa, sozinhas. À direita está o roteiro: introdução, objetivo, método, resultados, discussão e conclusão. PONTE: começo pelo contexto.'] },
-  { t:45, passos:['O AVC está entre as principais causas de morte e de incapacidade (Winstein, 2016). As limitações motoras, sensitivas, cognitivas e de linguagem continuam depois do evento. A partir de seis meses é a fase crônica (Bernhardt, 2017), e a reabilitação continua com prática repetida.', 'Clique: a ideia-chave. Na fase crônica, boa parte da prática passa a acontecer em casa. PONTE: e é justamente aí que aparece o problema.'] },
-  { t:60, passos:['Na clínica, a prática é supervisionada. O treino orientado à tarefa tem benefício com evidência baixa a moderada, e a dose ainda é incerta (French, 2016). A cartilha leva essa prática para casa, onde a pessoa fica sozinha.', 'Clique: em casa, a literatura descreve barreiras de motivação, ambiente, preocupações de saúde e dos próprios déficits; o apoio social facilita (Nicholson, 2013). E a prática pede ser personalizada (Vadas, 2022).', 'Clique: a lacuna. Já existe um questionário específico, de 34 itens, de 0 a 4 (Nascimento, 2019 e 2024), mas não encontramos descrição item a item dessas barreiras depois de uma cartilha de clínica-escola. PONTE: para organizar essas barreiras, usei a CIF.'] },
-  { t:40, passos:['A CIF vê a funcionalidade como interação: condição de saúde, funções do corpo, atividades e participação, e o contexto, que são os fatores ambientais e pessoais (OMS, 2003).', 'Clique: por que a CIF aqui. Para ler a dificuldade de fazer o exercício em casa como resultado dessa interação, e não como falta de colaboração do paciente. PONTE: com isso, chego ao objetivo.'] },
-  { t:40, passos:['A pergunta foi: quando a pessoa leva a cartilha para casa, o que ela percebe como barreira, e em que parte da CIF isso aparece? Leia o objetivo em voz alta. À direita, o caminho: cartilha, questionário, corte em 3, componente da CIF e leitura caso a caso.', 'Clique: a qualidade de vida entra como contexto, não como segundo objetivo. Não há correlação nem valor de p. PONTE: agora, como o estudo foi feito.'] },
-  { t:50, passos:['Delineamento: série de casos descritiva, transversal e retrospectiva, sem valor de p. O CEP aprovou antes da coleta (confira o número do parecer).', 'Clique: quatro pessoas foram triadas; uma foi excluída porque o laudo era de meningite, não de AVC. Três completaram os dois encontros.', 'Clique: critérios de inclusão e origem dos dados. MEEM, MIF e Fugl-Meyer vieram das fichas da clínica; a EQVE-AVE e o questionário de barreiras fui eu que apliquei. PONTE: o que aconteceu entre os dois encontros.'] },
-  { t:55, passos:['Encontro 1: EQVE-AVE, entrega e demonstração da cartilha. Depois, 14 dias em casa: três séries de 20, uma vez ao dia, marcando na tabela, com a fisioterapia semanal mantida. Encontro 2: o questionário de barreiras, lido em voz alta. Embaixo, os oito exercícios: quatro de mobilidade e quatro de membro superior.', 'Clique: quem recebeu o quê. P01 recebeu os oito, porque estava em 66/66 na subescala motora. P02 e P03 receberam os quatro de mobilidade, porque usavam a mão só para o básico. Isso dá 480 e 240 repetições por dia. PONTE: os instrumentos usados.'] },
-  { t:40, passos:['Cinco instrumentos. Das fichas: MEEM, com corte 18 para inclusão; Fugl-Meyer em duas versões, de 66 e de 126; MIF, de 18 a 126. Aplicados por mim: EQVE-AVE, de 49 a 245, e o questionário de barreiras, cada item de 0 a 4.', 'Clique: a leitura. Barreira presente é item com 3 ou mais, critério deste trabalho. As duas Fugl-Meyer não se comparam. PONTE: e como essas barreiras foram organizadas na CIF.'] },
-  { t:50, passos:['Cada um dos 34 itens foi colocado em um componente, pelo conteúdo principal da frase.', 'Clique: ficou assim: funções do corpo 9 itens, atividades e participação 8, fatores ambientais 9, fatores pessoais 8.', 'Clique: os casos de fronteira. Fácil demais e repetições excessivas julgam a prescrição, e foram para ambientais. Difícil demais julga a execução, e foi para atividades. É proposta deste trabalho, não codificação oficial. PONTE: agora os resultados, começando pelos três casos.'] },
-  { t:70, passos:['Três colunas, uma por clique. Embaixo, o que eles têm em comum: fase crônica, andavam na comunidade, fisioterapia semanal, MEEM de 27 a 30 e 14 dias entre os encontros.', 'P01: homem, 49 anos, 12 meses de lesão, lado dominante afetado, no teto da subescala motora e MIF 122 e 126. Sete barreiras. Não devolveu a tabela.', 'P02: mulher, 40 anos, 87 meses, dominante preservado, MIF 90. Uma barreira. Adesão de 100% na tabela.', 'P03: mulher, 59 anos, 108 meses, de bengala, MIF não obtida. Quatro barreiras. Disse que fez os exercícios, menos no dia da fisioterapia, e não devolveu a tabela. PONTE: vamos ver quais foram essas barreiras.'] },
-  { t:55, passos:['A tabela mostra as dez barreiras que chegaram a 3 ou mais em algum caso, na cor do componente da CIF.', 'Clique: P01 acende sete.', 'Clique: P02 acende uma, a desmotivação, com escore 4.', 'Clique: P03 acende quatro, uma em cada componente.', 'Clique: só duas se repetiram: a desmotivação e a crença de que com o fisioterapeuta teria mais efeito. PONTE: onde essas doze marcações caem na CIF.'] },
-  { t:40, passos:['Cada bloco é uma marcação de 3 ou mais. Funções do corpo 5, fatores pessoais 4, fatores ambientais 2, atividades e participação 1.', 'Clique: nenhum componente concentrou tudo. As duas ambientais são as de carga da tarefa. PONTE: e a carga merece um olhar à parte.'] },
-  { t:50, passos:['A lógica foi a mesma para os três: três séries de 20, uma vez ao dia. Cada bloco são 20 repetições: P01 com 480 por dia, os outros com 240. À direita, os itens de carga de 0 a 4; a faixa coral é a barreira.', 'Clique: a mesma receita foi percebida de formas opostas. P01 achou repetições demais; P03, com a mesma dose de P02, achou fácil demais. Cuidado: não diga que P01 e P03 tiveram adesão zero; a tabela só não voltou. PONTE: por fim, a qualidade de vida como contexto.'] },
-  { t:50, passos:['O radar da EQVE-AVE: cada eixo é um domínio, de 1 a 5. Mais longe do centro é melhor. É contexto, não desfecho.', 'Clique: os três casos juntos.', 'Clique: papéis sociais foi o único domínio em 2 ou menos nos três, até em P02, que teve o maior total, 214.', 'Clique: o cuidado. Não é a mesma medida da barreira de participação. Em P01, linguagem deu 1,0, mas a fala e a escuta estavam normais na coleta. PONTE: o que esses resultados permitem dizer.'] },
-  { t:70, passos:['Três achados, um por clique.', 'Achado 1: a barreira não acompanhou a independência. P01, com MIF 122 e 126 e teto motor, marcou sete; P02, com MIF 90, marcou uma. P03 fica de fora por não ter MIF.', 'Achado 2: o que se repetiu não estava na execução da tarefa. Desmotivação e crença no fisioterapeuta apareceram mesmo com o suporte avaliado como excelente (Nicholson, 2013; Lavis, 2023; Mahmood, 2022).', 'Achado 3: papéis sociais ficou baixo nos três, mas atividades e participação quase não apareceu no questionário. São construtos vizinhos, não o mesmo número.', 'Clique: são três casos; o achado gera hipótese, não descreve a população. PONTE: e é por isso que preciso mostrar os limites.'] },
-  { t:50, passos:['Estavam previstas cerca de 15 pessoas e uma correlação; três completaram, e o estudo foi conduzido como série de casos. Leia os seis limites de forma direta, sem pedir desculpas.', 'Clique: cada barreira observada vira uma hipótese para outro estudo, não uma recomendação clínica. PONTE: para fechar, a conclusão.'] },
-  { t:40, passos:['O título já é a resposta ao objetivo: as barreiras não ficaram num componente só da CIF.', 'Duas barreiras se repetiram: desmotivação e a crença de que o exercício com o fisioterapeuta tem mais efeito.', 'P01, com o teto motor e MIF 122 e 126, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio de qualidade de vida mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos e não se estendem à população. Agradeça e abra para perguntas. Tecla A: slides de apoio; tecla R: referências.'] },
-  { t:0, passos:['Apoio: medicação, cuidador, orientação anterior e o que aconteceu com a tabela em cada caso. Use se a banca perguntar sobre o perfil clínico.'] },
-  { t:0, passos:['Apoio: funções do corpo, 9 itens, 5 marcações. Esquecimento em P03, desmotivação em P01 e P02, limitação física e dificuldade cognitiva em P01.'] },
-  { t:0, passos:['Apoio: atividades e participação, 8 itens, 1 marcação: P03 prefere o braço não afetado. O item 23, tarefa difícil demais, ficou abaixo do corte.'] },
-  { t:0, passos:['Apoio: fatores ambientais, 9 itens, 2 marcações, as duas de carga: P03 achou fácil demais e P01 achou repetições excessivas.'] },
-  { t:0, passos:['Apoio: fatores pessoais, 8 itens, 4 marcações. Estão no modelo, mas a CIF não os classifica. P01 não sabia da importância e não gostou das tarefas; P01 e P03 acharam que com o fisioterapeuta teria mais efeito.'] },
-  { t:0, passos:['Referências. A tecla Home volta para a capa; a seta para a esquerda volta ao slide anterior.'] }
+  { t:30, passos:['Bom dia. Sou o Luís; o orientador é o professor Luciano Bernardes Junior. O trabalho descreve as barreiras que pessoas pós-AVC percebem ao fazer exercício em casa, sozinhas. É uma série de três casos, com 12, 87 e 108 meses de lesão: serve para descrever estas três pessoas, não para generalizar. PONTE: começo pelo contexto.'] },
+  { t:50, passos:['O AVC está entre as principais causas de morte e de incapacidade (Winstein, 2016). A linha mostra o evento, os primeiros seis meses e, depois, a fase crônica (Bernhardt, 2017). Nessa fase a reabilitação continua, com prática repetida.', 'Clique: os três casos caem na linha, em 12, 87 e 108 meses.', 'Clique: todos estavam muito além dos seis meses, fora do período de maior recuperação espontânea. PONTE: e nessa fase boa parte da prática vai para casa, que é onde está o problema.'] },
+  { t:60, passos:['Na clínica, a prática é supervisionada. O treino orientado à tarefa tem benefício com evidência baixa a moderada, e a dose ainda é incerta (French, 2016). A cartilha leva essa prática para casa, onde a pessoa fica sozinha.', 'Clique: em casa, a literatura descreve barreiras de motivação, ambiente, preocupações de saúde e dos próprios déficits; o apoio social facilita (Nicholson, 2013). E a prática pede ser personalizada, não padronizada (Vadas, 2022).', 'Clique: a lacuna. Já existe um questionário específico, de 34 itens, de 0 a 4 (Nascimento, 2019 e 2024), mas não encontramos descrição item a item dessas barreiras depois de uma cartilha de clínica-escola. PONTE: para organizar essas barreiras, usei a CIF.'] },
+  { t:40, passos:['A CIF vê a funcionalidade como interação: condição de saúde, funções do corpo, atividades e participação, e o contexto, que são os fatores ambientais e pessoais (OMS, 2003). Ela organiza a barreira sem tratá-la como falta de colaboração do paciente.', 'Clique: os 34 itens do questionário foram distribuídos nos componentes: 9, 8, 9 e 8.', 'Clique: a regra foi o conteúdo principal da frase. Fácil demais e repetições excessivas julgam a prescrição, e foram para ambientais. Difícil demais julga a execução, e foi para atividades. Não é código oficial. PONTE: agora passo rapidamente por cada componente.'] },
+  { t:15, passos:['Funções do corpo: nove itens, o que a pessoa percebe no próprio corpo. Já adianto o que apareceu na série: cinco marcações. Esquecimento em P03, desmotivação em P01 e P02, limitação física e dificuldade cognitiva em P01. PONTE: o segundo componente.'] },
+  { t:15, passos:['Atividades e participação: oito itens, o que a pessoa percebe ao executar a tarefa. Só uma marcação chegou a 3: P03 prefere o braço não afetado. O item 23, tarefa difícil demais, ficou abaixo do corte. PONTE: o terceiro componente.'] },
+  { t:15, passos:['Fatores ambientais: nove itens, o que a pessoa atribui à prescrição e ao ambiente. As duas marcações são de carga: P03 achou a tarefa fácil demais e P01 achou as repetições excessivas. PONTE: o último componente.'] },
+  { t:15, passos:['Fatores pessoais: oito itens, crenças e hábitos. Estão no modelo, mas a CIF não os classifica. P01 não sabia da importância e não gostou das tarefas; P01 e P03 acharam que com o fisioterapeuta teria mais efeito. PONTE: com essa lente definida, chego ao objetivo.'] },
+  { t:40, passos:['O objetivo foi descrever as barreiras percebidas ao exercício domiciliar autoadministrado, orientado à tarefa, em adultos na fase crônica pós-AVC, e organizá-las pela CIF. À direita, o caminho: a cartilha e 14 dias em casa, o questionário, o corte em 3, o componente da CIF e a leitura caso a caso.', 'Clique: a qualidade de vida entra como contexto, não como segundo objetivo. Não há correlação nem valor de p. PONTE: agora, como o estudo foi feito.'] },
+  { t:55, passos:['Delineamento: série de casos descritiva, sem valor de p. MEEM, MIF e Fugl-Meyer foram retomados das fichas; a EQVE-AVE e o questionário de barreiras foram coletados por mim, em dois encontros com 14 dias de intervalo. Se a banca perguntar por que o texto entregue diz "transversal e retrospectiva": está corrigido na errata; só os escores funcionais vieram de avaliações anteriores. O CEP aprovou antes da coleta. Se perguntarem sobre respostas que parecem incoerentes: foram registradas como o participante deu, sem correção, para evitar viés do avaliador.', 'Clique: quatro pessoas foram triadas; uma foi excluída porque o laudo era de meningite, não de AVC. Três completaram os dois encontros.', 'Clique: critérios de inclusão e origem dos dados. MEEM, MIF e Fugl-Meyer vieram das fichas da clínica; a EQVE-AVE e o questionário de barreiras fui eu que apliquei. PONTE: o que aconteceu entre os dois encontros.'] },
+  { t:60, passos:['Encontro 1: EQVE-AVE, entrega e demonstração da cartilha. Depois, 14 dias em casa: três séries de 20, uma vez ao dia, marcando na tabela, com a fisioterapia semanal mantida. Encontro 2: o questionário de barreiras, lido em voz alta. Embaixo, os oito exercícios: quatro de mobilidade e quatro de membro superior.', 'Clique: quem recebeu o quê. P01 recebeu os oito, porque estava em 66/66 na subescala motora. P02 e P03 receberam os quatro de mobilidade, porque usavam a mão só para o básico. Isso dá 480 e 240 repetições por dia. PONTE: os instrumentos, e onde cada caso ficou em cada um.'] },
+  { t:50, passos:['Cada régua mostra a escala inteira e onde cada caso caiu. MEEM bem acima do corte de 18. Fugl-Meyer em duas réguas, de 66 e de 126, que não se comparam. MIF só para P01 e P02. EQVE-AVE de 49 a 245. Na última, quantas barreiras cada um marcou.', 'Clique: a leitura. Os três ficaram bem acima do corte do MEEM, as duas Fugl-Meyer não se comparam, e o corte de 3 no questionário é critério deste trabalho, porque o instrumento só tem validade de conteúdo. PONTE: agora os resultados, caso a caso.'] },
+  { t:70, passos:['Três colunas, uma por clique. Embaixo, o que eles têm em comum: fase crônica, andavam na comunidade, fisioterapia semanal, MEEM de 27 a 30 e 14 dias entre os encontros.', 'P01: homem, 49 anos, 12 meses de lesão, lado dominante afetado, no teto da subescala motora e MIF 122 e 126. Sete barreiras. Não devolveu a tabela.', 'P02: mulher, 40 anos, 87 meses, dominante preservado, MIF 90. Uma barreira. Adesão de 100% na tabela.', 'P03: mulher, 59 anos, 108 meses, de bengala, MIF não obtida. Quatro barreiras. Disse que fez os exercícios, menos no dia da fisioterapia, e não devolveu a tabela. PONTE: (se a banca não pedir o contexto clínico, pule o próximo slide) vamos ver quais foram as barreiras.'] },
+  { t:12, passos:['O contexto clínico dos três: medicação, cuidador, orientação anterior e o que aconteceu com a tabela. Se a banca não pedir, passe direto. PONTE: as barreiras, item por item.'] },
+  { t:60, passos:['A tabela mostra as dez barreiras que chegaram a 3 ou mais em algum caso, na cor do componente da CIF.', 'Clique: P01 acende sete.', 'Clique: P02 acende uma, a desmotivação, com escore 4.', 'Clique: P03 acende quatro, uma em cada componente.', 'Clique: só duas se repetiram: a desmotivação e a crença de que com o fisioterapeuta teria mais efeito. PONTE: onde essas doze marcações caem na CIF.'] },
+  { t:40, passos:['Cada bloco é uma marcação de 3 ou mais, não a soma dos escores. Funções do corpo 5, fatores pessoais 4, fatores ambientais 2, atividades e participação 1.', 'Clique: nenhum componente concentrou tudo. As duas ambientais são as de carga da tarefa. PONTE: e a carga merece um olhar à parte.'] },
+  { t:55, passos:['A lógica foi a mesma para os três: três séries de 20, uma vez ao dia. Cada bloco são 20 repetições: P01 com 480 por dia, os outros com 240. À direita, os itens de carga de 0 a 4; a faixa coral é a barreira.', 'Clique: a mesma receita foi percebida de formas opostas. P01 achou repetições demais; P03, com a mesma dose de P02, achou fácil demais. Cuidado: não diga que P01 e P03 tiveram adesão zero; a tabela só não voltou. PONTE: por fim, a qualidade de vida como contexto.'] },
+  { t:55, passos:['O radar da EQVE-AVE: cada eixo é um domínio, de 1 a 5. Mais longe do centro é melhor. É contexto, não desfecho.', 'Clique: os três casos juntos.', 'Clique: papéis sociais foi o único domínio em 2 ou menos nos três, até em P02, que teve o maior total, 214.', 'Clique: o cuidado. Não é a mesma medida da barreira de participação. As respostas foram registradas como cada um deu, sem correção. Em P01, linguagem deu 1,0, mas a fala e a escuta estavam normais na coleta. P02 e P03 tiveram mais dificuldade com perguntas de formulação negativa, como as de papéis sociais; por isso leio esse domínio com cautela. PONTE: o que esses resultados permitem dizer.'] },
+  { t:65, passos:['Três achados, um por clique.', 'Achado 1: a barreira não acompanhou a independência. P01, com MIF 122 e 126 e teto motor, marcou sete; P02, com MIF 90, marcou uma. São só dois pontos: é uma observação, não uma tendência. P03 fica de fora por não ter MIF.', 'Achado 2: o que se repetiu não estava na execução da tarefa. Desmotivação e crença no fisioterapeuta apareceram mesmo com o suporte avaliado como excelente (Nicholson, 2013; Lavis, 2023; Mahmood, 2022).', 'Achado 3: papéis sociais ficou baixo nos três, mas atividades e participação quase não apareceu no questionário. São construtos vizinhos, não o mesmo número, e papéis sociais pede a cautela que comentei.', 'Clique: são três casos; o achado gera hipótese, não descreve a população. PONTE: e é por isso que preciso mostrar os limites.'] },
+  { t:60, passos:['Estavam previstas cerca de 15 pessoas e uma correlação; três completaram, e o estudo foi conduzido como série de casos. Leia os seis limites de forma direta, sem pedir desculpas. Acrescente o que está na errata: as respostas foram registradas exatamente como os participantes deram, sem correção, para evitar viés; por isso ficaram a linguagem 1,0 de P01 e, em P02, a desmotivação 4 ao lado de adesão de 100%.', 'Clique: cada barreira observada vira uma hipótese para outro estudo, não uma recomendação clínica; isso eu detalho daqui a pouco. PONTE: mesmo assim, a série já aponta o que observar numa cartilha.'] },
+  { t:60, passos:['Este slide responde ao "e daí?". Cada cartão junta um problema que apareceu nos casos com o que a literatura já sustenta. Ainda não foi testado aqui.', 'Clique: primeira linha. Dose ajustada ao caso: 480 repetições foram demais para P01 e 240 foram fáceis para P03 (Vadas, 2022). Versão fácil e difícil de cada exercício (Odetunde, 2024). Explicar na entrega que o exercício em casa continua a sessão, porque dois acharam que só com o fisioterapeuta teria efeito (Mahmood, 2022).', 'Clique: segunda linha. Metas curtas e um contato no meio dos 14 dias, por causa da desmotivação (Mahmood, 2022). Escolher as tarefas com a pessoa, porque P01 não gostou delas. Registro simples, com lembrete e devolução combinada, porque só uma tabela voltou (Bollen, 2014).', 'Clique: a série mostra o problema, a literatura sustenta o ajuste. É isso que eu queria deixar para os colegas que montam cartilhas na clínica-escola. PONTE: e é aqui que eu quero continuar.'] },
+  { t:45, passos:['Leia a frase: que a cartilha deixe de ser um papel padrão e passe a ser uma prescrição pensada para a pessoa.', 'Clique: agora, na clínica-escola, levar esses seis pontos para quem elabora cartilhas e usar o questionário de barreiras como conversa na entrega e no retorno.', 'Clique: um próximo estudo com os cerca de 15 participantes previstos, com adesão registrada de forma mais confiável, para aí sim testar relações.', 'Clique: no mestrado, a ideia é construir uma cartilha individualizada a partir das barreiras de cada pessoa, comparar dose fixa e dose ajustada e medir adesão e barreiras antes e depois. PONTE: para fechar, a conclusão.'] },
+  { t:35, passos:['O título já é a resposta ao objetivo: as barreiras não ficaram num componente só da CIF.', 'Duas barreiras se repetiram: desmotivação e a crença de que o exercício com o fisioterapeuta tem mais efeito.', 'P01, com o teto motor e MIF 122 e 126, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio de qualidade de vida mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos e não se estendem à população. Agradeça e abra para perguntas. A tecla R abre as referências.'] },
+  { t:0, passos:['Referências. A seta para a esquerda volta para as perguntas.'] }
 ];
 
 function esc(s) {
@@ -1348,6 +1386,17 @@ function montarLinhaTempo() {
   g += '<text x="' + X(48) + '" y="' + (Y - 30) + '" text-anchor="middle" font-size="26" font-weight="800" fill="' + petrol + '" font-family="Segoe UI" data-anim="up" style="--d:1s">Fase crônica: a partir de 6 meses</text>';
   g += '<g data-anim="pop" style="--d:.1s"><circle cx="' + X(0) + '" cy="' + Y + '" r="30" fill="' + corHex('coral') + '"/><g transform="translate(' + (X(0) - 15) + ' ' + (Y - 15) + ') scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round">' + ICONES.raio + '</g></g>';
   g += '<text x="' + X(0) + '" y="' + (Y - 46) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + corHex('coral-deep') + '" font-family="Segoe UI" data-anim="fade" style="--d:.2s">AVC</text>';
+  CASOS.forEach((c, k) => {
+    const x = X(c.meses);
+    const hex = corHex(c.id.toLowerCase());
+    g += '<g data-step="1"><g data-anim="drop" style="--d:' + (k * 0.22).toFixed(2) + 's">' +
+      '<line x1="' + x + '" x2="' + x + '" y1="' + (Y - 14) + '" y2="' + (Y - 92) + '" stroke="' + hex + '" stroke-width="4"/>' +
+      '<circle cx="' + x + '" cy="' + Y + '" r="10" fill="#fff" stroke="' + hex + '" stroke-width="5"/>' +
+      '<circle cx="' + x + '" cy="' + (Y - 118) + '" r="30" fill="' + hex + '"/>' +
+      '<text x="' + x + '" y="' + (Y - 111) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Segoe UI">' + c.id + '</text>' +
+      '<text x="' + (x + 40) + '" y="' + (Y - 111) + '" font-size="24" font-weight="800" fill="' + hex + '" font-family="Segoe UI">' + c.meses + ' meses</text>' +
+      '</g></g>';
+  });
   document.getElementById('linha-tempo').innerHTML = g;
 }
 
@@ -1355,7 +1404,7 @@ function montarPontos34() {
   document.getElementById('pontos34').innerHTML = Array.from({ length: 34 }, (_, k) => '<i data-anim="pop" style="--d:' + (0.2 + k * 0.025).toFixed(3) + 's"></i>').join('');
 }
 
-function desenharCif(svg, foco, soModelo) {
+function desenharCif(svg, foco) {
   const caixa = { fc:{ x:20, y:240 }, ap:{ x:520, y:240 }, fa:{ x:20, y:480 }, fp:{ x:520, y:480 } };
   const w = 400, h = 130;
   const vivo = !foco;
@@ -1380,9 +1429,7 @@ function desenharCif(svg, foco, soModelo) {
     g += '<g class="cif-box' + estado + '">' +
       '<g' + (vivo ? ' data-anim="up" style="--d:' + (0.8 + k * 0.12).toFixed(2) + 's"' : '') + '><rect x="' + p.x + '" y="' + p.y + '" width="' + w + '" height="' + h + '" rx="22" fill="#fff" stroke="' + hex + '" stroke-width="3"/>' +
       '<text x="' + (p.x + 26) + '" y="' + (p.y + 50) + '" font-size="26" font-weight="800" fill="' + hex + '" font-family="Segoe UI">' + esc(c.nome) + '</text></g>' +
-      (soModelo
-        ? '<text x="' + (p.x + 26) + '" y="' + (p.y + 96) + '" font-size="19" fill="#4e656e" font-family="Segoe UI"' + (vivo ? ' data-anim="fade" style="--d:' + (1 + k * 0.12).toFixed(2) + 's"' : '') + '>' + esc(MODELO_DESC[c.id]) + '</text></g>'
-        : '<g' + (vivo ? ' data-step="1"' : '') + '><text x="' + (p.x + w - 24) + '" y="' + (p.y + 102) + '" text-anchor="end" font-size="23" font-weight="800" fill="#16323c" font-family="Segoe UI">' + c.itens + ' itens</text>' + dots + '</g></g>');
+      '<g' + (vivo ? ' data-step="1"' : '') + '><text x="' + (p.x + w - 24) + '" y="' + (p.y + 102) + '" text-anchor="end" font-size="23" font-weight="800" fill="#16323c" font-family="Segoe UI">' + c.itens + ' itens</text>' + dots + '</g></g>';
   });
   svg.innerHTML = g;
 }
@@ -1395,11 +1442,10 @@ function painelComp(id) {
     '<p class="pergunta">' + esc(c.pergunta) + '</p><p class="itens">' + c.itens + ' itens no questionário: ' + esc(c.lista) + '</p>' +
     '<div class="comp-lista">' + marcas.map((m, i) => '<div class="comp-item" data-anim="left" style="--c:var(--' + id + ');--d:' + (0.2 + i * 0.08).toFixed(2) + 's"><b>' + m.b.n + '</b><span>' + esc(m.b.txt) + '</span><i class="chip-caso" style="--c:' + cor(m.caso) + '">' + m.caso + '</i></div>').join('') + '</div>' + nota + '</div>';
 }
-const MODELO_DESC = { fc:'o que a pessoa percebe no próprio corpo', ap:'o que percebe ao executar a tarefa', fa:'a prescrição e o ambiente', fp:'crenças e hábitos' };
 function montarCif() {
-  document.querySelectorAll('.cif-svg').forEach(svg => desenharCif(svg, svg.dataset.foco || '', svg.dataset.modo === 'modelo'));
+  document.querySelectorAll('.cif-svg').forEach(svg => desenharCif(svg, svg.dataset.foco || ''));
   document.querySelectorAll('[data-comp]').forEach(el => { el.innerHTML = painelComp(el.dataset.comp); });
-  document.getElementById('cif-resumo').innerHTML = COMP.map(c => '<div class="cif-linha" style="--c:' + cor(c.id) + '"><b>' + esc(c.nome) + '<small>itens ' + esc(c.lista) + '</small></b><span>' + c.itens + ' itens</span></div>').join('');
+  document.getElementById('cif-resumo').innerHTML = COMP.map(c => '<div class="cif-linha" style="--c:' + cor(c.id) + '"><b>' + esc(c.nome) + '</b><span>' + c.itens + ' itens</span></div>').join('');
 }
 
 function montarPipe() {
@@ -1422,7 +1468,7 @@ function montarReguas() {
   const ordem = ['P01', 'P02', 'P03'];
   document.getElementById('reguas').innerHTML = REGUAS.map((r, ri) => {
     const pos = v => (v - r.min) / (r.max - r.min) * 100;
-    const ents = Object.entries(r.vals || {}).sort((a, b) => a[1] - b[1]);
+    const ents = Object.entries(r.vals).sort((a, b) => a[1] - b[1]);
     const niveis = [];
     let prev = null;
     ents.forEach(([id, v]) => {
@@ -1642,7 +1688,7 @@ function estadoFinal() {
 }
 
 function trilhas() {
-  const secs = ['Introdução', 'Método', 'Resultados', 'Discussão'];
+  const secs = ['Contexto', 'Método', 'Resultados', 'Discussão'];
   slides.forEach(s => {
     const nav = s.querySelector('.trilha');
     if (!nav) return;
@@ -1664,7 +1710,7 @@ function pintar(entrou) {
     sync(s, f);
   }
   const ap = s.classList.contains('appendix');
-  document.getElementById('hud').textContent = ap ? (s.dataset.title.startsWith('Apoio') ? 'Apoio' : 'Referências') : (i + 1) + ' / ' + principais;
+  document.getElementById('hud').textContent = ap ? 'Referências' : (i + 1) + ' / ' + principais;
   document.getElementById('progress').firstElementChild.style.width = (ap ? 100 : (i + (max ? f / max : 1)) / principais * 100) + '%';
   document.getElementById('frag-hint').hidden = f >= max;
   try { sessionStorage.setItem('tcc-slide', String(i)); } catch (e) {}
@@ -1807,7 +1853,6 @@ function iniciarDeck() {
   document.getElementById('toque-depois').addEventListener('click', e => { e.stopPropagation(); proximo(); });
   document.getElementById('depois').addEventListener('click', e => { e.stopPropagation(); proximo(); });
   document.getElementById('ir-refs').addEventListener('click', e => { e.stopPropagation(); ir(slides.length - 1, 0); });
-  document.getElementById('ir-apoio').addEventListener('click', e => { e.stopPropagation(); ir(principais, 0); });
   document.getElementById('fechar-ajuda').addEventListener('click', () => { document.getElementById('ajuda').hidden = true; });
   document.getElementById('ajuda').addEventListener('click', e => { if (e.target.id === 'ajuda') document.getElementById('ajuda').hidden = true; });
   slides.forEach(slide => slide.addEventListener('click', e => {
@@ -1846,7 +1891,6 @@ function iniciarDeck() {
     else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
     else if (k === 'n' || k === 'N') abrirNotas();
     else if (k === 'r' || k === 'R') ir(slides.length - 1, 0);
-    else if (k === 'a' || k === 'A') ir(principais, 0);
   });
   window.addEventListener('message', e => {
     if (!notesWin || e.source !== notesWin || !e.data) return;
