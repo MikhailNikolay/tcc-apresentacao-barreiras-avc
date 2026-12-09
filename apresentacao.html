@@ -613,19 +613,42 @@
   body.modo-notas { background: #0c2c34; color: #f4f0e8; overflow: auto; }
   body.modo-notas #viewport { display: none; }
   #app-notas { display: none; }
-  body.modo-notas #app-notas { display: flex; flex-direction: column; min-height: 100vh; padding: 22px; gap: 12px; }
+  body.modo-notas #app-notas { display: flex; flex-direction: column; min-height: 100vh; padding: 22px 30px; gap: 16px; --tp: 30px; }
+  #nt-dir { text-align: right; }
+  #nt-pontos { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
+  #nt-pontos i { width: 12px; height: 12px; border-radius: 99px; background: rgba(255,255,255,.18); transition: width .2s; }
+  #nt-pontos i.feito { background: #7fb3bd; }
+  #nt-pontos i.agora { background: #ffd08a; width: 30px; }
+  #nt-fala { font-size: var(--tp); line-height: 1.5; font-weight: 500; color: #f4f0e8; border-left: 6px solid #ffd08a; padding: 4px 0 4px 20px; }
+  #nt-fala p { margin: 0 0 .3em; }
+  #nt-fala b { color: #ffd08a; font-weight: 800; }
+  #nt-fala .tp-p, #nt-fala .tp-pp { font-style: normal; font-weight: 800; color: #6fa9b4; margin: 0 .12em; }
+  #nt-fala .tp-pp { color: #9fd3dc; }
+  #nt-fala .tp-o { font-style: normal; color: #7ee2a8; font-size: .8em; margin-right: .2em; }
+  #nt-fala .tp-nota { font-size: .62em; color: #ffb4a2; font-style: italic; margin-top: .4em; }
+  #nt-clique { display: flex; align-items: center; gap: 16px; background: #e06a4f; color: #fff; border-radius: 16px; padding: 14px 20px; font-size: calc(var(--tp) * .72); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #nt-clique b { font-size: 1.15em; letter-spacing: .06em; white-space: nowrap; }
+  #nt-clique.tp-slide { background: #c4513a; }
+  #nt-clique.tp-fim { background: #2d7a4f; }
+  #nt-depois { opacity: .5; font-size: calc(var(--tp) * .58); line-height: 1.4; }
+  #nt-depois small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: #9fd3dc; margin-bottom: 2px; }
+  #nt-depois p { margin: 0; }
+  #nt-lembrete { font-size: 15px; color: #a9c1c6; }
+  #nt-lembrete summary { cursor: pointer; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  #nt-lembrete #nt-passos { margin-top: 10px; }
   #nt-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
   #nt-kicker { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #f5b7a8; font-weight: 700; }
   #nt-titulo { font-size: 26px; line-height: 1.15; margin-top: 4px; }
   #nt-tempo { font-size: 46px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1; }
   #nt-tempo.estourou { color: #ffb4a2; }
   #nt-meta { color: #d5e3e6; font-size: 15px; }
-  #nt-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  #nt-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   #nt-passos li { font-size: 17px; line-height: 1.45; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.04); color: #a9c1c6; }
   #nt-passos li small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; margin-bottom: 2px; }
   #nt-passos li.agora { background: #f4f0e8; color: #0c2c34; font-size: 19px; }
   #nt-passos li.feito { opacity: .55; }
-  #nt-acoes { display: flex; gap: 10px; }
+  #nt-acoes { display: flex; gap: 10px; margin-top: auto; }
+  #nt-acoes #nt-menor, #nt-acoes #nt-maior { flex: 0 0 72px; }
   #nt-acoes button { flex: 1; background: #f4f0e8; color: #0c2c34; border-radius: 12px; padding: 14px; font-weight: 750; font-size: 18px; }
   #nt-zerar { color: #d5e3e6; font-size: 13px; text-decoration: underline; align-self: center; }
 
@@ -713,7 +736,7 @@
         <div class="stage st-contexto">
           <svg id="linha-tempo" viewBox="0 0 1480 300" role="img" aria-label="Linha do tempo em meses, com os três casos"></svg>
           <div class="trio">
-            <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Incapacidade adquirida</b><p>O AVC está entre as principais causas de morte e de incapacidade.</p><span class="cita">Winstein et al., 2016</span></div></article>
+            <article class="card icard" data-anim="up" style="--d:1.2s"><i class="ico" data-icon="raio"></i><div><b>Impacto no mundo</b><p>O AVC é a 2ª causa de morte e a 3ª de morte e incapacidade somadas.</p><span class="cita">GBD 2019 Stroke Collaborators, 2021</span></div></article>
             <article class="card icard" data-anim="up" style="--d:1.35s"><i class="ico" data-icon="casa"></i><div><b>A vida diária muda</b><p>Limitações motoras, sensitivas, cognitivas e de linguagem repercutem na participação.</p><span class="cita">Winstein et al., 2016</span></div></article>
             <article class="card icard" data-anim="up" style="--d:1.5s"><i class="ico" data-icon="ciclo"></i><div><b>A reabilitação continua</b><p>Depois de 6 meses, segue a prática repetida e contextualizada.</p><span class="cita">Bernhardt et al., 2017</span></div></article>
           </div>
@@ -1167,6 +1190,7 @@
         <div class="stage refs">
           <p><b>Bernhardt et al., 2017</b>Fase crônica a partir de seis meses.</p>
           <p><b>Winstein et al., 2016</b>Diretriz de reabilitação do AVC.</p>
+          <p><b>GBD 2019 Stroke Collaborators, 2021</b>Carga global do AVC, 1990–2019. Lancet Neurol.</p>
           <p><b>French et al., 2016</b>Treino repetitivo de tarefas. Cochrane.</p>
           <p><b>Hillier e Inglis-Jassiem, 2010</b>Reabilitação em casa ou em centro.</p>
           <p><b>English et al., 2014</b>Atividade física de quem vive na comunidade.</p>
@@ -1228,12 +1252,14 @@
 </div>
 <div id="app-notas">
   <div id="nt-top">
-    <div><div id="nt-kicker">Notas · esta janela fica com você</div><h1 id="nt-titulo">Notas</h1></div>
-    <div id="nt-tempo">0:00</div>
+    <div><div id="nt-kicker">Teleprompter · esta janela fica com você</div><h1 id="nt-titulo">Notas</h1><p id="nt-meta"></p></div>
+    <div id="nt-dir"><div id="nt-tempo">0:00</div><div id="nt-pontos"></div></div>
   </div>
-  <p id="nt-meta"></p>
-  <ol id="nt-passos"></ol>
-  <div id="nt-acoes"><button type="button" id="nt-prev">Anterior</button><button type="button" id="nt-next">Próximo</button></div>
+  <div id="nt-fala"></div>
+  <div id="nt-clique"><b>▶ CLIQUE</b><span id="nt-clique-txt"></span></div>
+  <div id="nt-depois"><small>Depois do clique</small><p id="nt-depois-txt"></p></div>
+  <details id="nt-lembrete"><summary>Lembrete curto deste slide</summary><ol id="nt-passos"></ol></details>
+  <div id="nt-acoes"><button type="button" id="nt-prev">← Anterior</button><button type="button" id="nt-menor" title="Letra menor (tecla -)">A−</button><button type="button" id="nt-maior" title="Letra maior (tecla +)">A+</button><button type="button" id="nt-next">Próximo →</button></div>
   <button type="button" id="nt-zerar">Zerar o cronômetro</button>
 </div>
 
@@ -1331,7 +1357,7 @@ const REGUAS = [
 
 const ROTEIRO = [
   { t:30, passos:['Bom dia. Sou o Luís; o orientador é o professor Luciano Bernardes Junior. O trabalho descreve as barreiras que pessoas pós-AVC percebem ao fazer exercício em casa, sozinhas. É uma série de três casos, com 12, 87 e 108 meses de lesão: serve para descrever estas três pessoas, não para generalizar. PONTE: começo pelo contexto.'] },
-  { t:50, passos:['O AVC está entre as principais causas de morte e de incapacidade (Winstein, 2016). A linha mostra o evento, os primeiros seis meses e, depois, a fase crônica (Bernhardt, 2017). Nessa fase a reabilitação continua, com prática repetida.', 'Clique: os três casos caem na linha, em 12, 87 e 108 meses.', 'Clique: todos estavam muito além dos seis meses, fora do período de maior recuperação espontânea. PONTE: e nessa fase boa parte da prática vai para casa, que é onde está o problema.'] },
+  { t:50, passos:['No mundo, o AVC é a 2ª causa de morte e a 3ª de morte e incapacidade somadas (GBD 2019, publicado em 2021). Quem sobrevive costuma ficar com limitações motoras, sensitivas, cognitivas e de linguagem (Winstein, 2016). A linha mostra o evento, os primeiros seis meses e, depois, a fase crônica (Bernhardt, 2017). Nessa fase a reabilitação continua, com prática repetida.', 'Clique: os três casos caem na linha, em 12, 87 e 108 meses.', 'Clique: todos estavam muito além dos seis meses, fora do período de maior recuperação espontânea. PONTE: e nessa fase boa parte da prática vai para casa, que é onde está o problema.'] },
   { t:60, passos:['Na clínica, a prática é supervisionada. O treino orientado à tarefa tem benefício com evidência baixa a moderada, e a dose ainda é incerta (French, 2016). A cartilha leva essa prática para casa, onde a pessoa fica sozinha.', 'Clique: em casa, a literatura descreve barreiras de motivação, ambiente, preocupações de saúde e dos próprios déficits; o apoio social facilita (Nicholson, 2013). E a prática pede ser personalizada, não padronizada (Vadas, 2022).', 'Clique: a lacuna. Já existe um questionário específico, de 34 itens, de 0 a 4 (Nascimento, 2019 e 2024), mas não encontramos descrição item a item dessas barreiras depois de uma cartilha de clínica-escola. PONTE: para organizar essas barreiras, usei a CIF.'] },
   { t:40, passos:['A CIF vê a funcionalidade como interação: condição de saúde, funções do corpo, atividades e participação, e o contexto, que são os fatores ambientais e pessoais (OMS, 2003). Ela organiza a barreira sem tratá-la como falta de colaboração do paciente.', 'Clique: os 34 itens do questionário foram distribuídos nos componentes: 9, 8, 9 e 8.', 'Clique: a regra foi o conteúdo principal da frase. Fácil demais e repetições excessivas julgam a prescrição, e foram para ambientais. Difícil demais julga a execução, e foi para atividades. Não é código oficial. PONTE: agora passo rapidamente por cada componente.'] },
   { t:15, passos:['Funções do corpo: nove itens, o que a pessoa percebe no próprio corpo. Já adianto o que apareceu na série: cinco barreiras presentes. Esquecimento em P03, desmotivação em P01 e P02, limitação física e dificuldade cognitiva em P01. PONTE: o segundo componente.'] },
@@ -1355,6 +1381,99 @@ const ROTEIRO = [
   { t:35, passos:['O título já é a resposta ao objetivo: as barreiras não ficaram num componente só da CIF.', 'Duas barreiras se repetiram: desmotivação e a crença de que o exercício com o fisioterapeuta tem mais efeito.', 'P01, com o teto motor e MIF 122 e 126, foi quem mais marcou barreiras.', 'Papéis sociais foi o domínio de qualidade de vida mais baixo nos três.', 'Em P02, a adesão foi de 100%.', 'Cautela: são três casos e não se estendem à população. Agradeça e abra para perguntas. A tecla R abre as referências.'] },
   { t:0, passos:['Referências. A seta para a esquerda volta para as perguntas.'] }
 ];
+
+// Teleprompter: um texto por passo de cada slide (o mesmo número de passos do ROTEIRO).
+// Marcas: *ênfase* · " / " pausa curta · " // " pausa longa · "◉" olhar para a banca · linha "! ..." = cuidado.
+const FALA = [
+  // 1 Capa
+  ['◉ *Bom dia* (ou boa tarde).\nMeu nome é Luís Antonio Muniz do Amaral, /\ne o meu orientador é o professor Luciano Bernardes Junior. //\nEste trabalho descreve as *barreiras* que pessoas pós-AVC percebem /\nquando fazem exercício *em casa, sozinhas*. /\nÉ uma série de *três casos*: 12, 87 e 108 meses desde o último AVC. /\nServe para *descrever estas três pessoas*, e não para generalizar. //\nComeço pelo contexto.'],
+  // 2 Contexto
+  ['No mundo, o AVC é a *2ª causa de morte* /\ne a *3ª de morte e incapacidade somadas*. /\nQuem sobrevive costuma ficar com limitações /\nmotoras, sensitivas, cognitivas e de linguagem, /\nque mudam a vida diária. //\nNesta linha: o evento, os primeiros seis meses /\ne, depois, a *fase crônica*, em que a reabilitação continua.',
+   'Os três casos caem aqui: *12, 87 e 108 meses*.',
+   '◉ Ou seja: os três estavam *muito além dos seis meses*, /\nfora do período de maior recuperação espontânea. //\nNessa fase, boa parte da prática vai para *casa*, /\ne é aí que está o problema.'],
+  // 3 O problema
+  ['Na clínica, a prática é *supervisionada*. /\nO treino orientado à tarefa tem benefício, /\nmas com evidência baixa a moderada, e a dose ideal ainda é incerta. /\nA cartilha leva essa prática para casa, *onde a pessoa fica sozinha*.',
+   'Em casa, a literatura descreve barreiras: /\nmotivação, ambiente, preocupações com a saúde e os próprios déficits. /\nO apoio social aparece como facilitador.',
+   '◉ Esta é a *lacuna*: /\njá existe um questionário específico, com 34 itens, de 0 a 4. /\nMas não encontramos uma descrição *item a item* dessas barreiras /\ndepois de uma cartilha entregue em clínica-escola. //\nPara organizar essas barreiras, usei a CIF.'],
+  // 4 A CIF
+  ['A CIF entende a funcionalidade como uma *interação*: /\na condição de saúde, as funções do corpo, as atividades e a participação, /\ne o contexto: os fatores ambientais e pessoais. /\nEla organiza a barreira *sem culpar a pessoa*: /\nnão é falta de colaboração do paciente.',
+   'Os 34 itens foram distribuídos nos quatro componentes: *9, 8, 9 e 8*.',
+   'A regra foi o conteúdo principal de cada frase. /\n"Fácil demais" e "repetições excessivas" julgam a prescrição: ambientais. /\n"Difícil demais" julga a execução: atividades. /\nÉ proposta deste trabalho, *não* codificação oficial da CIF. //\nAgora, rapidamente, cada componente.'],
+  // 5 Funções do corpo
+  ['*Funções do corpo*: nove itens, o que a pessoa percebe no próprio corpo. /\nNa série: *cinco* barreiras presentes. /\nEsquecimento em P03, desmotivação em P01 e P02, /\nlimitação física e dificuldade cognitiva em P01.'],
+  // 6 Atividades e participação
+  ['*Atividades e participação*: oito itens, sobre a execução da tarefa. /\nSó *uma* barreira: P03 prefere usar o braço não afetado.'],
+  // 7 Fatores ambientais
+  ['*Fatores ambientais*: nove itens, sobre a prescrição e o ambiente. /\nAs duas barreiras são de *carga da tarefa*: /\nP03 achou fácil demais; P01 achou repetições demais.'],
+  // 8 Fatores pessoais
+  ['*Fatores pessoais*: oito itens, crenças e hábitos. /\nP01 não sabia da importância e não gostou das tarefas. /\n*P01 e P03* acharam que, com o fisioterapeuta, teria mais efeito. //\nCom essa lente definida, chego ao objetivo.'],
+  // 9 Objetivo
+  ['◉ O objetivo foi *descrever* as barreiras percebidas /\nao exercício domiciliar autoadministrado, orientado à tarefa, /\nem adultos na fase crônica pós-AVC, /\ne *organizá-las pela CIF*. //\nÀ direita, o caminho: cartilha e 14 dias em casa, questionário, /\ncorte em 3, componente da CIF e leitura caso a caso.',
+   'A qualidade de vida, pela EQVE-AVE, entra como *contexto*, /\nnão como segundo objetivo. Não há correlação nem valor de p. //\nAgora, como o estudo foi feito.'],
+  // 10 Método
+  ['É uma série de casos *descritiva*, sem valor de p. /\nMEEM, MIF e Fugl-Meyer foram *retomados das fichas* da clínica. /\nA EQVE-AVE e o questionário de barreiras *fui eu que apliquei*, /\nem dois encontros, com 14 dias de intervalo. /\nO Comitê de Ética aprovou antes da coleta.',
+   'Quatro pessoas foram triadas. /\nUma foi excluída: o laudo era de meningite, não de AVC. /\nAs outras três completaram os dois encontros.',
+   'Critérios de inclusão: AVC confirmado em adulto, /\nfase crônica, de seis meses ou mais, MEEM de 18 ou mais, /\nnenhuma outra condição que impedisse a avaliação /\ne nenhum comprometimento motor bilateral. //\nAgora, o que aconteceu entre os dois encontros.'],
+  // 11 Procedimento
+  ['No *primeiro encontro*: EQVE-AVE, entrega e demonstração da cartilha. /\nDepois, *14 dias em casa*: três séries de 20, uma vez ao dia, /\nmarcando numa tabela, com a fisioterapia semanal mantida. /\nNo *segundo encontro*: o questionário de barreiras, lido em voz alta.',
+   'Quem recebeu o quê: /\nP01 recebeu os *oito*, porque estava em 66 de 66 na subescala motora. /\nP02 e P03, os *quatro de mobilidade*, /\nporque usavam a mão só para o básico, com bastante dificuldade. /\nIsso dá *480* repetições por dia para P01 e *240* para as outras duas.'],
+  // 12 Instrumentos
+  ['Cada régua mostra a escala inteira e onde cada caso ficou. /\nMEEM: os três *bem acima do corte de 18*. /\nFugl-Meyer em duas réguas: subescala motora, de 66, em P01, /\ne escala completa, de 126, em P02 e P03. *Não se comparam.*',
+   '◉ Um ponto importante: o corte de 3 no questionário /\né *critério deste trabalho*, porque o instrumento só tem validade de conteúdo. //\nAgora, os resultados, caso a caso.'],
+  // 13 Os casos
+  ['Primeiro, o que os três têm em comum: /\nfase crônica, andavam na comunidade, fisioterapia uma vez por semana, /\nMEEM entre 27 e 30 e 14 dias entre os encontros.',
+   '*P01*: homem, 49 anos, 12 meses de lesão, lado dominante afetado, /\nno teto da subescala motora, MIF de 122 e 126. /\nMarcou *sete* barreiras / e não devolveu a tabela.',
+   '*P02*: mulher, 40 anos, 87 meses, lado dominante preservado, MIF 90. /\nMarcou *uma* barreira, / e a tabela voltou com *100% de adesão*.',
+   '*P03*: mulher, 59 anos, 108 meses, anda com bengala; MIF não obtida. /\nMarcou *quatro* barreiras. /\nDisse que fez os exercícios, menos no dia da fisioterapia, /\nmas não devolveu a tabela.'],
+  // 14 Contexto clínico
+  ['! Opcional: se a banca não pedir, só clique.\nContexto clínico: medicação, cuidador, orientação anterior e a tabela.'],
+  // 15 Barreiras
+  ['A tabela mostra as *dez barreiras* que chegaram a 3 ou mais /\nem pelo menos um caso, na cor do componente da CIF.',
+   'P01 acende *sete*.',
+   'P02 acende *uma*: a desmotivação, com escore máximo, 4.',
+   'P03 acende *quatro*, uma em cada componente.',
+   '◉ Só *duas* se repetiram: /\na *desmotivação*, em P01 e P02, /\ne a crença de que *com o fisioterapeuta teria mais efeito*, em P01 e P03.'],
+  // 16 Barreiras na CIF
+  ['As doze barreiras, agrupadas por componente. /\nCada bloco é um item com 3 ou mais em um caso, não soma de escores. /\nFunções do corpo *5*, fatores pessoais *4*, /\nambientais *2*, atividades e participação *1*.',
+   '◉ Ou seja: *nenhum componente concentrou tudo*. /\nAs barreiras atravessaram a CIF. /\nE as duas ambientais são justamente as de *carga da tarefa*.'],
+  // 17 Dose e carga
+  ['A prescrição foi a *mesma* para os três: 3 séries de 20, uma vez ao dia. /\nMuda só o número de exercícios: 480 por dia em P01, 240 em P02 e P03. /\nÀ direita, os itens de carga, de 0 a 4; a faixa coral é a barreira.',
+   '◉ E o achado: *a mesma receita foi percebida de formas opostas*. /\nP01 achou *repetições demais*. /\nP03, com a *mesma dose* de P02, achou *fácil demais*. /\nP02 não marcou barreira de carga e foi a única que devolveu a tabela.\n! Não diga que P01 e P03 tiveram adesão zero: a tabela só não voltou.'],
+  // 18 Qualidade de vida
+  ['Este radar é a EQVE-AVE: cada eixo é um domínio, de 1 a 5. /\nMais longe do centro, melhor. / É *contexto*, não desfecho.',
+   'Aqui, os três casos juntos.',
+   '*Papéis sociais* foi o único domínio com 2 ou menos nos três, /\naté em P02, que teve o maior total, 214.',
+   '◉ Um cuidado: não é a mesma medida da barreira de participação. /\nAs respostas foram registradas como cada um deu, *sem correção*. /\nP02 e P03 tiveram mais dificuldade com perguntas negativas, /\ncomo as de papéis sociais. Por isso, leio esse domínio *com cautela*.'],
+  // 19 Discussão
+  ['◉ O que estes três casos permitem dizer? / São três achados.',
+   '*Primeiro*: a barreira não acompanhou a independência. /\nP01, MIF 122 e 126 e teto motor, marcou sete; P02, MIF 90, marcou uma. /\nSão só dois pontos: uma *observação*, não uma tendência.',
+   '*Segundo*: o que se repetiu foi *motivação e crença*, /\nnão a execução da tarefa, /\nmesmo com o suporte avaliado como excelente.',
+   '*Terceiro*: papéis sociais ficou baixo nos três, /\nmas atividades e participação quase não apareceu no questionário. /\nSão medidas vizinhas, mas diferentes.',
+   'E, com três casos, o achado *gera hipótese*; / não descreve a população.'],
+  // 20 Limitações
+  ['Estavam previstas cerca de 15 pessoas e uma correlação. /\nTrês completaram, e o estudo virou série de casos descritiva. /\nLimites: *três casos de uma clínica*, sem estimar causa nem prevalência; /\nvalidade só de conteúdo; Fugl-Meyer em escalas diferentes; /\nMIF de P03 ausente; adesão só em P02; CIF como organizador. /\nE, como está na errata: respostas registradas *sem correção, para evitar viés*.\n! Tom direto, sem pedir desculpas.',
+   'Cada barreira observada vira uma *hipótese*, não uma recomendação clínica. /\nIsso eu detalho daqui a pouco. //\nMesmo assim, a série já aponta o que observar numa cartilha.'],
+  // 21 Da série para a cartilha
+  ['◉ Este slide responde ao *"e daí?"*. /\nCada cartão junta um problema dos casos com o que a literatura sustenta.',
+   'Um: *dose ajustada ao caso*: 480 foi demais para P01; 240, fácil para P03. /\nDois: *uma versão mais fácil e uma mais difícil* de cada exercício. /\nTrês: *explicar que o exercício em casa continua a sessão*.',
+   'Quatro: *metas curtas e um contato no meio dos 14 dias*. /\nCinco: *escolher as tarefas com a pessoa*. /\nSeis: *registro simples, com lembrete e devolução combinada*.',
+   'A série *mostra o problema*; / a literatura *sustenta o ajuste*.'],
+  // 22 Perspectivas
+  ['E é aqui que eu quero continuar. //\n◉ Que a cartilha deixe de ser *um papel padrão* /\ne passe a ser *uma prescrição pensada para a pessoa*.',
+   '*Agora*, na clínica-escola: levar os seis pontos a quem elabora cartilhas /\ne usar o questionário como conversa na entrega e no retorno.',
+   '*Num próximo estudo*: chegar aos 15 participantes previstos, /\nregistrar melhor a adesão e, aí sim, testar relações.',
+   '*No mestrado*: uma cartilha individualizada, /\na partir das barreiras de cada pessoa, /\nmedindo adesão e barreiras antes e depois.'],
+  // 23 Conclusão
+  ['◉ Para concluir: / nesta série, as barreiras *não ficaram num componente só* da CIF.',
+   'Duas se repetiram: a desmotivação /\ne a crença de que, com o fisioterapeuta, o exercício tem mais efeito.',
+   'P01, com o teto motor, foi quem *mais* marcou barreiras.',
+   'Papéis sociais foi o domínio de qualidade de vida mais baixo nos três.',
+   'Em P02, a adesão foi de *100%*.',
+   'E esses achados descrevem *três casos*; não se estendem à população. //\n◉ Agradeço ao professor Luciano, aos participantes e à banca. /\n*Obrigado.* Fico à disposição para as perguntas.'],
+  // 24 Referências
+  ['Referências. A seta para a esquerda volta à conclusão.']
+];
+
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -1756,7 +1875,7 @@ function toast(msg) {
 }
 function abrirNotas() {
   if (notesWin && !notesWin.closed) { notesWin.focus(); enviarNotas(); return; }
-  notesWin = window.open('apresentacao.html?notas=1', 'tccNotas', 'width=520,height=860,menubar=no,toolbar=no');
+  notesWin = window.open('apresentacao.html?notas=1', 'tccNotas', 'width=980,height=760,menubar=no,toolbar=no');
   if (!notesWin) toast('O navegador bloqueou a janela de notas. Permita pop-ups neste arquivo e tecle N de novo.');
 }
 function metaTexto(idx) {
@@ -1768,7 +1887,10 @@ function metaTexto(idx) {
 function enviarNotas() {
   if (!notesWin || notesWin.closed) return;
   const r = ROTEIRO[i] || { passos: [] };
-  notesWin.postMessage({ type:'sync', title: slides[i].dataset.title, passos: r.passos, f, t0, meta: metaTexto(i) }, '*');
+  const prox = slides[i + 1];
+  notesWin.postMessage({ type:'sync', title: slides[i].dataset.title, passos: r.passos, f, t0, meta: metaTexto(i),
+    fala: FALA[i] || [], max: passosDe(slides[i]), ap: slides[i].classList.contains('appendix'),
+    prox: prox ? { title: prox.dataset.title, ap: prox.classList.contains('appendix'), fala: (FALA[i + 1] || [])[0] || '' } : null }, '*');
 }
 function ajustar() {
   const vv = window.visualViewport;
@@ -1795,6 +1917,8 @@ function verificar() {
   if (serieComp('fa', true) !== 0 || serieComp('fc', true) !== 5 || serieComp('fp', true) !== 4 || serieComp('ap', true) !== 1) erros.push('sem 24/25');
   if (COMP.reduce((a, c) => a + c.itens, 0) !== 34) erros.push('34 itens');
   if (ROTEIRO.length !== slides.length) erros.push('roteiro ' + ROTEIRO.length + '/' + slides.length);
+  if (FALA.length !== slides.length) erros.push('fala ' + FALA.length + '/' + slides.length);
+  slides.forEach((s, k) => { const n = passosDe(s) + 1; if ((FALA[k] || []).length !== n || (ROTEIRO[k] || { passos: [] }).passos.length !== n) erros.push('passos ' + (k + 1)); });
   if (DOMINIOS[7].v.some(v => v > 2)) erros.push('papéis sociais');
   const tot = DOMINIOS.map(d => d.v);
   if (CARGA.some((c, k) => c.blocos * 20 !== c.reps || c.reps !== CASOS[k].reps)) erros.push('dose');
@@ -1924,25 +2048,60 @@ function iniciarDeck() {
   if (q.has('teste')) document.body.dataset.erros = erros.join(' | ') || 'ok';
 }
 
+function tpFormata(txt) {
+  return String(txt).split('\n').map(linha => {
+    if (linha.startsWith('! ')) return '<p class="tp-nota">' + esc(linha.slice(2)) + '</p>';
+    let s = esc(linha)
+      .replace(/\*([^*]+)\*/g, '<b>$1</b>')
+      .replace(/(^|\s)\/\/(?=\s|$)/g, '$1<i class="tp-pp">‖</i>')
+      .replace(/(^|\s)\/(?=\s|$)/g, '$1<i class="tp-p">|</i>')
+      .replace(/◉/g, '<i class="tp-o">◉ olhe</i>');
+    return '<p>' + s + '</p>';
+  }).join('');
+}
+function tpLimpa(txt) {
+  const l = String(txt).split('\n').filter(x => !x.startsWith('! '));
+  return (l[0] || '').replace(/[*◉]/g, '').replace(/\s\/\/?(?=\s|$)/g, '').trim();
+}
 function iniciarNotas() {
+  const raiz = document.getElementById('app-notas');
   const lista = document.getElementById('nt-passos');
   const tempo = document.getElementById('nt-tempo');
   let base = null;
+  let tam = Number(localStorage.getItem('tcc-tp')) || 30;
+  const aplicaTam = () => { tam = Math.max(18, Math.min(56, tam)); raiz.style.setProperty('--tp', tam + 'px'); try { localStorage.setItem('tcc-tp', String(tam)); } catch (e) {} };
+  aplicaTam();
   window.addEventListener('message', e => {
     if (e.source !== window.opener || !e.data || e.data.type !== 'sync') return;
-    document.getElementById('nt-titulo').textContent = e.data.title || '';
-    document.getElementById('nt-meta').textContent = e.data.meta || '';
+    const d = e.data;
+    const fala = d.fala || [];
+    const k = Math.min(d.f, Math.max(0, fala.length - 1));
+    document.getElementById('nt-titulo').textContent = d.title || '';
+    document.getElementById('nt-meta').textContent = d.meta || '';
+    document.getElementById('nt-pontos').innerHTML = fala.map((_, n) => '<i class="' + (n === k ? 'agora' : n < k ? 'feito' : '') + '"></i>').join('');
+    document.getElementById('nt-fala').innerHTML = tpFormata(fala[k] || '');
+    const clique = document.getElementById('nt-clique');
+    const ctxt = document.getElementById('nt-clique-txt');
+    let depois = '';
+    clique.className = '';
+    if (d.ap) { clique.className = 'tp-fim'; clique.querySelector('b').textContent = '← VOLTAR'; ctxt.textContent = 'seta para a esquerda volta à conclusão'; }
+    else if (d.f < d.max) { clique.querySelector('b').textContent = '▶ CLIQUE'; ctxt.textContent = 'mostra o próximo item deste slide (' + (k + 2) + ' de ' + fala.length + ')'; depois = fala[k + 1]; }
+    else if (d.prox && !d.prox.ap) { clique.className = 'tp-slide'; clique.querySelector('b').textContent = '▶ CLIQUE'; ctxt.textContent = 'próximo slide: ' + d.prox.title; depois = d.prox.fala; }
+    else { clique.className = 'tp-fim'; clique.querySelector('b').textContent = '■ FIM'; ctxt.textContent = 'agradeça e abra para perguntas · R abre as referências'; }
+    document.getElementById('nt-depois').hidden = !depois;
+    document.getElementById('nt-depois-txt').textContent = tpLimpa(depois) + (depois ? ' …' : '');
     lista.replaceChildren();
-    (e.data.passos || []).forEach((p, k) => {
+    (d.passos || []).forEach((p, n) => {
       const li = document.createElement('li');
-      li.className = k === e.data.f ? 'agora' : k < e.data.f ? 'feito' : '';
+      li.className = n === d.f ? 'agora' : n < d.f ? 'feito' : '';
       const sm = document.createElement('small');
-      sm.textContent = k === 0 ? 'Ao entrar' : 'Clique ' + k;
+      sm.textContent = n === 0 ? 'Ao entrar' : 'Clique ' + n;
       li.appendChild(sm);
       li.appendChild(document.createTextNode(p));
       lista.appendChild(li);
     });
-    base = e.data.t0 || null;
+    window.scrollTo(0, 0);
+    base = d.t0 || null;
   });
   setInterval(() => {
     if (!base) { tempo.textContent = '0:00'; return; }
@@ -1954,9 +2113,13 @@ function iniciarNotas() {
   document.getElementById('nt-next').addEventListener('click', () => manda('next'));
   document.getElementById('nt-prev').addEventListener('click', () => manda('prev'));
   document.getElementById('nt-zerar').addEventListener('click', () => manda('zerar'));
+  document.getElementById('nt-maior').addEventListener('click', () => { tam += 2; aplicaTam(); });
+  document.getElementById('nt-menor').addEventListener('click', () => { tam -= 2; aplicaTam(); });
   window.addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); manda('next'); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); manda('prev'); }
+    if (e.key === '+' || e.key === '=') { tam += 2; aplicaTam(); }
+    if (e.key === '-') { tam -= 2; aplicaTam(); }
   });
   if (window.opener) manda('pronta');
   else document.getElementById('nt-titulo').textContent = 'Abra as notas pela tecla N, na apresentação.';
