@@ -153,7 +153,8 @@
   .polo h3 { font-size: 34px; letter-spacing: -.02em; }
   .polo p { font-size: 22px; line-height: 1.3; color: var(--muted); }
   .polo .cita { margin-top: auto; font-size: 16px; line-height: 1.35; }
-  .meio { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding-top: 30px; }
+  .meio { display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; padding-top: 30px; }
+  .lit-tit { margin: 0 0 -6px; font-size: 16px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--coral-deep); text-align: center; }
   .seta-casa { position: relative; height: 92px; }
   .seta-casa svg { width: 100%; height: 100%; }
   .seta-casa span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: 18px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--petrol); background: var(--paper); padding: 0 10px; }
@@ -423,7 +424,7 @@
   .waf-total span { font-size: 21px; font-weight: 650; line-height: 1.25; }
   .waf-faixa { display: flex; gap: 4px; height: 22px; }
   .waf-faixa i { border-radius: 6px; }
-  .waf-nota { font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .waf-nota { font-size: 18px; line-height: 1.4; color: var(--ink); }
   .sem-btn { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px; font-size: 18px; font-weight: 700; text-align: left; box-shadow: var(--shadow); }
   .sem-btn i { width: 46px; height: 26px; border-radius: 99px; background: #ddd6c8; position: relative; flex: none; transition: background .3s; }
   .sem-btn i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .3s; }
@@ -738,6 +739,7 @@
                 <svg viewBox="0 0 600 92" preserveAspectRatio="none"><path d="M10 56 H570" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" fill="none" pathLength="1" data-draw style="--d:.5s"/><path d="M548 36 L580 56 L548 76" stroke="#0e4d5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" data-anim="fade" style="--d:1.4s"/></svg>
                 <span>cartilha</span>
               </div>
+              <p class="lit-tit" data-step="1" data-anim="fade">Barreiras descritas na literatura</p>
               <div class="barreiras-lit" data-step="1">
                 <div class="blit" data-anim="pop" style="--d:0s"><i class="ico" data-icon="bateria"></i>Motivação</div>
                 <div class="blit" data-anim="pop" style="--d:.12s"><i class="ico" data-icon="arvore"></i>Ambiente</div>
